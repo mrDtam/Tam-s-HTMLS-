@@ -21,7 +21,7 @@
         }
         .header {
             text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 30px;
         }
         .header h1 {
             color: #2c3e50;
@@ -33,6 +33,46 @@
         .header p {
             color: #7f8c8d;
             font-size: 18px;
+            margin: 0;
+        }
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 24px;
+            min-height: 40px;
+            flex-wrap: wrap;
+        }
+        .breadcrumb {
+            font-size: 15px;
+            color: #555;
+            font-weight: 600;
+        }
+        .breadcrumb button {
+            background: none;
+            border: none;
+            color: #2980b9;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            padding: 0;
+            text-decoration: underline;
+        }
+        .back-btn {
+            background: #ffffff;
+            color: #2c3e50;
+            border: 1px solid #d0d7de;
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .back-btn:hover {
+            border-color: #3498db;
+            background-color: #f0f8ff;
         }
         .grid {
             display: grid;
@@ -49,13 +89,15 @@
             border: 2px solid transparent;
             transition: all 0.2s ease;
             display: flex;
-            flex-direction: column; /* Changed to stack category and title */
+            flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
             font-size: 20px;
             font-weight: bold;
-            min-height: 90px;
+            min-height: 100px;
+            cursor: pointer;
+            font-family: inherit;
         }
         .card:hover {
             transform: translateY(-5px);
@@ -63,18 +105,29 @@
             border-color: #3498db;
             background-color: #f0f8ff;
         }
+        .card.folder-card {
+            border-left: 5px solid #2c3e50;
+            color: #2c3e50;
+        }
         .category-tag {
-            font-size: 0.75em;
+            font-size: 0.72em;
             color: #95a5a6;
             text-transform: uppercase;
             letter-spacing: 1px;
             margin-bottom: 6px;
             font-weight: 600;
         }
+        .count-tag {
+            font-size: 0.72em;
+            color: #7f8c8d;
+            margin-top: 6px;
+            font-weight: 500;
+        }
         #status-msg {
             text-align: center;
             color: #95a5a6;
             font-style: italic;
+            padding: 20px 0;
         }
     </style>
 </head>
@@ -83,100 +136,232 @@
 <div class="container">
     <div class="header">
         <h1>Interactive Math Tools</h1>
-        <p>Select a tool below to launch the practice application.</p>
+        <p id="subtitle">Select a folder to browse practice applications.</p>
     </div>
 
-    <div id="status-msg">Scanning repository for tools...</div>
-    
+    <div class="toolbar" id="toolbar" style="display: none;">
+        <div class="breadcrumb" id="breadcrumb"></div>
+        <button class="back-btn" id="back-btn" type="button">&larr; Back to Folders</button>
+    </div>
+
+    <div id="status-msg">Scanning repository for folders and tools...</div>
     <div class="grid" id="app-grid"></div>
 </div>
 
 <script>
     const repoOwner = "mr-tam-sgs";
     const repoName = "Tam-s-HTMLS-";
-    
-    // ==========================================================
-    // ADD NEW FOLDERS HERE AS YOU CREATE THEM!
-    // Leave '' (empty string) to also scan the root directory.
-    // ==========================================================
-    const foldersToScan = ['', 'math8', 'pc11', 'pc12', 'calculus'];
 
-    function formatTitle(filename) {
-        let nameWithoutExt = filename.replace('.html', '');
-        return nameWithoutExt
-            .split('-')
+    // Top-level folders you want shown on the main hub
+    const topFolders = ["math8", "pc11", "pc12", "calculus"];
+
+    // Cache fetched folder contents so clicking back/forth doesn't re-hit the API every time
+    const folderCache = new Map();
+    let currentPath = ""; // "" = root folder view, "pc11" = inside pc11, etc.
+
+    function formatTitle(name) {
+        return name
+            .replace(/\.html$/i, "")
+            .split(/[-_]/)
+            .filter(Boolean)
             .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-            .join(' ');
+            .join(" ");
     }
 
-    async function loadTools() {
-        const grid = document.getElementById('app-grid');
-        const statusMsg = document.getElementById('status-msg');
-        let allFiles = [];
-
-        // Fetch contents of each specified folder
-        for (const folder of foldersToScan) {
-            const apiUrl = `https://api.github.com/repos/${repoOwner}/${repoName}/contents/${folder}`;
-            try {
-                const response = await fetch(apiUrl);
-                if (!response.ok) continue; // Skip if folder doesn't exist yet (e.g., you haven't made 'calculus' yet)
-                
-                const data = await response.json();
-                
-                // Filter for .html files, ignoring index.html
-                const htmlFiles = data.filter(file => 
-                    file.type === 'file' && 
-                    file.name.toLowerCase().endsWith('.html') && 
-                    file.name.toLowerCase() !== 'index.html'
-                );
-                
-                // Attach the folder path to the file object for correct linking
-                htmlFiles.forEach(file => {
-                    file.folder = folder;
-                    allFiles.push(file);
-                });
-            } catch (error) {
-                console.warn(`Could not load folder: ${folder}`, error);
-            }
+    async function fetchContents(path = "") {
+        if (folderCache.has(path)) {
+            return folderCache.get(path);
         }
 
-        if (allFiles.length === 0) {
-            statusMsg.innerText = "No tools found. Add some .html files to the repository!";
+        const cleanPath = path.replace(/^\/+|\/+$/g, "");
+        const apiUrl = cleanPath
+            ? `https://api.github.com/repos/${repoOwner}/${repoName}/contents/${cleanPath}`
+            : `https://api.github.com/repos/${repoOwner}/${repoName}/contents`;
+
+        const response = await fetch(apiUrl);
+        if (!response.ok) {
+            return null;
+        }
+
+        const data = await response.json();
+        if (!Array.isArray(data)) {
+            return null;
+        }
+
+        folderCache.set(cleanPath, data);
+        return data;
+    }
+
+    function updateToolbar() {
+        const toolbar = document.getElementById("toolbar");
+        const breadcrumb = document.getElementById("breadcrumb");
+        const backBtn = document.getElementById("back-btn");
+        const subtitle = document.getElementById("subtitle");
+
+        if (!currentPath) {
+            toolbar.style.display = "none";
+            subtitle.textContent = "Select a folder to browse practice applications.";
             return;
         }
 
-        statusMsg.style.display = 'none';
+        toolbar.style.display = "flex";
+        subtitle.textContent = `Viewing tools in ${formatTitle(currentPath)}.`;
 
-        // Sort alphabetically by filename
-        allFiles.sort((a, b) => a.name.localeCompare(b.name));
+        const parts = currentPath.split("/");
+        let html = `<button type="button" data-path="">All Folders</button>`;
+        let built = "";
 
-        // Generate the cards
-        allFiles.forEach(file => {
-            let linkCard = document.createElement('a');
-            
-            // Build the correct href: 'folder/filename.html' or just 'filename.html'
-            linkCard.href = file.folder ? `${file.folder}/${file.name}` : file.name;
-            linkCard.className = 'card';
-            
-            // Format the display name
-            let displayName = formatTitle(file.name);
-            
-            // If it's in a folder, add a nice little category tag above the title
-            if (file.folder) {
-                let categoryLabel = file.folder === '' ? 'General' : formatTitle(file.folder);
-                displayName = `<span class="category-tag">${categoryLabel}</span>${displayName}`;
+        parts.forEach((part, index) => {
+            built = built ? `${built}/${part}` : part;
+            if (index === parts.length - 1) {
+                html += ` / <span>${formatTitle(part)}</span>`;
+            } else {
+                html += ` / <button type="button" data-path="${built}">${formatTitle(part)}</button>`;
             }
-            
-            linkCard.innerHTML = displayName;
-            grid.appendChild(linkCard);
+        });
+
+        breadcrumb.innerHTML = html;
+        breadcrumb.querySelectorAll("button").forEach(btn => {
+            btn.addEventListener("click", () => openPath(btn.dataset.path));
+        });
+
+        const parentPath = parts.length > 1 ? parts.slice(0, -1).join("/") : "";
+        backBtn.onclick = () => openPath(parentPath);
+    }
+
+    function createToolCard(file, folderPath) {
+        const card = document.createElement("a");
+        card.className = "card";
+        card.href = folderPath ? `${folderPath}/${file.name}` : file.name;
+        card.innerHTML = `
+            <span class="category-tag">${folderPath ? formatTitle(folderPath) : "General"}</span>
+            <span>${formatTitle(file.name)}</span>
+        `;
+        return card;
+    }
+
+    function createFolderCard(folderName, fullPath, itemCountText = "Folder") {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "card folder-card";
+        card.innerHTML = `
+            <span class="category-tag">Folder</span>
+            <span>${formatTitle(folderName)}</span>
+            <span class="count-tag">${itemCountText}</span>
+        `;
+        card.addEventListener("click", () => openPath(fullPath));
+        return card;
+    }
+
+    async function renderRootView() {
+        const grid = document.getElementById("app-grid");
+        const statusMsg = document.getElementById("status-msg");
+        grid.innerHTML = "";
+        statusMsg.style.display = "block";
+        statusMsg.textContent = "Loading folders...";
+
+        const rootItems = await fetchContents("");
+        const existingDirs = new Set(
+            (rootItems || []).filter(i => i.type === "dir").map(i => i.name)
+        );
+
+        // Combine configured folders + any other top-level folders in the repo
+        const folderNames = Array.from(new Set([...topFolders, ...existingDirs]));
+        const folderCards = [];
+
+        for (const name of folderNames) {
+            const contents = await fetchContents(name);
+            if (!contents) continue; // Folder does not exist yet
+
+            const htmlCount = contents.filter(
+                i => i.type === "file" && i.name.toLowerCase().endsWith(".html")
+            ).length;
+            const subDirCount = contents.filter(i => i.type === "dir").length;
+
+            let summary = `${htmlCount} ${htmlCount === 1 ? "tool" : "tools"}`;
+            if (subDirCount > 0) {
+                summary += ` · ${subDirCount} ${subDirCount === 1 ? "subfolder" : "subfolders"}`;
+            }
+
+            folderCards.push(createFolderCard(name, name, summary));
+        }
+
+        // Also show any .html files placed directly in the repository root (except index.html)
+        const rootHtmlFiles = (rootItems || [])
+            .filter(i =>
+                i.type === "file" &&
+                i.name.toLowerCase().endsWith(".html") &&
+                i.name.toLowerCase() !== "index.html"
+            )
+            .sort((a, b) => a.name.localeCompare(b.name));
+
+        statusMsg.style.display = "none";
+
+        folderCards.forEach(card => grid.appendChild(card));
+        rootHtmlFiles.forEach(file => grid.appendChild(createToolCard(file, "")));
+
+        if (folderCards.length === 0 && rootHtmlFiles.length === 0) {
+            statusMsg.style.display = "block";
+            statusMsg.textContent = "No folders or HTML tools found yet.";
+        }
+    }
+
+    async function renderFolderView(folderPath) {
+        const grid = document.getElementById("app-grid");
+        const statusMsg = document.getElementById("status-msg");
+        grid.innerHTML = "";
+        statusMsg.style.display = "block";
+        statusMsg.textContent = `Loading ${formatTitle(folderPath)}...`;
+
+        const contents = await fetchContents(folderPath);
+        statusMsg.style.display = "none";
+
+        if (!contents) {
+            statusMsg.style.display = "block";
+            statusMsg.textContent = `Folder "${folderPath}" could not be loaded.`;
+            return;
+        }
+
+        const subDirs = contents
+            .filter(i => i.type === "dir")
+            .sort((a, b) => a.name.localeCompare(b.name));
+
+        const htmlFiles = contents
+            .filter(i => i.type === "file" && i.name.toLowerCase().endsWith(".html"))
+            .sort((a, b) => a.name.localeCompare(b.name));
+
+        if (subDirs.length === 0 && htmlFiles.length === 0) {
+            statusMsg.style.display = "block";
+            statusMsg.textContent = "This folder has no HTML tools yet.";
+            return;
+        }
+
+        subDirs.forEach(dir => {
+            grid.appendChild(createFolderCard(dir.name, `${folderPath}/${dir.name}`, "Subfolder"));
+        });
+
+        htmlFiles.forEach(file => {
+            grid.appendChild(createToolCard(file, folderPath));
         });
     }
 
-    // Run the loader
-    loadTools().catch(error => {
-        document.getElementById('status-msg').innerText = "Unable to load tools directory.";
-        console.error("Error fetching repository contents:", error);
-    });
+    async function openPath(path) {
+        currentPath = path || "";
+        updateToolbar();
+        try {
+            if (!currentPath) {
+                await renderRootView();
+            } else {
+                await renderFolderView(currentPath);
+            }
+        } catch (err) {
+            document.getElementById("status-msg").style.display = "block";
+            document.getElementById("status-msg").textContent = "Error loading repository contents.";
+            console.error(err);
+        }
+    }
+
+    openPath("");
 </script>
 
 </body>
