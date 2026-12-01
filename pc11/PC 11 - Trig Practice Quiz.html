@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pre-Calculus 11: Trigonometry Quiz</title>
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- KaTeX (Synchronous loading, NO defer/async, NO integrity/crossorigin) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --sgsred: #C8102E;
+      --sgsred-dark: #A50C25;
+      --sgsred-soft: rgba(200, 16, 46, 0.08);
+      --sgsblack: #2C2A29;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--sgsblack);
+      background-color: #F6F6F6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .text-sgsred { color: var(--sgsred); }
+    .bg-sgsred { background-color: var(--sgsred); }
+    .border-sgsred { border-color: var(--sgsred); }
+    .text-sgsblack { color: var(--sgsblack); }
+    .bg-sgsblack { background-color: var(--sgsblack); }
+
+    /* Buttons */
+    .btn-primary {
+      background-color: var(--sgsred);
+      color: #ffffff;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--sgsred-dark);
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-dark {
+      background-color: var(--sgsblack);
+      color: #ffffff;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-dark:hover:not(:disabled) {
+      background-color: #191817;
+    }
+
+    .btn-outline {
+      border: 1.5px solid #d4d0cc;
+      color: var(--sgsblack);
+      background-color: #ffffff;
+      transition: all 0.15s ease;
+    }
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--sgsblack);
+      background-color: #f3f2f1;
+    }
+    .btn-outline:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Navigation Pill States */
+    .nav-pill {
+      transition: all 0.15s ease;
+      border: 1.5px solid #d6d3d1;
+      background-color: #ffffff;
+      color: var(--sgsblack);
+    }
+    .nav-pill:hover {
+      border-color: var(--sgsblack);
+    }
+    .nav-pill.is-correct {
+      background-color: #ecfdf5;
+      border-color: #10b981;
+      color: #065f46;
+    }
+    .nav-pill.is-incorrect {
+      background-color: #fff1f2;
+      border-color: #f43f5e;
+      color: #9f1239;
+    }
+    .nav-pill.is-current {
+      box-shadow: 0 0 0 2.5px var(--sgsred);
+      border-color: var(--sgsred);
+      font-weight: 800;
+    }
+    .nav-pill.is-current:not(.is-correct):not(.is-incorrect) {
+      background-color: var(--sgsred);
+      color: #ffffff;
+    }
+
+    /* Multiple Choice Option Cards */
+    .mc-option {
+      border: 1.5px solid #e2dfdc;
+      background-color: #ffffff;
+      transition: all 0.15s ease;
+    }
+    .mc-option:hover:not(.is-locked) {
+      border-color: var(--sgsblack);
+      background-color: #faf9f8;
+    }
+    .mc-option.is-selected {
+      border-color: var(--sgsred);
+      background-color: var(--sgsred-soft);
+    }
+    .mc-option.is-correct-reveal {
+      border-color: #10b981 !important;
+      background-color: #ecfdf5 !important;
+    }
+    .mc-option.is-wrong-reveal {
+      border-color: #e11d48 !important;
+      background-color: #fff1f2 !important;
+    }
+
+    /* KaTeX overflow safety */
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.2rem 0;
+      margin: 0.5rem 0 !important;
+    }
+
+    /* Print View: Hidden on screen, visible ONLY in print */
+    #print-view {
+      display: none;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body {
+        background-color: #ffffff !important;
+        color: #111111 !important;
+        font-size: 10pt;
+      }
+
+      #app-shell {
+        display: none !important;
+      }
+
+      #print-view {
+        display: block !important;
+      }
+
+      .print-q-block {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .print-answer-key {
+        page-break-before: always;
+        break-before: page;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- ========================================================= -->
+  <!-- INTERACTIVE APP SHELL (Hidden during printing)            -->
+  <!-- ========================================================= -->
+  <div id="app-shell" class="pb-12">
+
+    <!-- Top Header Bar -->
+    <header class="sticky top-0 z-30 bg-white border-b border-stone-200 shadow-sm border-t-4 border-t-[#C8102E]">
+      <div class="max-w-4xl mx-auto px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold text-sgsblack tracking-tight leading-tight">
+            Pre-Calculus 11: Trigonometry Quiz
+          </h1>
+          <p class="text-xs sm:text-sm text-stone-500 font-medium">
+            Unit: Trigonometry &middot; Mixed Calculator Policy
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-100 border border-stone-200 text-xs sm:text-sm font-bold text-sgsblack">
+            <span class="w-2 h-2 rounded-full bg-sgsred"></span>
+            <span id="scoreBadge">Score: 0 / 20</span>
+          </div>
+          <div class="px-3 py-1.5 rounded-lg bg-white border border-stone-200 text-xs sm:text-sm font-semibold text-stone-600">
+            <span id="progressBadge">Answered: 0 / 20</span>
+          </div>
+          <button id="headerPrintBtn" type="button" class="btn-dark text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-lg cursor-pointer">
+            Print Quiz
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-5">
+
+      <!-- Top Question Navigation Bar -->
+      <section class="bg-white border border-stone-200 rounded-xl p-3.5 sm:p-4 mb-5 shadow-sm" aria-label="Question navigation">
+        <div class="flex items-center justify-between mb-2.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Navigate Questions</span>
+          <button id="topSummaryLink" type="button" class="text-xs font-semibold text-sgsred hover:underline cursor-pointer">
+            View Summary
+          </button>
+        </div>
+        <div id="questionNavBar" class="grid grid-cols-10 sm:grid-cols-20 gap-1.5" style="grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </section>
+
+      <!-- Interactive Question Card View -->
+      <section id="quizView">
+        <div id="questionCard" class="bg-white border border-stone-200 rounded-xl p-5 sm:p-7 shadow-sm">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- Navigation Footer -->
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <button id="prevBtn" type="button" class="btn-outline text-sm font-semibold px-4 py-2.5 rounded-lg cursor-pointer">
+            &larr; Previous
+          </button>
+
+          <div class="flex items-center gap-2.5">
+            <button id="summaryBtn" type="button" class="btn-outline text-sm font-semibold px-4 py-2.5 rounded-lg cursor-pointer">
+              View Final Summary
+            </button>
+            <button id="nextBtn" type="button" class="btn-dark text-sm font-semibold px-4 py-2.5 rounded-lg cursor-pointer">
+              Next Question &rarr;
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final Summary View (Hidden by default) -->
+      <section id="summaryView" class="hidden bg-white border border-stone-200 rounded-xl p-5 sm:p-7 shadow-sm">
+        <!-- Populated dynamically by JS -->
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- DEDICATED PRINT VIEW (Visible ONLY in @media print)       -->
+  <!-- ========================================================= -->
+  <div id="print-view" class="max-w-4xl mx-auto px-4 py-2">
+    <!-- Populated dynamically before window.print() -->
+  </div>
+
+  <script>
+    // =========================================================================
+    // INLINE SVG DIAGRAMS (Only for Q3, Q10, Q19 — Do NOT reveal answers)
+    // =========================================================================
+    const SVG_Q3 = `
+      <svg viewBox="0 0 215 190" class="w-48 h-auto mx-auto" role="img" aria-label="Coordinate plane showing angle 232 degrees in standard position in Quadrant III">
+        <!-- Axes (Origin at 105, 95) -->
+        <line x1="18" y1="95" x2="194" y2="95" stroke="#2C2A29" stroke-width="1.6" />
+        <polygon points="190,91.5 198,95 190,98.5" fill="#2C2A29" />
+        <line x1="105" y1="178" x2="105" y2="16" stroke="#2C2A29" stroke-width="1.6" />
+        <polygon points="101.5,20 105,12 108.5,20" fill="#2C2A29" />
+        <text x="200" y="99" font-family="Inter, sans-serif" font-size="12" font-style="italic" font-weight="700" fill="#2C2A29">x</text>
+        <text x="109" y="16" font-family="Inter, sans-serif" font-size="12" font-style="italic" font-weight="700" fill="#2C2A29">y</text>
+
+        <!-- Initial arm highlight -->
+        <line x1="105" y1="95" x2="178" y2="95" stroke="#2C2A29" stroke-width="2.2" />
+
+        <!-- Terminal arm at 232°: cos(232)=-0.6157, sin(232)=-0.7880; length=76 => (58.2, 154.9) -->
+        <line x1="105" y1="95" x2="58.2" y2="154.9" stroke="#C8102E" stroke-width="2.8" stroke-linecap="round" />
+        <polygon points="58.2,154.9 66.8,151.0 60.4,145.6" fill="#C8102E" />
+
+        <!-- Counterclockwise arc from 0° to 232° (radius 30): start (135, 95) to (86.5, 118.6), large-arc-flag=1, sweep=0 -->
+        <path d="M 135 95 A 30 30 0 1 0 86.5 118.6" fill="none" stroke="#C8102E" stroke-width="1.8" />
+        <polygon points="86.5,118.6 85.2,110.8 92.2,114.2" fill="#C8102E" />
+
+        <!-- Angle Label -->
+        <text x="64" y="55" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#C8102E">232°</text>
+      </svg>
+    `;
+
+    const SVG_Q10 = `
+      <svg viewBox="0 0 215 190" class="w-48 h-auto mx-auto" role="img" aria-label="Coordinate plane showing terminal arm in Quadrant IV passing through point P(3, -4)">
+        <!-- Axes (Origin at 95, 85) -->
+        <line x1="20" y1="85" x2="195" y2="85" stroke="#2C2A29" stroke-width="1.6" />
+        <polygon points="191,81.5 199,85 191,88.5" fill="#2C2A29" />
+        <line x1="95" y1="175" x2="95" y2="16" stroke="#2C2A29" stroke-width="1.6" />
+        <polygon points="91.5,20 95,12 98.5,20" fill="#2C2A29" />
+        <text x="201" y="89" font-family="Inter, sans-serif" font-size="12" font-style="italic" font-weight="700" fill="#2C2A29">x</text>
+        <text x="99" y="15" font-family="Inter, sans-serif" font-size="12" font-style="italic" font-weight="700" fill="#2C2A29">y</text>
+
+        <!-- Terminal arm ray through (140, 145) -->
+        <line x1="95" y1="85" x2="152" y2="161" stroke="#C8102E" stroke-width="2.6" stroke-linecap="round" />
+
+        <!-- Counterclockwise angle arc theta -->
+        <path d="M 119 85 A 24 24 0 1 0 109.4 104.2" fill="none" stroke="#2C2A29" stroke-width="1.5" />
+        <polygon points="109.4,104.2 103.5,101.0 107.8,108.5" fill="#2C2A29" />
+        <text x="58" y="64" font-family="Inter, sans-serif" font-size="12.5" font-style="italic" font-weight="700" fill="#2C2A29">θ</text>
+
+        <!-- Point P(3, -4) -->
+        <circle cx="140" cy="145" r="4.2" fill="#C8102E" />
+        <text x="148" y="143" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#2C2A29">P(3, -4)</text>
+      </svg>
+    `;
+
+    const SVG_Q19 = `
+      <svg viewBox="0 0 230 165" class="w-52 h-auto mx-auto" role="img" aria-label="Schematic triangle ABC not drawn to scale with angle A equal to 30 degrees, side b equal to 10 cm, and side a equal to 7 cm">
+        <polygon points="26,128 124,34 198,128" fill="none" stroke="#2C2A29" stroke-width="2.2" stroke-linejoin="round" />
+        <path d="M 55 128 A 29 29 0 0 0 47 108" fill="none" stroke="#C8102E" stroke-width="1.8" />
+        <text x="12" y="135" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#2C2A29">A</text>
+        <text x="204" y="135" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#2C2A29">B</text>
+        <text x="120" y="24" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#2C2A29">C</text>
+        <text x="58" y="121" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#C8102E">30°</text>
+        <text x="34" y="74" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#2C2A29">b = 10 cm</text>
+        <text x="166" y="76" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#2C2A29">a = 7 cm</text>
+        <text x="115" y="155" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-style="italic" fill="#6b6663">Diagram not to scale</text>
+      </svg>
+    `;
+
+    // =========================================================================
+    // QUESTION BANK (20 Questions: 10 Multiple Choice + 10 Numeric)
+    // =========================================================================
+    const QUESTIONS = [
+      // LEVEL 1–2 (Q1–Q6)
+      {
+        id: 1,
+        level: 'Level 1–2',
+        skill: 'Quadrants',
+        calc: false,
+        type: 'mc',
+        prompt: 'If $\\sin\\theta < 0$ and $\\tan\\theta > 0$, in which quadrant does the terminal arm of angle $\\theta$ in standard position lie?',
+        options: [
+          { key: 'a', text: 'Quadrant I' },
+          { key: 'b', text: 'Quadrant II' },
+          { key: 'c', text: 'Quadrant III' },
+          { key: 'd', text: 'Quadrant IV' }
+        ],
+        correctKey: 'c',
+        displayAnswer: 'c) Quadrant III',
+        explanation: '$\\sin\\theta < 0$ in Quadrant III and Quadrant IV (where $y < 0$), while $\\tan\\theta > 0$ in Quadrant I and Quadrant III (where $x$ and $y$ share the same sign). The overlap is <strong>Quadrant III</strong>.'
+      },
+      {
+        id: 2,
+        level: 'Level 1–2',
+        skill: 'Co-terminal Angles',
+        calc: false,
+        type: 'numeric',
+        prompt: 'Find the smallest positive angle (in degrees) that is co-terminal with $\\theta = -215^\\circ$. Enter the numeric value only.',
+        fields: [{ id: 'val', label: '$\\theta =$', suffix: '$^\\circ$', expected: 145, tol: 0.01 }],
+        displayAnswer: '$145^\\circ$',
+        explanation: 'Co-terminal angles differ by integer multiples of $360^\\circ$. Adding $360^\\circ$ gives $-215^\\circ + 360^\\circ = 145^\\circ$, which is the smallest positive co-terminal angle.'
+      },
+      {
+        id: 3,
+        level: 'Level 1–2',
+        skill: 'Reference Angle',
+        calc: false,
+        type: 'numeric',
+        svg: SVG_Q3,
+        prompt: 'The angle $\\theta = 232^\\circ$ is drawn in standard position as shown below. State the measure of its reference angle $\\theta_R$ in degrees.',
+        fields: [{ id: 'val', label: '$\\theta_R =$', suffix: '$^\\circ$', expected: 52, tol: 0.01 }],
+        displayAnswer: '$52^\\circ$',
+        explanation: 'Since $180^\\circ < 232^\\circ < 270^\\circ$, the terminal arm lies in Quadrant III. In Quadrant III, the reference angle is $\\theta_R = \\theta - 180^\\circ = 232^\\circ - 180^\\circ = 52^\\circ$.'
+      },
+      {
+        id: 4,
+        level: 'Level 1–2',
+        skill: 'Co-terminal Angles',
+        calc: false,
+        type: 'mc',
+        prompt: 'Which of the following angles is <strong>not</strong> co-terminal with $50^\\circ$?',
+        options: [
+          { key: 'a', text: '$410^\\circ$' },
+          { key: 'b', text: '$-310^\\circ$' },
+          { key: 'c', text: '$770^\\circ$' },
+          { key: 'd', text: '$-230^\\circ$' }
+        ],
+        correctKey: 'd',
+        displayAnswer: 'd) $-230^\\circ$',
+        explanation: 'Co-terminal angles differ by integer multiples of $360^\\circ$: $50^\\circ + 360^\\circ = 410^\\circ$, $50^\\circ - 360^\\circ = -310^\\circ$, and $50^\\circ + 720^\\circ = 770^\\circ$. However, $50^\\circ - (-230^\\circ) = 280^\\circ$, which is not a multiple of $360^\\circ$.'
+      },
+      {
+        id: 5,
+        level: 'Level 1–2',
+        skill: 'Quadrants',
+        calc: false,
+        type: 'mc',
+        prompt: 'An angle $\\theta$ in standard position satisfies $\\cos\\theta = \\dfrac{5}{13}$ and $\\sin\\theta < 0$. In which quadrant does the terminal arm of $\\theta$ lie?',
+        options: [
+          { key: 'a', text: 'Quadrant I' },
+          { key: 'b', text: 'Quadrant II' },
+          { key: 'c', text: 'Quadrant III' },
+          { key: 'd', text: 'Quadrant IV' }
+        ],
+        correctKey: 'd',
+        displayAnswer: 'd) Quadrant IV',
+        explanation: '$\\cos\\theta = \\frac{5}{13} > 0$ in Quadrant I and Quadrant IV, while $\\sin\\theta < 0$ in Quadrant III and Quadrant IV. Therefore, $\\theta$ terminates in <strong>Quadrant IV</strong>.'
+      },
+      {
+        id: 6,
+        level: 'Level 1–2',
+        skill: 'Reference Angle',
+        calc: false,
+        type: 'numeric',
+        prompt: 'Determine the reference angle (in degrees) for $\\theta = -65^\\circ$. Enter the numeric value only.',
+        fields: [{ id: 'val', label: '$\\theta_R =$', suffix: '$^\\circ$', expected: 65, tol: 0.01 }],
+        displayAnswer: '$65^\\circ$',
+        explanation: '$-65^\\circ$ is co-terminal with $-65^\\circ + 360^\\circ = 295^\\circ$ in Quadrant IV. The acute angle between the terminal arm and the positive $x$-axis is $360^\\circ - 295^\\circ = 65^\\circ$.'
+      },
+
+      // LEVEL 3–4 (Q7–Q14)
+      {
+        id: 7,
+        level: 'Level 3–4',
+        skill: 'Special Angles',
+        calc: false,
+        type: 'mc',
+        prompt: 'Evaluate the exact value of $\\cos(150^\\circ)$.',
+        options: [
+          { key: 'a', text: '$\\dfrac{\\sqrt{3}}{2}$' },
+          { key: 'b', text: '$-\\dfrac{\\sqrt{3}}{2}$' },
+          { key: 'c', text: '$-\\dfrac{1}{2}$' },
+          { key: 'd', text: '$\\dfrac{1}{2}$' }
+        ],
+        correctKey: 'b',
+        displayAnswer: 'b) $-\\dfrac{\\sqrt{3}}{2}$',
+        explanation: '$150^\\circ$ lies in Quadrant II with reference angle $180^\\circ - 150^\\circ = 30^\\circ$. Cosine is negative in Quadrant II and $\\cos(30^\\circ) = \\frac{\\sqrt{3}}{2}$, so $\\cos(150^\\circ) = -\\frac{\\sqrt{3}}{2}$.'
+      },
+      {
+        id: 8,
+        level: 'Level 3–4',
+        skill: 'Special Angles',
+        calc: false,
+        type: 'numeric',
+        prompt: 'The exact value of $\\sin(225^\\circ)$ can be written in simplified, rationalized form as $-\\dfrac{\\sqrt{a}}{b}$, where $a$ and $b$ are positive integers. Enter the values of $a$ and $b$.',
+        fields: [
+          { id: 'a', label: '$a =$', suffix: '', expected: 2, tol: 0.01 },
+          { id: 'b', label: '$b =$', suffix: '', expected: 2, tol: 0.01 }
+        ],
+        displayAnswer: '$a = 2,\\; b = 2$',
+        explanation: '$225^\\circ$ is in Quadrant III with reference angle $225^\\circ - 180^\\circ = 45^\\circ$. Sine is negative in Quadrant III, so $\\sin(225^\\circ) = -\\sin(45^\\circ) = -\\frac{\\sqrt{2}}{2}$, giving $a = 2$ and $b = 2$.'
+      },
+      {
+        id: 9,
+        level: 'Level 3–4',
+        skill: 'Special Angles',
+        calc: false,
+        type: 'numeric',
+        prompt: 'Evaluate the exact value of $\\tan(315^\\circ)$.',
+        fields: [{ id: 'val', label: '$\\tan(315^\\circ) =$', suffix: '', expected: -1, tol: 0.01 }],
+        displayAnswer: '$-1$',
+        explanation: '$315^\\circ$ is in Quadrant IV with reference angle $360^\\circ - 315^\\circ = 45^\\circ$. Tangent is negative in Quadrant IV and $\\tan(45^\\circ) = 1$, so $\\tan(315^\\circ) = -1$.'
+      },
+      {
+        id: 10,
+        level: 'Level 3–4',
+        skill: 'Trig Ratios in All Quadrants',
+        calc: false,
+        type: 'mc',
+        svg: SVG_Q10,
+        prompt: 'The point $P(3, -4)$ lies on the terminal arm of an angle $\\theta$ in standard position, as shown. What is the exact value of $\\sin\\theta$?',
+        options: [
+          { key: 'a', text: '$\\dfrac{3}{5}$' },
+          { key: 'b', text: '$-\\dfrac{4}{5}$' },
+          { key: 'c', text: '$-\\dfrac{3}{5}$' },
+          { key: 'd', text: '$-\\dfrac{4}{3}$' }
+        ],
+        correctKey: 'b',
+        displayAnswer: 'b) $-\\dfrac{4}{5}$',
+        explanation: 'First compute the distance from the origin: $r = \\sqrt{x^2 + y^2} = \\sqrt{3^2 + (-4)^2} = \\sqrt{25} = 5$. Then $\\sin\\theta = \\frac{y}{r} = -\\frac{4}{5}$.'
+      },
+      {
+        id: 11,
+        level: 'Level 3–4',
+        skill: 'Trig Ratios in All Quadrants',
+        calc: false,
+        type: 'numeric',
+        prompt: 'An angle $\\theta$ in standard position terminates in Quadrant II with $\\cos\\theta = -\\dfrac{5}{13}$. Express $\\tan\\theta$ in simplified form as $-\\dfrac{a}{b}$, where $a$ and $b$ are positive integers. Enter the values of $a$ and $b$.',
+        fields: [
+          { id: 'a', label: '$a =$', suffix: '', expected: 12, tol: 0.01 },
+          { id: 'b', label: '$b =$', suffix: '', expected: 5, tol: 0.01 }
+        ],
+        displayAnswer: '$a = 12,\\; b = 5$',
+        explanation: 'With $x = -5$ and $r = 13$, we solve $y = +\\sqrt{13^2 - (-5)^2} = \\sqrt{144} = 12$ (positive in Quadrant II). Thus $\\tan\\theta = \\frac{y}{x} = \\frac{12}{-5} = -\\frac{12}{5}$, so $a = 12$ and $b = 5$.'
+      },
+      {
+        id: 12,
+        level: 'Level 3–4',
+        skill: 'Simple Trig Equations',
+        calc: false,
+        type: 'mc',
+        prompt: 'Solve $\\sin\\theta = \\dfrac{\\sqrt{3}}{2}$ for $0^\\circ \\le \\theta < 360^\\circ$.',
+        options: [
+          { key: 'a', text: '$30^\\circ,\\; 150^\\circ$' },
+          { key: 'b', text: '$60^\\circ,\\; 120^\\circ$' },
+          { key: 'c', text: '$60^\\circ,\\; 300^\\circ$' },
+          { key: 'd', text: '$120^\\circ,\\; 240^\\circ$' }
+        ],
+        correctKey: 'b',
+        displayAnswer: 'b) $60^\\circ,\\; 120^\\circ$',
+        explanation: 'The reference angle is $\\theta_R = 60^\\circ$. Since $\\sin\\theta > 0$ in Quadrant I and Quadrant II, the solutions are $\\theta = 60^\\circ$ and $\\theta = 180^\\circ - 60^\\circ = 120^\\circ$.'
+      },
+      {
+        id: 13,
+        level: 'Level 3–4',
+        skill: 'Simple Trig Equations',
+        calc: false,
+        type: 'numeric',
+        prompt: 'Solve $\\cos\\theta = -\\dfrac{1}{2}$ for $0^\\circ \\le \\theta < 360^\\circ$. Enter the two solutions in degrees from smallest to largest ($\\theta_1 < \\theta_2$).',
+        fields: [
+          { id: 't1', label: '$\\theta_1 =$', suffix: '$^\\circ$', expected: 120, tol: 0.01 },
+          { id: 't2', label: '$\\theta_2 =$', suffix: '$^\\circ$', expected: 240, tol: 0.01 }
+        ],
+        displayAnswer: '$\\theta_1 = 120^\\circ,\\; \\theta_2 = 240^\\circ$',
+        explanation: 'The reference angle is $\\theta_R = 60^\\circ$. Since $\\cos\\theta < 0$ in Quadrant II and Quadrant III, $\\theta_1 = 180^\\circ - 60^\\circ = 120^\\circ$ and $\\theta_2 = 180^\\circ + 60^\\circ = 240^\\circ$.'
+      },
+      {
+        id: 14,
+        level: 'Level 3–4',
+        skill: 'Simple Trig Equations',
+        calc: false,
+        type: 'mc',
+        prompt: 'Solve $\\tan\\theta = -\\sqrt{3}$ for $0^\\circ \\le \\theta < 360^\\circ$.',
+        options: [
+          { key: 'a', text: '$120^\\circ,\\; 300^\\circ$' },
+          { key: 'b', text: '$150^\\circ,\\; 330^\\circ$' },
+          { key: 'c', text: '$60^\\circ,\\; 240^\\circ$' },
+          { key: 'd', text: '$120^\\circ,\\; 240^\\circ$' }
+        ],
+        correctKey: 'a',
+        displayAnswer: 'a) $120^\\circ,\\; 300^\\circ$',
+        explanation: 'The reference angle is $\\theta_R = 60^\\circ$. Since $\\tan\\theta < 0$ in Quadrant II and Quadrant IV, $\\theta = 180^\\circ - 60^\\circ = 120^\\circ$ and $\\theta = 360^\\circ - 60^\\circ = 300^\\circ$.'
+      },
+
+      // LEVEL 5 (Q15–Q20)
+      {
+        id: 15,
+        level: 'Level 5',
+        skill: 'Advanced Trig Equations',
+        calc: false,
+        type: 'mc',
+        prompt: 'Solve $2\\cos\\theta + \\sqrt{2} = 0$ for $-180^\\circ \\le \\theta \\le 180^\\circ$.',
+        options: [
+          { key: 'a', text: '$135^\\circ,\\; 225^\\circ$' },
+          { key: 'b', text: '$-135^\\circ,\\; 135^\\circ$' },
+          { key: 'c', text: '$-45^\\circ,\\; 45^\\circ$' },
+          { key: 'd', text: '$-135^\\circ,\\; -45^\\circ$' }
+        ],
+        correctKey: 'b',
+        displayAnswer: 'b) $-135^\\circ,\\; 135^\\circ$',
+        explanation: 'Isolate $\\cos\\theta = -\\frac{\\sqrt{2}}{2}$, giving $\\theta_R = 45^\\circ$ in Quadrant II and Quadrant III. On $[-180^\\circ, 180^\\circ]$, Quadrant II gives $180^\\circ - 45^\\circ = 135^\\circ$ and Quadrant III gives $-(180^\\circ - 45^\\circ) = -135^\\circ$.'
+      },
+      {
+        id: 16,
+        level: 'Level 5',
+        skill: 'Advanced Trig Equations',
+        calc: true,
+        type: 'numeric',
+        prompt: 'Solve $5\\sin\\theta + 3 = 0$ for $0^\\circ \\le \\theta < 360^\\circ$. Enter the <strong>largest</strong> solution, rounded to the nearest tenth of a degree.',
+        fields: [{ id: 'val', label: '$\\theta =$', suffix: '$^\\circ$', expected: 323.1, tol: 0.1 }],
+        displayAnswer: '$323.1^\\circ$',
+        explanation: 'Isolate $\\sin\\theta = -0.6$, so $\\theta_R = \\sin^{-1}(0.6) \\approx 36.87^\\circ$. Since $\\sin\\theta < 0$ in Quadrant III and Quadrant IV, $\\theta \\approx 180^\\circ + 36.87^\\circ = 216.9^\\circ$ and $\\theta \\approx 360^\\circ - 36.87^\\circ = 323.1^\\circ$. The largest solution is $323.1^\\circ$.'
+      },
+      {
+        id: 17,
+        level: 'Level 5',
+        skill: 'Advanced Trig Equations',
+        calc: false,
+        type: 'mc',
+        prompt: 'How many solutions does the equation $2\\sin^2\\theta - \\sin\\theta - 1 = 0$ have on the interval $0^\\circ \\le \\theta < 360^\\circ$?',
+        options: [
+          { key: 'a', text: '$2$' },
+          { key: 'b', text: '$3$' },
+          { key: 'c', text: '$4$' },
+          { key: 'd', text: '$1$' }
+        ],
+        correctKey: 'b',
+        displayAnswer: 'b) $3$',
+        explanation: 'Factor as $(2\\sin\\theta + 1)(\\sin\\theta - 1) = 0$. From $\\sin\\theta = -\\frac{1}{2}$, we get $\\theta = 210^\\circ$ and $330^\\circ$. From $\\sin\\theta = 1$, we get $\\theta = 90^\\circ$. In total, there are $3$ solutions.'
+      },
+      {
+        id: 18,
+        level: 'Level 5',
+        skill: 'Advanced Trig Equations',
+        calc: true,
+        type: 'numeric',
+        prompt: 'Solve $3\\tan\\theta - 4 = 0$ for $180^\\circ \\le \\theta \\le 360^\\circ$. Enter the solution rounded to the nearest tenth of a degree.',
+        fields: [{ id: 'val', label: '$\\theta =$', suffix: '$^\\circ$', expected: 233.1, tol: 0.1 }],
+        displayAnswer: '$233.1^\\circ$',
+        explanation: 'Isolate $\\tan\\theta = \\frac{4}{3} > 0$, which occurs in Quadrant I and Quadrant III. On $[180^\\circ, 360^\\circ]$, only Quadrant III applies. $\\theta_R = \\tan^{-1}\\!\\left(\\frac{4}{3}\\right) \\approx 53.13^\\circ$, so $\\theta = 180^\\circ + 53.13^\\circ \\approx 233.1^\\circ$.'
+      },
+      {
+        id: 19,
+        level: 'Level 5',
+        skill: 'Ambiguous Case of Sine Law',
+        calc: true,
+        type: 'mc',
+        svg: SVG_Q19,
+        prompt: 'In $\\triangle ABC$, $\\angle A = 30^\\circ$, $a = 7\\text{ cm}$, and $b = 10\\text{ cm}$ (diagram not to scale). How many distinct triangles can be formed with these measurements?',
+        options: [
+          { key: 'a', text: '$0$ triangles' },
+          { key: 'b', text: '$1$ triangle' },
+          { key: 'c', text: '$2$ triangles' },
+          { key: 'd', text: 'Infinitely many triangles' }
+        ],
+        correctKey: 'c',
+        displayAnswer: 'c) $2$ triangles',
+        explanation: 'Compute the altitude $h = b\\sin A = 10\\sin(30^\\circ) = 5\\text{ cm}$. Since $h < a < b$ ($5 < 7 < 10$), two distinct triangles can be formed.'
+      },
+      {
+        id: 20,
+        level: 'Level 5',
+        skill: 'Ambiguous Case of Sine Law',
+        calc: true,
+        type: 'numeric',
+        prompt: 'In $\\triangle PQR$, $\\angle P = 30^\\circ$, $p = 8\\text{ cm}$, and $q = 12\\text{ cm}$. Two distinct triangles are possible. Find the measure of the <strong>obtuse</strong> angle $\\angle Q$, rounded to the nearest tenth of a degree.',
+        fields: [{ id: 'val', label: '$\\angle Q =$', suffix: '$^\\circ$', expected: 131.4, tol: 0.1 }],
+        displayAnswer: '$131.4^\\circ$',
+        explanation: 'By the Sine Law, $\\frac{\\sin Q}{12} = \\frac{\\sin 30^\\circ}{8} \\implies \\sin Q = \\frac{12(0.5)}{8} = 0.75$. The acute angle is $Q_1 = \\sin^{-1}(0.75) \\approx 48.59^\\circ$, so the obtuse angle is $Q_2 = 180^\\circ - 48.59^\\circ \\approx 131.4^\\circ$ (valid since $30^\\circ + 131.4^\\circ < 180^\\circ$).'
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT (In-page vanilla JS only)
+    // =========================================================================
+    const state = {
+      currentIndex: 0,
+      viewMode: 'quiz', // 'quiz' or 'summary'
+      // answers[q.id] = { submitted: bool, isCorrect: bool, selectedKey?: string, values?: { [fieldId]: string } }
+      answers: {}
+    };
+
+    // KaTeX render helper
+    function renderMath(el) {
+      if (typeof renderMathInElement === 'function' && el) {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '\\(', right: '\\)', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    // Parse numeric input forgivingly (strips whitespace and degree symbol)
+    function parseCleanNumber(raw) {
+      if (typeof raw !== 'string') return NaN;
+      const cleaned = raw.trim().replace(/°/g, '').replace(/\s+/g, '');
+      if (cleaned === '') return NaN;
+      return Number(cleaned);
+    }
+
+    // Score & Progress calculations
+    function getStats() {
+      let answered = 0;
+      let correct = 0;
+      QUESTIONS.forEach(q => {
+        const rec = state.answers[q.id];
+        if (rec && rec.submitted) {
+          answered++;
+          if (rec.isCorrect) correct++;
+        }
+      });
+      return { answered, correct, total: QUESTIONS.length };
+    }
+
+    function updateHeaderBadges() {
+      const { answered, correct, total } = getStats();
+      document.getElementById('scoreBadge').textContent = `Score: ${correct} / ${total}`;
+      document.getElementById('progressBadge').textContent = `Answered: ${answered} / ${total}`;
+
+      const summaryBtn = document.getElementById('summaryBtn');
+      if (answered === total) {
+        summaryBtn.className = 'btn-primary text-sm font-semibold px-4 py-2.5 rounded-lg cursor-pointer';
+      } else {
+        summaryBtn.className = 'btn-outline text-sm font-semibold px-4 py-2.5 rounded-lg cursor-pointer';
+      }
+    }
+
+    // Render Top Navigation Bar (1..20)
+    function renderNavBar() {
+      const nav = document.getElementById('questionNavBar');
+      nav.innerHTML = '';
+      QUESTIONS.forEach((q, idx) => {
+        const rec = state.answers[q.id];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = q.id;
+        btn.setAttribute('aria-label', `Go to Question ${q.id}`);
+
+        let classes = 'nav-pill h-9 rounded-lg text-xs sm:text-sm font-semibold cursor-pointer flex items-center justify-center';
+        if (rec && rec.submitted) {
+          classes += rec.isCorrect ? ' is-correct' : ' is-incorrect';
+        }
+        if (state.viewMode === 'quiz' && idx === state.currentIndex) {
+          classes += ' is-current';
+        }
+        btn.className = classes;
+
+        btn.addEventListener('click', () => {
+          state.viewMode = 'quiz';
+          state.currentIndex = idx;
+          renderApp();
+        });
+        nav.appendChild(btn);
+      });
+    }
+
+    // Render Current Question Card
+    function renderQuestionCard() {
+      const q = QUESTIONS[state.currentIndex];
+      const rec = state.answers[q.id] || { submitted: false, isCorrect: false, selectedKey: null, values: {} };
+      const card = document.getElementById('questionCard');
+
+      const calcBadge = q.calc
+        ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-50 text-[#C8102E] border border-red-200">Calculator Allowed</span>`
+        : `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#2C2A29] text-white">No Calculator</span>`;
+
+      let inputHtml = '';
+
+      if (q.type === 'mc') {
+        inputHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5" role="radiogroup" aria-label="Answer choices">`;
+        q.options.forEach(opt => {
+          let optClass = 'mc-option flex items-center gap-3 p-3.5 rounded-xl cursor-pointer text-left w-full';
+          if (rec.submitted) {
+            optClass += ' is-locked cursor-default';
+            if (opt.key === q.correctKey) {
+              optClass += ' is-correct-reveal';
+            } else if (rec.selectedKey === opt.key && !rec.isCorrect) {
+              optClass += ' is-wrong-reveal';
+            }
+          } else if (rec.selectedKey === opt.key) {
+            optClass += ' is-selected';
+          }
+
+          inputHtml += `
+            <button type="button" class="${optClass}" data-mc-key="${opt.key}" ${rec.submitted ? 'disabled' : ''}>
+              <span class="shrink-0 w-7 h-7 rounded-full border border-stone-300 bg-white flex items-center justify-center text-xs font-bold text-sgsblack">
+                ${opt.key})
+              </span>
+              <span class="text-sm sm:text-base text-sgsblack font-medium">${opt.text}</span>
+            </button>
+          `;
+        });
+        inputHtml += `</div>`;
+      } else {
+        inputHtml = `<div class="mt-5 flex flex-wrap items-center gap-4">`;
+        q.fields.forEach(f => {
+          const val = (rec.values && rec.values[f.id] !== undefined) ? rec.values[f.id] : '';
+          inputHtml += `
+            <div class="flex items-center gap-2 bg-stone-50 border border-stone-200 rounded-xl px-3.5 py-2.5">
+              <label for="input-${q.id}-${f.id}" class="text-sm sm:text-base font-semibold text-sgsblack">${f.label}</label>
+              <input
+                id="input-${q.id}-${f.id}"
+                data-field-id="${f.id}"
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                placeholder="Enter value"
+                value="${val.replace(/"/g, '&quot;')}"
+                ${rec.submitted ? 'disabled' : ''}
+                class="w-28 sm:w-32 px-3 py-1.5 rounded-lg border border-stone-300 bg-white text-sm sm:text-base font-semibold text-sgsblack focus:outline-none focus:ring-2 focus:ring-[#C8102E] focus:border-[#C8102E] disabled:bg-stone-100 disabled:text-stone-600"
+              />
+              ${f.suffix ? `<span class="text-sm sm:text-base font-semibold text-sgsblack">${f.suffix}</span>` : ''}
+            </div>
+          `;
+        });
+        inputHtml += `</div>`;
+      }
+
+      // Feedback Box (if submitted)
+      let feedbackHtml = '';
+      if (rec.submitted) {
+        if (rec.isCorrect) {
+          feedbackHtml = `
+            <div class="mt-6 p-4 sm:p-5 rounded-xl bg-emerald-50 border border-emerald-200 border-l-4 border-l-emerald-600">
+              <div class="flex items-center gap-2 text-emerald-800 font-bold text-sm sm:text-base mb-1.5">
+                <span>&#10003; Correct!</span>
+              </div>
+              <p class="text-sm text-stone-700 leading-relaxed">
+                <strong>Worked Explanation:</strong> ${q.explanation}
+              </p>
+            </div>
+          `;
+        } else {
+          feedbackHtml = `
+            <div class="mt-6 p-4 sm:p-5 rounded-xl bg-rose-50 border border-rose-200 border-l-4 border-l-[#C8102E]">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[#C8102E] font-bold text-sm sm:text-base mb-1.5">
+                <span>&#10007; Incorrect</span>
+                <span class="text-xs sm:text-sm bg-white px-2.5 py-0.5 rounded-md border border-rose-200 text-sgsblack">
+                  Correct Answer: ${q.displayAnswer}
+                </span>
+              </div>
+              <p class="text-sm text-stone-700 leading-relaxed">
+                <strong>Worked Explanation:</strong> ${q.explanation}
+              </p>
+            </div>
+          `;
+        }
+      }
+
+      card.innerHTML = `
+        <!-- Metadata Row -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-stone-200">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-sm font-extrabold text-sgsblack">Question ${q.id} of ${QUESTIONS.length}</span>
+            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-stone-100 text-sgsblack border border-stone-200">${q.level}</span>
+            <span class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-stone-50 text-stone-600 border border-stone-200">${q.skill}</span>
+          </div>
+          <div>${calcBadge}</div>
+        </div>
+
+        <!-- Question Body -->
+        <div class="text-base sm:text-[17px] leading-relaxed text-sgsblack">
+          <p>${q.prompt}</p>
+          ${q.svg ? `<div class="my-4">${q.svg}</div>` : ''}
+        </div>
+
+        <!-- Answer Input Area -->
+        ${inputHtml}
+
+        <!-- Validation Error Message (inline, no alert) -->
+        <p id="inlineError" class="hidden mt-3 text-xs sm:text-sm font-semibold text-[#C8102E]"></p>
+
+        <!-- Check Answer Button -->
+        ${!rec.submitted ? `
+          <div class="mt-5">
+            <button id="checkAnswerBtn" type="button" class="btn-primary text-sm font-bold px-5 py-2.5 rounded-lg cursor-pointer">
+              Check Answer
+            </button>
+          </div>
+        ` : ''}
+
+        <!-- Immediate Feedback Box -->
+        ${feedbackHtml}
+      `;
+
+      // Bind MC Option clicks
+      if (q.type === 'mc' && !rec.submitted) {
+        card.querySelectorAll('[data-mc-key]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-mc-key');
+            if (!state.answers[q.id]) {
+              state.answers[q.id] = { submitted: false, isCorrect: false, selectedKey: key };
+            } else {
+              state.answers[q.id].selectedKey = key;
+            }
+            renderQuestionCard();
+          });
+        });
+      }
+
+      // Bind Numeric Inputs (save draft & Enter key)
+      if (q.type === 'numeric' && !rec.submitted) {
+        const inputs = card.querySelectorAll('input[data-field-id]');
+        inputs.forEach(inp => {
+          inp.addEventListener('input', () => {
+            if (!state.answers[q.id]) {
+              state.answers[q.id] = { submitted: false, isCorrect: false, values: {} };
+            }
+            if (!state.answers[q.id].values) state.answers[q.id].values = {};
+            state.answers[q.id].values[inp.getAttribute('data-field-id')] = inp.value;
+          });
+          inp.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              handleCheckAnswer(q);
+            }
+          });
+        });
+      }
+
+      // Bind Check Answer button
+      const checkBtn = document.getElementById('checkAnswerBtn');
+      if (checkBtn) {
+        checkBtn.addEventListener('click', () => handleCheckAnswer(q));
+      }
+
+      // Update Prev/Next button states
+      document.getElementById('prevBtn').disabled = state.currentIndex === 0;
+      const nextBtn = document.getElementById('nextBtn');
+      if (state.currentIndex === QUESTIONS.length - 1) {
+        nextBtn.textContent = 'Finish & View Summary →';
+      } else {
+        nextBtn.textContent = 'Next Question →';
+      }
+
+      renderMath(card);
+    }
+
+    // Handle Answer Submission & Grading
+    function handleCheckAnswer(q) {
+      const errorEl = document.getElementById('inlineError');
+      const rec = state.answers[q.id] || { submitted: false, isCorrect: false, selectedKey: null, values: {} };
+
+      if (q.type === 'mc') {
+        if (!rec.selectedKey) {
+          errorEl.textContent = 'Please select an answer choice before checking.';
+          errorEl.classList.remove('hidden');
+          return;
+        }
+        rec.submitted = true;
+        rec.isCorrect = rec.selectedKey === q.correctKey;
+        state.answers[q.id] = rec;
+      } else {
+        const values = {};
+        let allValid = true;
+        let allCorrect = true;
+
+        q.fields.forEach(f => {
+          const inp = document.getElementById(`input-${q.id}-${f.id}`);
+          const raw = inp ? inp.value : '';
+          values[f.id] = raw;
+          const num = parseCleanNumber(raw);
+          if (isNaN(num)) {
+            allValid = false;
+          } else if (Math.abs(num - f.expected) > f.tol) {
+            allCorrect = false;
+          }
+        });
+
+        if (!allValid) {
+          errorEl.textContent = 'Please enter a valid numeric value in each box.';
+          errorEl.classList.remove('hidden');
+          return;
+        }
+
+        rec.values = values;
+        rec.submitted = true;
+        rec.isCorrect = allCorrect;
+        state.answers[q.id] = rec;
+      }
+
+      renderApp();
+    }
+
+    // Render Final Summary View
+    function renderSummaryView() {
+      const { answered, correct, total } = getStats();
+      const pct = Math.round((correct / total) * 100);
+      const levels = ['Level 1–2', 'Level 3–4', 'Level 5'];
+
+      const levelCards = levels.map(lvl => {
+        const qs = QUESTIONS.filter(q => q.level === lvl);
+        const lvlCorrect = qs.filter(q => state.answers[q.id] && state.answers[q.id].isCorrect).length;
+        return `
+          <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 text-center">
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-500">${lvl}</p>
+            <p class="text-2xl font-extrabold text-sgsblack mt-1">${lvlCorrect} / ${qs.length}</p>
+            <p class="text-xs text-stone-500 mt-0.5">${Math.round((lvlCorrect / qs.length) * 100)}% correct</p>
+          </div>
+        `;
+      }).join('');
+
+      const rows = QUESTIONS.map((q, idx) => {
+        const rec = state.answers[q.id];
+        let statusBadge = `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-stone-100 text-stone-600">Unanswered</span>`;
+        if (rec && rec.submitted) {
+          statusBadge = rec.isCorrect
+            ? `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Correct</span>`
+            : `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-[#C8102E]">Incorrect</span>`;
+        }
+        return `
+          <tr class="border-b border-stone-200 hover:bg-stone-50 cursor-pointer" data-jump-idx="${idx}">
+            <td class="py-2.5 px-3 font-bold text-sgsblack">Q${q.id}</td>
+            <td class="py-2.5 px-3 text-xs sm:text-sm text-stone-600">${q.level}</td>
+            <td class="py-2.5 px-3 text-xs sm:text-sm text-stone-700">${q.skill}</td>
+            <td class="py-2.5 px-3">${statusBadge}</td>
+            <td class="py-2.5 px-3 text-xs sm:text-sm font-medium text-sgsblack">${q.displayAnswer}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const summaryEl = document.getElementById('summaryView');
+      summaryEl.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-stone-200">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-sgsred">Quiz Summary</p>
+            <h2 class="text-2xl font-extrabold text-sgsblack mt-0.5">Final Score: ${correct} / ${total} (${pct}%)</h2>
+            <p class="text-sm text-stone-500 mt-1">You answered ${answered} of ${total} questions. Click any row below to review its worked explanation.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="retryQuizBtn" type="button" class="btn-primary text-sm font-bold px-4 py-2.5 rounded-lg cursor-pointer">
+              Retry Quiz
+            </button>
+            <button id="summaryPrintBtn" type="button" class="btn-dark text-sm font-bold px-4 py-2.5 rounded-lg cursor-pointer">
+              Print Quiz
+            </button>
+          </div>
+        </div>
+
+        <!-- Level Breakdown -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-5">
+          ${levelCards}
+        </div>
+
+        <!-- Full Review Table -->
+        <div class="overflow-x-auto border border-stone-200 rounded-xl">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-stone-100 border-b border-stone-200 text-xs font-bold uppercase tracking-wider text-stone-600">
+                <th class="py-2.5 px-3">Q#</th>
+                <th class="py-2.5 px-3">Level</th>
+                <th class="py-2.5 px-3">Skill</th>
+                <th class="py-2.5 px-3">Status</th>
+                <th class="py-2.5 px-3">Correct Answer</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      // Clickable review rows
+      summaryEl.querySelectorAll('[data-jump-idx]').forEach(tr => {
+        tr.addEventListener('click', () => {
+          state.currentIndex = Number(tr.getAttribute('data-jump-idx'));
+          state.viewMode = 'quiz';
+          renderApp();
+        });
+      });
+
+      // Retry Quiz button
+      document.getElementById('retryQuizBtn').addEventListener('click', () => {
+        state.answers = {};
+        state.currentIndex = 0;
+        state.viewMode = 'quiz';
+        renderApp();
+      });
+
+      // Print Quiz button
+      document.getElementById('summaryPrintBtn').addEventListener('click', triggerPrintQuiz);
+
+      renderMath(summaryEl);
+    }
+
+    // Master Render
+    function renderApp() {
+      updateHeaderBadges();
+      renderNavBar();
+
+      const quizView = document.getElementById('quizView');
+      const summaryView = document.getElementById('summaryView');
+
+      if (state.viewMode === 'summary') {
+        quizView.classList.add('hidden');
+        summaryView.classList.remove('hidden');
+        renderSummaryView();
+      } else {
+        summaryView.classList.add('hidden');
+        quizView.classList.remove('hidden');
+        renderQuestionCard();
+      }
+    }
+
+    // =========================================================================
+    // PRINT QUIZ BUILDER (Scrollable 20 Questions + Last-Page Answer Key Table)
+    // =========================================================================
+    function buildPrintView() {
+      const printEl = document.getElementById('print-view');
+
+      const questionsHtml = QUESTIONS.map(q => {
+        const calcLabel = q.calc ? 'Calculator Allowed' : 'No Calculator';
+        let bodyHtml = '';
+        if (q.type === 'mc') {
+          bodyHtml = `
+            <div class="grid grid-cols-2 gap-x-6 gap-y-1.5 mt-2 ml-4 text-sm">
+              ${q.options.map(o => `<div><strong>${o.key})</strong> ${o.text}</div>`).join('')}
+            </div>
+          `;
+        } else {
+          bodyHtml = `
+            <div class="mt-3 ml-4 flex flex-wrap gap-6 text-sm">
+              ${q.fields.map(f => `
+                <div class="flex items-end gap-1.5">
+                  <span class="font-semibold">${f.label}</span>
+                  <span class="inline-block w-24 border-b border-stone-500"></span>
+                  <span>${f.suffix}</span>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+
+        return `
+          <div class="print-q-block mb-4 pb-3 border-b border-stone-200">
+            <div class="flex items-center justify-between text-xs text-stone-600 mb-1">
+              <span class="font-bold text-black">Question ${q.id} &middot; ${q.level} (${q.skill})</span>
+              <span class="font-semibold">${calcLabel}</span>
+            </div>
+            <div class="text-sm leading-snug text-black">${q.prompt}</div>
+            ${q.svg ? `<div class="my-2">${q.svg}</div>` : ''}
+            ${bodyHtml}
+          </div>
+        `;
+      }).join('');
+
+      const answerKeyRows = QUESTIONS.map(q => `
+        <tr class="border-b border-stone-300">
+          <td class="py-1.5 px-3 font-bold">${q.id}</td>
+          <td class="py-1.5 px-3">${q.level}</td>
+          <td class="py-1.5 px-3">${q.calc ? 'Calculator Allowed' : 'No Calculator'}</td>
+          <td class="py-1.5 px-3 font-semibold">${q.displayAnswer}</td>
+        </tr>
+      `).join('');
+
+      printEl.innerHTML = `
+        <!-- Printable Quiz Header -->
+        <div class="border-b-2 border-[#C8102E] pb-3 mb-5">
+          <h1 class="text-xl font-extrabold text-black">Pre-Calculus 11: Trigonometry Quiz</h1>
+          <p class="text-xs text-stone-600 mt-0.5">Unit: Trigonometry &middot; 20 Questions &middot; Mixed Calculator Policy</p>
+          <div class="grid grid-cols-3 gap-6 mt-4 text-xs">
+            <div class="flex items-end gap-1.5"><span class="font-bold">Name:</span><span class="flex-1 border-b border-stone-500"></span></div>
+            <div class="flex items-end gap-1.5"><span class="font-bold">Date:</span><span class="flex-1 border-b border-stone-500"></span></div>
+            <div class="flex items-end gap-1.5"><span class="font-bold">Block:</span><span class="flex-1 border-b border-stone-500"></span></div>
+          </div>
+        </div>
+
+        <!-- All 20 Questions -->
+        <div>${questionsHtml}</div>
+
+        <!-- Last Page: Answer Key Table -->
+        <div class="print-answer-key pt-2">
+          <h2 class="text-lg font-extrabold text-black border-b-2 border-[#C8102E] pb-2 mb-4">
+            Pre-Calculus 11: Trigonometry Quiz — Answer Key
+          </h2>
+          <table class="w-full text-left border-collapse border border-stone-300 text-xs">
+            <thead>
+              <tr class="bg-stone-100 border-b border-stone-300 font-bold">
+                <th class="py-2 px-3">Q#</th>
+                <th class="py-2 px-3">Level</th>
+                <th class="py-2 px-3">Calculator Policy</th>
+                <th class="py-2 px-3">Correct Answer</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${answerKeyRows}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      renderMath(printEl);
+    }
+
+    function triggerPrintQuiz() {
+      buildPrintView();
+      window.print();
+    }
+
+    // =========================================================================
+    // GLOBAL EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderApp();
+      }
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      if (state.currentIndex < QUESTIONS.length - 1) {
+        state.currentIndex++;
+        renderApp();
+      } else {
+        state.viewMode = 'summary';
+        renderApp();
+      }
+    });
+
+    document.getElementById('summaryBtn').addEventListener('click', () => {
+      state.viewMode = 'summary';
+      renderApp();
+    });
+
+    document.getElementById('topSummaryLink').addEventListener('click', () => {
+      state.viewMode = 'summary';
+      renderApp();
+    });
+
+    document.getElementById('headerPrintBtn').addEventListener('click', triggerPrintQuiz);
+
+    // Initialize after all scripts (including synchronous KaTeX) finish loading
+    window.addEventListener('load', () => {
+      renderApp();
+      renderMath(document.body);
+    });
+  </script>
+</body>
+</html>
