@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math 8 Accel: Pythagoras, Surface Area &amp; Volume</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+
+    <style>
+        :root {
+            --level1: #e67e22; 
+            --level2: #f39c12;
+            --level3: #27ae60;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+            --secondary: #3498db;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f6f7;
+            color: var(--dark);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 90vh;
+            user-select: none;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            max-width: 880px;
+            width: 100%;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            color: var(--dark);
+            font-size: 26px;
+            margin-top: 0;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 15px;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+        .calc-badge {
+            display: inline-block;
+            background: #d5f5e3;
+            color: #1e8449;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        /* --- Menu Layout --- */
+        #menuScreen { display: block; }
+        
+        .level-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: left;
+            background: white;
+            border: 2px solid var(--level1);
+        }
+        
+        .level-section.lvl-2 { border-color: var(--level2); }
+        .level-section.lvl-3 { border-color: var(--level3); }
+
+        .level-title { 
+            background: var(--level1); 
+            color: white; 
+            display: inline-block; 
+            padding: 5px 15px; 
+            border-radius: 5px; 
+            margin-top: -35px; 
+            margin-bottom: 15px; 
+            font-weight: bold; 
+        }
+        
+        .lvl-2 .level-title { background: var(--level2); }
+        .lvl-3 .level-title { background: var(--level3); }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .menu-btn {
+            background-color: var(--light);
+            color: var(--dark);
+            border: 2px solid #bdc3c7;
+            padding: 12px 15px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            display: flex;
+            align-items: center;
+        }
+
+        .menu-btn span {
+            background-color: var(--level1);
+            color: white;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 12px;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+        
+        .lvl-2 .menu-btn span { background-color: var(--level2); }
+        .lvl-3 .menu-btn span { background-color: var(--level3); }
+
+        .menu-btn:hover {
+            background-color: var(--level1);
+            color: white;
+            border-color: var(--level1);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(230, 126, 34, 0.25);
+        }
+        
+        .lvl-2 .menu-btn:hover { background-color: var(--level2); border-color: var(--level2); box-shadow: 0 4px 10px rgba(243, 156, 18, 0.25); }
+        .lvl-3 .menu-btn:hover { background-color: var(--level3); border-color: var(--level3); box-shadow: 0 4px 10px rgba(39, 174, 96, 0.25); }
+
+        .menu-btn:hover span { background-color: white; color: var(--level1); }
+        .lvl-2 .menu-btn:hover span { color: var(--level2); }
+        .lvl-3 .menu-btn:hover span { color: var(--level3); }
+
+        /* --- Game Screen --- */
+        #gameScreen { display: none; animation: fadeIn 0.3s ease; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .icon-btn {
+            background-color: #ecf0f1;
+            color: #7f8c8d;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+        .icon-btn:hover { background-color: #e0e6ed; }
+
+        .streak-counter {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--secondary);
+            background: #ebf5fb;
+            padding: 10px 15px;
+            border-radius: 10px;
+            border: 2px solid var(--secondary);
+        }
+
+        .prompt-text {
+            font-size: 19px;
+            color: var(--dark);
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .problem-display {
+            font-size: 28px;
+            margin: 0 0 22px 0;
+            padding: 18px 20px;
+            background-color: #fdfbf7;
+            border-radius: 12px;
+            border: 2px solid var(--level1);
+            color: var(--dark);
+            min-height: 110px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s;
+            overflow-x: auto;
+            line-height: 1.4;
+        }
+
+        .problem-display svg, .option-btn svg {
+            max-width: 100%;
+            height: auto;
+            overflow: visible;
+        }
+        
+        .problem-display.error {
+            background-color: #fadbd8;
+            border-color: #e74c3c;
+            animation: shake 0.4s;
+        }
+
+        .dim-caption {
+            font-size: 16px;
+            color: #34495e;
+            margin-top: 8px;
+            font-weight: 600;
+        }
+
+        #errorAlert {
+            display: none;
+            color: #c0392b;
+            font-weight: bold;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #fadbd8;
+            border-radius: 8px;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .option-btn {
+            flex: 1 1 calc(50% - 15px); 
+            background-color: white;
+            color: var(--dark);
+            border: 2px solid #bdc3c7;
+            padding: 15px 10px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 0 #bdc3c7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 60px;
+            box-sizing: border-box;
+        }
+        
+        .option-btn.full-width { flex: 1 1 100%; }
+        .option-btn.svg-opt { padding: 10px; min-height: 130px; }
+
+        .option-btn:hover {
+            background-color: #f0f8ff;
+            border-color: var(--secondary);
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 var(--secondary);
+        }
+
+        .option-btn:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        .option-btn.correct {
+            background-color: #e8f8f5 !important;
+            border-color: #27ae60 !important;
+            color: #27ae60 !important;
+            box-shadow: 0 4px 0 #2ecc71 !important;
+        }
+
+        .option-btn.wrong {
+            background-color: #fadbd8 !important;
+            border-color: #c0392b !important;
+            color: #c0392b !important;
+            box-shadow: 0 2px 0 #e74c3c !important;
+            transform: translateY(2px);
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+        }
+
+        .confetti {
+            position: absolute;
+            font-size: 30px;
+            pointer-events: none;
+            animation: floatUp 1s ease-out forwards;
+            z-index: 100;
+        }
+
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-80px) scale(1.5); }
+        }
+
+        @media (max-width: 600px) {
+            .menu-grid { grid-template-columns: 1fr; }
+            .option-btn { flex: 1 1 100%; font-size: 18px; } 
+            .problem-display { font-size: 22px; padding: 14px; }
+            .prompt-text { font-size: 17px; }
+            .container { padding: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <!-- Menu Screen -->
+    <div id="menuScreen">
+        <h1>Pythagoras, SA &amp; Volume</h1>
+        <p class="subtitle">Math 8 Accelerated <span class="calc-badge">Calculators Required</span></p>
+        
+        <div class="level-section">
+            <div class="level-title">Emerging Level</div>
+            <div class="menu-grid">
+                <button class="menu-btn" onclick="startGame(1)"><span>1</span> Identify 3D Solids (Sketch / Net)</button>
+                <button class="menu-btn" onclick="startGame(2)"><span>2</span> Match Solid to Net Diagram</button>
+                <button class="menu-btn" onclick="startGame(3)" style="grid-column: 1 / -1;"><span>3</span> Surface Area from Net Diagrams</button>
+            </div>
+        </div>
+
+        <div class="level-section lvl-2">
+            <div class="level-title">Developing Level</div>
+            <div class="menu-grid">
+                <button class="menu-btn" onclick="startGame(4)"><span>4</span> Rectangular Prisms (SA &amp; Vol)</button>
+                <button class="menu-btn" onclick="startGame(5)"><span>5</span> Cylinders (SA &amp; Vol)</button>
+                <button class="menu-btn" onclick="startGame(6)"><span>6</span> Solve Right Triangles</button>
+                <button class="menu-btn" onclick="startGame(7)"><span>7</span> Verify Right Triangles</button>
+            </div>
+        </div>
+
+        <div class="level-section lvl-3">
+            <div class="level-title">Proficient Level</div>
+            <div class="menu-grid">
+                <button class="menu-btn" onclick="startGame(8)"><span>8</span> Triangular Prisms (SA &amp; Vol)</button>
+                <button class="menu-btn" onclick="startGame(9)"><span>9</span> Cones (SA &amp; Vol)</button>
+                <button class="menu-btn" onclick="startGame(10)"><span>10</span> Spheres (SA &amp; Vol)</button>
+                <button class="menu-btn" onclick="startGame(11)"><span>11</span> Volume of Composite Solids</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen">
+        <div class="game-header">
+            <div>
+                <button class="icon-btn" onclick="showMenu()">&#128281; Menu</button>
+            </div>
+            <div class="streak-counter">&#128293; Streak: <span id="streakDisplay">0</span> | &#127942; Best: <span id="highStreakDisplay">0</span></div>
+        </div>
+
+        <div id="errorAlert"></div>
+
+        <div class="prompt-text" id="promptTitle">Question:</div>
+        <div class="problem-display" id="problemDisplay"></div>
+        <div class="options-grid" id="optionsGrid"></div>
+    </div>
+
+</div>
+
+<script>
+    let currentMode = 1;
+    let currentStreak = 0;
+    let highestStreak = 0; 
+    let isTransitioning = false;
+    let lastPrompt = "";
+
+    // --- Audio System ---
+    let audioCtx;
+    function lazyInitAudio() { 
+        if (audioCtx) return;
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) {
+            try { audioCtx = new AudioContext(); if (audioCtx.state === 'suspended') audioCtx.resume(); } 
+            catch(e) {}
+        }
+    }
+    function playTone(freq, type, duration, vol) {
+        lazyInitAudio();
+        if (!audioCtx) return;
+        try {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+            osc.start(); osc.stop(audioCtx.currentTime + duration);
+        } catch(e) {}
+    }
+    function playSuccess() { playTone(523.25, 'triangle', 0.15, 0.3); setTimeout(() => playTone(659.25, 'triangle', 0.2, 0.3), 100); setTimeout(() => playTone(783.99, 'triangle', 0.4, 0.3), 200); }
+    function playWrong() { playTone(200, 'sine', 0.3, 0.3); }
+
+    // --- Utilities ---
+    function getRandomInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+    function getRandomEl(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+    function shuffle(arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
+
+    function fmtNum(val, dec = 1) {
+        if (Number.isInteger(val)) return val.toString();
+        return Number(val.toFixed(dec)).toString();
+    }
+
+    const pythTriples = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25]];
+
+    // =========================================================
+    // SVG DIAGRAM GENERATORS (Expanded ViewBoxes for Full Label Visibility)
+    // =========================================================
+
+    function svgRectPrism(l = "", w = "", h = "", size = 260) {
+        return `<svg width="${size}" height="${Math.round(size * 0.65)}" viewBox="-35 10 295 165">
+            <!-- Back hidden edges -->
+            <line x1="70" y1="30" x2="70" y2="105" stroke="#95a5a6" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <line x1="70" y1="105" x2="185" y2="105" stroke="#95a5a6" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <line x1="35" y1="140" x2="70" y2="105" stroke="#95a5a6" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <!-- Top face -->
+            <polygon points="35,65 70,30 185,30 150,65" fill="#d6eaf8" stroke="#2c3e50" stroke-width="2"/>
+            <!-- Right face -->
+            <polygon points="150,65 185,30 185,105 150,140" fill="#aed6f1" stroke="#2c3e50" stroke-width="2"/>
+            <!-- Front face -->
+            <polygon points="35,65 150,65 150,140 35,140" fill="#ebf5fb" stroke="#2c3e50" stroke-width="2"/>
+            ${l ? `<text x="92" y="162" font-family="sans-serif" font-size="15" font-weight="bold" fill="#2c3e50" text-anchor="middle">${l}</text>` : ""}
+            ${w ? `<text x="176" y="136" font-family="sans-serif" font-size="15" font-weight="bold" fill="#2980b9" text-anchor="start">${w}</text>` : ""}
+            ${h ? `<text x="26" y="108" font-family="sans-serif" font-size="15" font-weight="bold" fill="#e67e22" text-anchor="end">${h}</text>` : ""}
+        </svg>`;
+    }
+
+    function svgCube(size = 170) {
+        return `<svg width="${size}" height="${Math.round(size*0.85)}" viewBox="0 0 200 170">
+            <line x1="75" y1="30" x2="75" y2="105" stroke="#95a5a6" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <line x1="75" y1="105" x2="150" y2="105" stroke="#95a5a6" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <line x1="45" y1="135" x2="75" y2="105" stroke="#95a5a6" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <polygon points="45,60 75,30 150,30 120,60" fill="#d6eaf8" stroke="#2c3e50" stroke-width="2"/>
+            <polygon points="120,60 150,30 150,105 120,135" fill="#aed6f1" stroke="#2c3e50" stroke-width="2"/>
+            <polygon points="45,60 120,60 120,135 45,135" fill="#ebf5fb" stroke="#2c3e50" stroke-width="2"/>
+        </svg>`;
+    }
+
+    function svgCylinder(radLabel = "", hLabel = "", isDiameter = false, size = 240) {
+        let topLine = isDiameter
+            ? `<line x1="55" y1="45" x2="145" y2="45" stroke="#e74c3c" stroke-width="2.5"/>`
+            : `<line x1="100" y1="45" x2="145" y2="45" stroke="#e74c3c" stroke-width="2.5"/><circle cx="100" cy="45" r="2.5" fill="#e74c3c"/>`;
+        let radTextX = isDiameter ? 100 : 123;
+        return `<svg width="${size}" height="${Math.round(size * 0.78)}" viewBox="10 0 245 190">
+            <!-- Body -->
+            <path d="M55,45 L55,150 A45,16 0 0,0 145,150 L145,45 Z" fill="#ebf5fb" stroke="#2c3e50" stroke-width="2"/>
+            <!-- Back bottom arc -->
+            <path d="M55,150 A45,16 0 0,1 145,150" fill="none" stroke="#95a5a6" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <!-- Top ellipse -->
+            <ellipse cx="100" cy="45" rx="45" ry="16" fill="#d6eaf8" stroke="#2c3e50" stroke-width="2"/>
+            ${radLabel ? topLine : ""}
+            ${radLabel ? `<text x="${radTextX}" y="20" font-family="sans-serif" font-size="15" font-weight="bold" fill="#c0392b" text-anchor="middle">${radLabel}</text>` : ""}
+            ${hLabel ? `<text x="156" y="102" font-family="sans-serif" font-size="15" font-weight="bold" fill="#2c3e50" text-anchor="start">${hLabel}</text>` : ""}
+        </svg>`;
+    }
+
+    function svgTriPrism(aLabel = "", bLabel = "", cLabel = "", lLabel = "", size = 240) {
+        return `<svg width="${size}" height="${Math.round(size*0.72)}" viewBox="-15 10 275 175">
+            <!-- Back hidden lines -->
+            <line x1="85" y1="30" x2="85" y2="105" stroke="#95a5a6" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <line x1="85" y1="105" x2="195" y2="105" stroke="#95a5a6" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <line x1="40" y1="145" x2="85" y2="105" stroke="#95a5a6" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <!-- Slanted top face -->
+            <polygon points="40,70 85,30 195,105 150,145" fill="#d6eaf8" stroke="#2c3e50" stroke-width="2"/>
+            <!-- Front right-triangle face -->
+            <polygon points="40,70 40,145 150,145" fill="#ebf5fb" stroke="#2c3e50" stroke-width="2"/>
+            <!-- Right angle mark -->
+            <polyline points="40,133 52,133 52,145" fill="none" stroke="#2c3e50" stroke-width="1.8"/>
+            ${aLabel ? `<text x="32" y="112" font-family="sans-serif" font-size="14" font-weight="bold" fill="#e67e22" text-anchor="end">${aLabel}</text>` : ""}
+            ${bLabel ? `<text x="95" y="165" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2c3e50" text-anchor="middle">${bLabel}</text>` : ""}
+            ${cLabel ? `<text x="103" y="102" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2980b9" text-anchor="middle">${cLabel}</text>` : ""}
+            ${lLabel ? `<text x="182" y="135" font-family="sans-serif" font-size="14" font-weight="bold" fill="#27ae60" text-anchor="start">${lLabel}</text>` : ""}
+        </svg>`;
+    }
+
+    function svgCone(rLabel = "", hLabel = "", sLabel = "", size = 225) {
+        return `<svg width="${size}" height="${Math.round(size*0.82)}" viewBox="-15 5 255 190">
+            <!-- Cone fill -->
+            <path d="M105,25 L50,148 A55,18 0 0,0 160,148 Z" fill="#ebf5fb" stroke="#2c3e50" stroke-width="2"/>
+            <!-- Back ellipse arc -->
+            <path d="M50,148 A55,18 0 0,1 160,148" fill="none" stroke="#95a5a6" stroke-width="1.5" stroke-dasharray="4,4"/>
+            ${hLabel ? `<line x1="105" y1="25" x2="105" y2="148" stroke="#e67e22" stroke-width="2" stroke-dasharray="4,3"/>
+                        <polyline points="105,138 115,138 115,148" fill="none" stroke="#2c3e50" stroke-width="1.5"/>` : ""}
+            ${rLabel ? `<line x1="105" y1="148" x2="160" y2="148" stroke="#e74c3c" stroke-width="2.5"/><circle cx="105" cy="148" r="2.5" fill="#e74c3c"/>` : ""}
+            ${hLabel ? `<text x="98" y="102" font-family="sans-serif" font-size="14" font-weight="bold" fill="#e67e22" text-anchor="end">${hLabel}</text>` : ""}
+            ${rLabel ? `<text x="132" y="178" font-family="sans-serif" font-size="14" font-weight="bold" fill="#c0392b" text-anchor="middle">${rLabel}</text>` : ""}
+            ${sLabel ? `<text x="144" y="88" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2980b9" text-anchor="start">${sLabel}</text>` : ""}
+        </svg>`;
+    }
+
+    function svgSphere(radLabel = "", isDiameter = false, size = 185) {
+        let line = isDiameter
+            ? `<line x1="40" y1="90" x2="160" y2="90" stroke="#e74c3c" stroke-width="2.5"/>`
+            : `<line x1="100" y1="90" x2="160" y2="90" stroke="#e74c3c" stroke-width="2.5"/><circle cx="100" cy="90" r="3" fill="#e74c3c"/>`;
+        let tx = isDiameter ? 100 : 130;
+        return `<svg width="${size}" height="${size}" viewBox="0 0 200 180">
+            <defs>
+                <radialGradient id="sphereGrad" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="100%" stop-color="#aed6f1"/>
+                </radialGradient>
+            </defs>
+            <circle cx="100" cy="90" r="60" fill="url(#sphereGrad)" stroke="#2c3e50" stroke-width="2"/>
+            <path d="M40,90 A60,18 0 0,0 160,90" fill="none" stroke="#2c3e50" stroke-width="1.5"/>
+            <path d="M40,90 A60,18 0 0,1 160,90" fill="none" stroke="#7f8c8d" stroke-width="1.5" stroke-dasharray="4,4"/>
+            ${radLabel ? line : ""}
+            ${radLabel ? `<text x="${tx}" y="80" font-family="sans-serif" font-size="14" font-weight="bold" fill="#c0392b" text-anchor="middle">${radLabel}</text>` : ""}
+        </svg>`;
+    }
+
+    function svgSquarePyramid(size = 175) {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 200 180">
+            <line x1="100" y1="22" x2="82" y2="112" stroke="#95a5a6" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <line x1="40" y1="145" x2="82" y2="112" stroke="#95a5a6" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <line x1="82" y1="112" x2="165" y2="112" stroke="#95a5a6" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <polygon points="100,22 40,145 125,145" fill="#ebf5fb" stroke="#2c3e50" stroke-width="2"/>
+            <polygon points="100,22 125,145 165,112" fill="#aed6f1" stroke="#2c3e50" stroke-width="2"/>
+        </svg>`;
+    }
+
+    // --- Net Diagrams ---
+    function svgNetCube(size = 150) {
+        return `<svg width="${size}" height="${Math.round(size*0.75)}" viewBox="0 0 180 135">
+            <g fill="#ebf5fb" stroke="#2c3e50" stroke-width="2">
+                <rect x="65" y="15" width="32" height="32"/>
+                <rect x="33" y="47" width="32" height="32"/>
+                <rect x="65" y="47" width="32" height="32"/>
+                <rect x="97" y="47" width="32" height="32"/>
+                <rect x="129" y="47" width="32" height="32"/>
+                <rect x="65" y="79" width="32" height="32"/>
+            </g>
+        </svg>`;
+    }
+
+    function svgNetRectPrism(l = "", w = "", h = "", size = 250) {
+        return `<svg width="${size}" height="${Math.round(size*0.62)}" viewBox="-35 5 280 165">
+            <g fill="#ebf5fb" stroke="#2c3e50" stroke-width="2">
+                <rect x="60" y="18" width="60" height="32" fill="#d6eaf8"/>
+                <rect x="28" y="50" width="32" height="58"/>
+                <rect x="60" y="50" width="60" height="58" fill="#aed6f1"/>
+                <rect x="120" y="50" width="32" height="58"/>
+                <rect x="152" y="50" width="60" height="58" fill="#aed6f1"/>
+                <rect x="60" y="108" width="60" height="32" fill="#d6eaf8"/>
+            </g>
+            ${l ? `<text x="90" y="156" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2c3e50" text-anchor="middle">${l}</text>` : ""}
+            ${w ? `<text x="44" y="43" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2980b9" text-anchor="middle">${w}</text>` : ""}
+            ${h ? `<text x="20" y="83" font-family="sans-serif" font-size="13" font-weight="bold" fill="#e67e22" text-anchor="end">${h}</text>` : ""}
+        </svg>`;
+    }
+
+    function svgNetCylinder(r = "", h = "", size = 225) {
+        return `<svg width="${size}" height="${Math.round(size*0.72)}" viewBox="0 0 245 172">
+            <circle cx="105" cy="30" r="22" fill="#d6eaf8" stroke="#2c3e50" stroke-width="2"/>
+            <rect x="35" y="52" width="140" height="68" fill="#ebf5fb" stroke="#2c3e50" stroke-width="2"/>
+            <circle cx="105" cy="142" r="22" fill="#d6eaf8" stroke="#2c3e50" stroke-width="2"/>
+            ${r ? `<line x1="105" y1="30" x2="127" y2="30" stroke="#e74c3c" stroke-width="2"/>
+                   <text x="135" y="34" font-family="sans-serif" font-size="13" font-weight="bold" fill="#c0392b" text-anchor="start">${r}</text>` : ""}
+            ${h ? `<text x="182" y="90" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2c3e50" text-anchor="start">${h}</text>` : ""}
+        </svg>`;
+    }
+
+    function svgNetTriPrism(a = "", b = "", c = "", len = "", size = 240) {
+        return `<svg width="${size}" height="${Math.round(size*0.72)}" viewBox="0 0 250 180">
+            <rect x="35" y="55" width="40" height="70" fill="#ebf5fb" stroke="#2c3e50" stroke-width="2"/>
+            <rect x="75" y="55" width="55" height="70" fill="#aed6f1" stroke="#2c3e50" stroke-width="2"/>
+            <rect x="130" y="55" width="65" height="70" fill="#ebf5fb" stroke="#2c3e50" stroke-width="2"/>
+            <polygon points="75,55 130,55 75,15" fill="#d6eaf8" stroke="#2c3e50" stroke-width="2"/>
+            <polygon points="75,125 130,125 75,165" fill="#d6eaf8" stroke="#2c3e50" stroke-width="2"/>
+            <polyline points="75,47 83,47 83,55" fill="none" stroke="#2c3e50" stroke-width="1.5"/>
+            ${a ? `<text x="55" y="48" font-family="sans-serif" font-size="13" font-weight="bold" fill="#e67e22" text-anchor="middle">${a}</text>` : ""}
+            ${b ? `<text x="102" y="142" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2c3e50" text-anchor="middle">${b}</text>` : ""}
+            ${c ? `<text x="162" y="48" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2980b9" text-anchor="middle">${c}</text>` : ""}
+            ${len ? `<text x="202" y="95" font-family="sans-serif" font-size="13" font-weight="bold" fill="#27ae60" text-anchor="start">${len}</text>` : ""}
+        </svg>`;
+    }
+
+    function svgNetSquarePyramid(size = 150) {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 180 180">
+            <rect x="65" y="65" width="50" height="50" fill="#aed6f1" stroke="#2c3e50" stroke-width="2"/>
+            <polygon points="65,65 115,65 90,18" fill="#ebf5fb" stroke="#2c3e50" stroke-width="2"/>
+            <polygon points="65,115 115,115 90,162" fill="#ebf5fb" stroke="#2c3e50" stroke-width="2"/>
+            <polygon points="65,65 65,115 18,90" fill="#ebf5fb" stroke="#2c3e50" stroke-width="2"/>
+            <polygon points="115,65 115,115 162,90" fill="#ebf5fb" stroke="#2c3e50" stroke-width="2"/>
+        </svg>`;
+    }
+
+    function svgNetCone(size = 150) {
+        return `<svg width="${size}" height="${Math.round(size*0.95)}" viewBox="0 0 180 170">
+            <path d="M90,20 L35,98 A68,68 0 0,0 145,98 Z" fill="#ebf5fb" stroke="#2c3e50" stroke-width="2"/>
+            <circle cx="90" cy="136" r="24" fill="#d6eaf8" stroke="#2c3e50" stroke-width="2"/>
+        </svg>`;
+    }
+
+    // --- Composite Solids SVGs ---
+    function svgCompositeSilo(r, h) {
+        return `<svg width="215" height="195" viewBox="0 0 235 210">
+            <path d="M55,75 L55,165 A45,15 0 0,0 145,165 L145,75 Z" fill="#ebf5fb" stroke="#2c3e50" stroke-width="2"/>
+            <path d="M55,165 A45,15 0 0,1 145,165" fill="none" stroke="#95a5a6" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <path d="M55,75 A45,45 0 0,1 145,75 Z" fill="#d6eaf8" stroke="#2c3e50" stroke-width="2"/>
+            <path d="M55,75 A45,14 0 0,0 145,75" fill="none" stroke="#2c3e50" stroke-width="1.5" stroke-dasharray="3,3"/>
+            <line x1="100" y1="75" x2="145" y2="75" stroke="#e74c3c" stroke-width="2.5"/>
+            <circle cx="100" cy="75" r="2.5" fill="#e74c3c"/>
+            <text x="122" y="67" font-family="sans-serif" font-size="13" font-weight="bold" fill="#c0392b" text-anchor="middle">r = ${r}</text>
+            <text x="155" y="125" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2c3e50" text-anchor="start">h = ${h}</text>
+        </svg>`;
+    }
+
+    function svgCompositeRocket(r, hCyl, hCone) {
+        return `<svg width="215" height="205" viewBox="0 0 230 215">
+            <path d="M60,85 L60,175 A45,14 0 0,0 150,175 L150,85 Z" fill="#ebf5fb" stroke="#2c3e50" stroke-width="2"/>
+            <path d="M60,175 A45,14 0 0,1 150,175" fill="none" stroke="#95a5a6" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <polygon points="105,18 60,85 150,85" fill="#d6eaf8" stroke="#2c3e50" stroke-width="2"/>
+            <path d="M60,85 A45,14 0 0,0 150,85" fill="none" stroke="#2c3e50" stroke-width="1.5" stroke-dasharray="3,3"/>
+            <line x1="105" y1="18" x2="105" y2="85" stroke="#e67e22" stroke-width="2" stroke-dasharray="3,3"/>
+            <line x1="105" y1="85" x2="150" y2="85" stroke="#e74c3c" stroke-width="2.5"/>
+            <text x="98" y="58" font-family="sans-serif" font-size="13" font-weight="bold" fill="#e67e22" text-anchor="end">${hCone}</text>
+            <text x="128" y="102" font-family="sans-serif" font-size="13" font-weight="bold" fill="#c0392b" text-anchor="middle">r=${r}</text>
+            <text x="158" y="138" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2c3e50" text-anchor="start">${hCyl}</text>
+        </svg>`;
+    }
+
+    function svgCompositeHouse(w, d, hBox, hRoof) {
+        return `<svg width="230" height="190" viewBox="-15 0 255 205">
+            <polygon points="85,25 130,10 185,68 140,83" fill="#d6eaf8" stroke="#2c3e50" stroke-width="2"/>
+            <polygon points="140,83 185,68 185,148 140,163" fill="#aed6f1" stroke="#2c3e50" stroke-width="2"/>
+            <rect x="30" y="83" width="110" height="80" fill="#ebf5fb" stroke="#2c3e50" stroke-width="2"/>
+            <polygon points="30,83 140,83 85,25" fill="#d6eaf8" stroke="#2c3e50" stroke-width="2"/>
+            <line x1="85" y1="25" x2="85" y2="83" stroke="#e67e22" stroke-width="2" stroke-dasharray="3,3"/>
+            <text x="92" y="62" font-family="sans-serif" font-size="13" font-weight="bold" fill="#e67e22" text-anchor="start">${hRoof}</text>
+            <text x="85" y="183" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2c3e50" text-anchor="middle">${w}</text>
+            <text x="23" y="128" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2c3e50" text-anchor="end">${hBox}</text>
+            <text x="172" y="170" font-family="sans-serif" font-size="13" font-weight="bold" fill="#27ae60" text-anchor="start">${d}</text>
+        </svg>`;
+    }
+
+    // --- Navigation ---
+    function startGame(mode) {
+        try {
+            document.getElementById('errorAlert').style.display = 'none';
+            currentMode = mode;
+            currentStreak = 0;
+            document.getElementById('streakDisplay').innerText = currentStreak;
+            
+            document.getElementById('menuScreen').style.display = 'none';
+            document.getElementById('gameScreen').style.display = 'block';
+            
+            let colorVar = mode <= 3 ? "var(--level1)" : (mode <= 7 ? "var(--level2)" : "var(--level3)");
+            document.getElementById('gameScreen').style.borderColor = colorVar;
+            document.getElementById('problemDisplay').style.borderColor = colorVar;
+
+            generateProblem();
+        } catch (e) {
+            console.error(e);
+            alert("App initialization failed: " + e.message);
+        }
+    }
+
+    function showMenu() {
+        document.getElementById('gameScreen').style.display = 'none';
+        document.getElementById('menuScreen').style.display = 'block';
+        highestStreak = 0; 
+        document.getElementById('highStreakDisplay').innerText = highestStreak;
+    }
+
+    // --- Problem Generation Engine ---
+    function generateProblem() {
+        try {
+            isTransitioning = false;
+            let correctAns = "";
+            let distractors = new Set();
+            let promptHTML = "";
+            let promptText = "";
+            let problemSignature = "";
+            let loopCount = 0;
+            let targetOptionsSize = 4;
+            let isRawHTML = false;
+            let isTextOptions = false;
+            let isSVGOptions = false;
+            let svgOptionMap = {};
+
+            let displayBox = document.getElementById('problemDisplay');
+            displayBox.classList.remove('error');
+
+            do {
+                loopCount++;
+                if (loopCount > 100) break;
+                distractors.clear();
+                isRawHTML = false;
+                isTextOptions = false;
+                isSVGOptions = false;
+                svgOptionMap = {};
+                targetOptionsSize = 4;
+
+                // MODE 1: Identify 3D Solids by Sketch or Net
+                if (currentMode === 1) {
+                    isRawHTML = true;
+                    isTextOptions = true;
+                    const solids = [
+                        { name: "Rectangular Prism", sketch: svgRectPrism("","","",210), net: svgNetRectPrism("","","",210) },
+                        { name: "Triangular Prism", sketch: svgTriPrism("","","","",210), net: svgNetTriPrism("","","","",210) },
+                        { name: "Cylinder", sketch: svgCylinder("","",false,200), net: svgNetCylinder("","",195) },
+                        { name: "Cone", sketch: svgCone("","","",195), net: svgNetCone(155) },
+                        { name: "Square Pyramid", sketch: svgSquarePyramid(175), net: svgNetSquarePyramid(150) },
+                        { name: "Sphere", sketch: svgSphere("",false,175), net: null }
+                    ];
+                    let target = getRandomEl(solids);
+                    let showNet = target.net !== null && Math.random() > 0.45;
+                    promptText = showNet ? "Identify the 3D solid formed by this net:" : "Identify the 3D solid shown:";
+                    promptHTML = showNet ? target.net : target.sketch;
+                    correctAns = target.name;
+                    
+                    solids.forEach(s => { if (s.name !== target.name) distractors.add(s.name); });
+                }
+
+                // MODE 2: Match Solid to Net Diagram
+                else if (currentMode === 2) {
+                    isRawHTML = true;
+                    isSVGOptions = true;
+                    const solids = [
+                        { id: "cube", name: "Cube", sketch: svgCube(145), net: svgNetCube(130) },
+                        { id: "rect", name: "Rectangular Prism", sketch: svgRectPrism("","","",190), net: svgNetRectPrism("","","",175) },
+                        { id: "tri",  name: "Triangular Prism", sketch: svgTriPrism("","","","",180), net: svgNetTriPrism("","","","",165) },
+                        { id: "cyl",  name: "Cylinder", sketch: svgCylinder("","",false,165), net: svgNetCylinder("","",155) },
+                        { id: "pyr",  name: "Square Pyramid", sketch: svgSquarePyramid(145), net: svgNetSquarePyramid(120) },
+                        { id: "cone", name: "Cone", sketch: svgCone("","","",165), net: svgNetCone(125) }
+                    ];
+                    let target = getRandomEl(solids);
+                    promptText = `Select the net diagram for a ${target.name}:`;
+                    promptHTML = `<div style="font-size:22px;font-weight:bold;margin-bottom:6px;">${target.name}</div>${target.sketch}`;
+                    correctAns = target.id;
+                    solids.forEach(s => {
+                        svgOptionMap[s.id] = s.net;
+                        if (s.id !== target.id) distractors.add(s.id);
+                    });
+                }
+
+                // MODE 3: Surface Area from Net Diagrams
+                else if (currentMode === 3) {
+                    isRawHTML = true;
+                    isTextOptions = true;
+                    let shapeType = getRandomInt(1, 3);
+                    
+                    if (shapeType === 1) { // Rectangular Prism Net
+                        let l = getRandomInt(5, 12);
+                        let w = getRandomInt(2, 6);
+                        let h = getRandomInt(3, 9);
+                        promptText = "Find the total surface area from the net diagram:";
+                        promptHTML = `${svgNetRectPrism(`${l} cm`, `${w} cm`, `${h} cm`, 265)}<div class="dim-caption">l = ${l} cm, w = ${w} cm, h = ${h} cm</div>`;
+                        
+                        let sa = 2 * (l*w + l*h + w*h);
+                        correctAns = `${sa} cm²`;
+                        distractors.add(`${l*w + l*h + w*h} cm²`);
+                        distractors.add(`${l*w*h} cm²`);
+                        distractors.add(`${2*(l*w + l*h)} cm²`);
+                    } else if (shapeType === 2) { // Cylinder Net
+                        let r = getRandomInt(2, 8);
+                        let h = getRandomInt(5, 14);
+                        promptText = "Find the total surface area from the net (round to 1 dec. place):";
+                        promptHTML = `${svgNetCylinder(`r = ${r}`, `h = ${h}`, 235)}<div class="dim-caption">Radius = ${r} cm, Height = ${h} cm</div>`;
+                        
+                        let sa = 2 * Math.PI * r * r + 2 * Math.PI * r * h;
+                        correctAns = `${sa.toFixed(1)} cm²`;
+                        distractors.add(`${(2 * Math.PI * r * h).toFixed(1)} cm²`);
+                        distractors.add(`${(Math.PI * r * r + 2 * Math.PI * r * h).toFixed(1)} cm²`);
+                        distractors.add(`${(Math.PI * r * r * h).toFixed(1)} cm²`);
+                    } else { // Triangular Prism Net
+                        let triple = getRandomEl([[3,4,5], [6,8,10], [5,12,13]]);
+                        let a = triple[0], b = triple[1], c = triple[2];
+                        let len = getRandomInt(5, 14);
+                        promptText = "Find the total surface area from the net diagram:";
+                        promptHTML = `${svgNetTriPrism(`${a}`, `${b}`, `${c}`, `${len}`, 245)}<div class="dim-caption">Triangle legs: ${a} cm &amp; ${b} cm, Hypotenuse: ${c} cm, Length: ${len} cm</div>`;
+                        
+                        let sa = a * b + (a + b + c) * len;
+                        correctAns = `${sa} cm²`;
+                        distractors.add(`${0.5*a*b + (a+b+c)*len} cm²`);
+                        distractors.add(`${2*a*b + (a+b+c)*len} cm²`);
+                        distractors.add(`${(a+b+c)*len} cm²`);
+                    }
+                }
+
+                // MODE 4: Rectangular Prisms (SA & Volume)
+                else if (currentMode === 4) {
+                    isRawHTML = true;
+                    isTextOptions = true;
+                    let isVol = Math.random() > 0.5;
+                    let l = getRandomInt(4, 14);
+                    let w = getRandomInt(2, 9);
+                    let h = getRandomInt(3, 11);
+                    
+                    promptText = isVol ? "Find the VOLUME of the rectangular prism:" : "Find the SURFACE AREA of the rectangular prism:";
+                    promptHTML = svgRectPrism(`${l} cm`, `${w} cm`, `${h} cm`, 270);
+                    
+                    let vol = l * w * h;
+                    let sa = 2 * (l*w + l*h + w*h);
+                    
+                    if (isVol) {
+                        correctAns = `${vol} cm³`;
+                        distractors.add(`${sa} cm³`);
+                        distractors.add(`${l*w + h} cm³`);
+                        distractors.add(`${2*(l+w+h)} cm³`);
+                    } else {
+                        correctAns = `${sa} cm²`;
+                        distractors.add(`${vol} cm²`);
+                        distractors.add(`${l*w + l*h + w*h} cm²`);
+                        distractors.add(`${2*(l*w + l*h)} cm²`);
+                    }
+                }
+
+                // MODE 5: Cylinders (SA & Volume)
+                else if (currentMode === 5) {
+                    isRawHTML = true;
+                    isTextOptions = true;
+                    let isVol = Math.random() > 0.5;
+                    let useDiam = Math.random() > 0.55;
+                    let r = getRandomInt(2, 9);
+                    let h = getRandomInt(4, 15);
+                    let radLabel = useDiam ? `d = ${2*r} cm` : `r = ${r} cm`;
+                    
+                    promptText = isVol ? "Find the VOLUME of the cylinder (1 dec. place):" : "Find the SURFACE AREA of the cylinder (1 dec. place):";
+                    promptHTML = svgCylinder(radLabel, `h = ${h} cm`, useDiam, 245);
+                    
+                    let vol = Math.PI * r * r * h;
+                    let sa = 2 * Math.PI * r * r + 2 * Math.PI * r * h;
+                    
+                    if (isVol) {
+                        correctAns = `${vol.toFixed(1)} cm³`;
+                        distractors.add(`${sa.toFixed(1)} cm³`);
+                        distractors.add(`${(2 * Math.PI * r * h).toFixed(1)} cm³`);
+                        if (useDiam) distractors.add(`${(Math.PI * (2*r) * (2*r) * h).toFixed(1)} cm³`);
+                        else distractors.add(`${(Math.PI * r * h).toFixed(1)} cm³`);
+                    } else {
+                        correctAns = `${sa.toFixed(1)} cm²`;
+                        distractors.add(`${vol.toFixed(1)} cm²`);
+                        distractors.add(`${(2 * Math.PI * r * h).toFixed(1)} cm²`);
+                        distractors.add(`${(Math.PI * r * r + 2 * Math.PI * r * h).toFixed(1)} cm²`);
+                    }
+                }
+
+                // MODE 6: Solve Right Triangles (Pythagorean Theorem)
+                else if (currentMode === 6) {
+                    isRawHTML = true;
+                    isTextOptions = true;
+                    let findHyp = Math.random() > 0.5;
+                    let aStr, bStr, cStr, ansVal;
+                    
+                    promptText = "Find the missing side length x (round to 1 dec. place if needed):";
+                    
+                    if (findHyp) {
+                        let a = getRandomInt(4, 15);
+                        let b = getRandomInt(4, 15);
+                        ansVal = Math.sqrt(a*a + b*b);
+                        aStr = a; bStr = b; cStr = "x";
+                        correctAns = `x = ${fmtNum(ansVal, 1)}`;
+                        
+                        let d1 = Math.sqrt(Math.abs(a*a - b*b));
+                        if (d1 > 0) distractors.add(`x = ${fmtNum(d1, 1)}`);
+                        distractors.add(`x = ${a + b}`);
+                        distractors.add(`x = ${fmtNum(ansVal + 1.4, 1)}`);
+                    } else {
+                        let c = getRandomInt(10, 24);
+                        let a = getRandomInt(4, c - 3);
+                        ansVal = Math.sqrt(c*c - a*a);
+                        aStr = a; bStr = "x"; cStr = c;
+                        correctAns = `x = ${fmtNum(ansVal, 1)}`;
+                        
+                        distractors.add(`x = ${fmtNum(Math.sqrt(c*c + a*a), 1)}`);
+                        distractors.add(`x = ${c - a}`);
+                        distractors.add(`x = ${fmtNum(ansVal + 1.6, 1)}`);
+                    }
+                    
+                    promptHTML = `<svg width="200" height="155" viewBox="-10 0 200 155">
+                        <polyline points="35,112 50,112 50,127" fill="none" stroke="#2c3e50" stroke-width="2"/>
+                        <polygon points="35,20 35,127 145,127" fill="#ebf5fb" stroke="#3498db" stroke-width="3"/>
+                        <text x="26" y="78" font-family="sans-serif" font-size="16" font-weight="bold" fill="#2c3e50" text-anchor="end">${aStr}</text>
+                        <text x="90" y="146" font-family="sans-serif" font-size="16" font-weight="bold" fill="#2c3e50" text-anchor="middle">${bStr}</text>
+                        <text x="102" y="68" font-family="sans-serif" font-size="16" font-weight="bold" fill="#e67e22" text-anchor="start">${cStr}</text>
+                    </svg>`;
+                }
+
+                // MODE 7: Verify Right Triangles
+                else if (currentMode === 7) {
+                    isTextOptions = true;
+                    targetOptionsSize = 2;
+                    promptText = "Do these side lengths form a right-angled triangle?";
+                    
+                    let isRight = Math.random() > 0.5;
+                    let prim = getRandomEl(pythTriples);
+                    let scale = getRandomInt(1, 3);
+                    let a = prim[0]*scale, b = prim[1]*scale, c = prim[2]*scale;
+                    
+                    if (!isRight) {
+                        c += getRandomEl([-2, -1, 1, 2]);
+                        if (c <= b) c = b + 1;
+                    }
+                    let sides = shuffle([a, b, c]);
+                    promptHTML = `\\text{Sides: } ${sides[0]}\\text{ cm}, \\; ${sides[1]}\\text{ cm}, \\; ${sides[2]}\\text{ cm}`;
+                    correctAns = isRight ? "Yes" : "No";
+                }
+
+                // MODE 8: Triangular Prisms (SA & Volume)
+                else if (currentMode === 8) {
+                    isRawHTML = true;
+                    isTextOptions = true;
+                    let isVol = Math.random() > 0.5;
+                    let triple = getRandomEl([[3,4,5], [6,8,10], [5,12,13], [9,12,15]]);
+                    let a = triple[0], b = triple[1], c = triple[2];
+                    let len = getRandomInt(5, 16);
+                    
+                    promptText = isVol ? "Find the VOLUME of the right-triangular prism:" : "Find the SURFACE AREA of the right-triangular prism:";
+                    promptHTML = `${svgTriPrism(`${a}`, `${b}`, `${c}`, `${len}`, 245)}<div class="dim-caption">Right triangle legs: ${a} cm &amp; ${b} cm, Hypotenuse: ${c} cm, Prism length: ${len} cm</div>`;
+                    
+                    let vol = 0.5 * a * b * len;
+                    let sa = a * b + (a + b + c) * len;
+                    
+                    if (isVol) {
+                        correctAns = `${vol} cm³`;
+                        distractors.add(`${a * b * len} cm³`);
+                        distractors.add(`${0.5 * b * c * len} cm³`);
+                        distractors.add(`${sa} cm³`);
+                    } else {
+                        correctAns = `${sa} cm²`;
+                        distractors.add(`${0.5*a*b + (a+b+c)*len} cm²`);
+                        distractors.add(`${2*a*b + (a+b+c)*len} cm²`);
+                        distractors.add(`${vol} cm²`);
+                    }
+                }
+
+                // MODE 9: Cones (SA & Volume)
+                else if (currentMode === 9) {
+                    isRawHTML = true;
+                    isTextOptions = true;
+                    let isVol = Math.random() > 0.5;
+                    
+                    let r, h, s;
+                    if (Math.random() > 0.4) {
+                        let t = getRandomEl([[3,4,5], [6,8,10], [5,12,13], [8,15,17]]);
+                        if (Math.random() > 0.5) { r = t[0]; h = t[1]; s = t[2]; }
+                        else { r = t[1]; h = t[0]; s = t[2]; }
+                    } else {
+                        r = getRandomInt(3, 9);
+                        h = getRandomInt(4, 14);
+                        s = Math.sqrt(r*r + h*h);
+                    }
+                    
+                    let vol = (1/3) * Math.PI * r * r * h;
+                    let sa = Math.PI * r * r + Math.PI * r * s;
+                    
+                    if (isVol) {
+                        promptText = "Find the VOLUME of the cone (1 dec. place):";
+                        promptHTML = svgCone(`r = ${r} cm`, `h = ${h} cm`, "", 225);
+                        correctAns = `${vol.toFixed(1)} cm³`;
+                        distractors.add(`${(Math.PI * r * r * h).toFixed(1)} cm³`);
+                        distractors.add(`${(0.5 * Math.PI * r * r * h).toFixed(1)} cm³`);
+                        distractors.add(`${sa.toFixed(1)} cm³`);
+                    } else {
+                        let giveSlantDirectly = Math.random() > 0.5 && Number.isInteger(s);
+                        promptText = "Find the total SURFACE AREA of the cone (1 dec. place):";
+                        if (giveSlantDirectly) {
+                            promptHTML = svgCone(`r = ${r} cm`, "", `s = ${s} cm`, 225);
+                        } else {
+                            promptHTML = `${svgCone(`r = ${r} cm`, `h = ${h} cm`, "", 225)}<div class="dim-caption">Hint: Use Pythagoras to find slant height s first</div>`;
+                        }
+                        correctAns = `${sa.toFixed(1)} cm²`;
+                        distractors.add(`${(Math.PI * r * s).toFixed(1)} cm²`);
+                        distractors.add(`${(Math.PI * r * r + Math.PI * r * h).toFixed(1)} cm²`);
+                        distractors.add(`${vol.toFixed(1)} cm²`);
+                    }
+                }
+
+                // MODE 10: Spheres (SA & Volume)
+                else if (currentMode === 10) {
+                    isRawHTML = true;
+                    isTextOptions = true;
+                    let isVol = Math.random() > 0.5;
+                    let useDiam = Math.random() > 0.5;
+                    let r = getRandomInt(3, 12);
+                    let radLabel = useDiam ? `d = ${2*r} cm` : `r = ${r} cm`;
+                    
+                    promptText = isVol ? "Find the VOLUME of the sphere (1 dec. place):" : "Find the SURFACE AREA of the sphere (1 dec. place):";
+                    promptHTML = svgSphere(radLabel, useDiam, 185);
+                    
+                    let vol = (4/3) * Math.PI * Math.pow(r, 3);
+                    let sa = 4 * Math.PI * r * r;
+                    
+                    if (isVol) {
+                        correctAns = `${vol.toFixed(1)} cm³`;
+                        distractors.add(`${sa.toFixed(1)} cm³`);
+                        distractors.add(`${((4/3) * Math.PI * r * r).toFixed(1)} cm³`);
+                        distractors.add(`${((2/3) * Math.PI * Math.pow(r, 3)).toFixed(1)} cm³`);
+                    } else {
+                        correctAns = `${sa.toFixed(1)} cm²`;
+                        distractors.add(`${vol.toFixed(1)} cm²`);
+                        distractors.add(`${(2 * Math.PI * r * r).toFixed(1)} cm²`);
+                        if (useDiam) distractors.add(`${(4 * Math.PI * (2*r) * (2*r)).toFixed(1)} cm²`);
+                        else distractors.add(`${(Math.PI * r * r).toFixed(1)} cm²`);
+                    }
+                }
+
+                // MODE 11: Volume of Composite Solids
+                else if (currentMode === 11) {
+                    isRawHTML = true;
+                    isTextOptions = true;
+                    let type = getRandomInt(1, 3);
+                    promptText = "Find the total VOLUME of the composite solid (1 dec. place):";
+                    
+                    if (type === 1) { // Silo: Cylinder + Hemisphere
+                        let r = getRandomInt(3, 8);
+                        let h = getRandomInt(5, 14);
+                        promptHTML = `${svgCompositeSilo(r, h)}<div class="dim-caption">Cylinder (r = ${r} cm, h = ${h} cm) topped with a Hemisphere</div>`;
+                        
+                        let vCyl = Math.PI * r * r * h;
+                        let vHemi = (2/3) * Math.PI * Math.pow(r, 3);
+                        let total = vCyl + vHemi;
+                        
+                        correctAns = `${total.toFixed(1)} cm³`;
+                        distractors.add(`${(vCyl + 2*vHemi).toFixed(1)} cm³`);
+                        distractors.add(`${Math.abs(vCyl - vHemi).toFixed(1)} cm³`);
+                        distractors.add(`${vCyl.toFixed(1)} cm³`);
+                    } else if (type === 2) { // Rocket: Cylinder + Cone
+                        let r = getRandomInt(3, 7);
+                        let hCyl = getRandomInt(6, 14);
+                        let hCone = getRandomInt(4, 10);
+                        promptHTML = `${svgCompositeRocket(r, hCyl, hCone)}<div class="dim-caption">Cylinder (h = ${hCyl} cm) + Cone (h = ${hCone} cm), radius = ${r} cm</div>`;
+                        
+                        let vCyl = Math.PI * r * r * hCyl;
+                        let vCone = (1/3) * Math.PI * r * r * hCone;
+                        let total = vCyl + vCone;
+                        
+                        correctAns = `${total.toFixed(1)} cm³`;
+                        distractors.add(`${(Math.PI * r * r * (hCyl + hCone)).toFixed(1)} cm³`);
+                        distractors.add(`${(vCyl + 0.5 * Math.PI * r * r * hCone).toFixed(1)} cm³`);
+                        distractors.add(`${((1/3) * Math.PI * r * r * (hCyl + hCone)).toFixed(1)} cm³`);
+                    } else { // House: Rectangular Prism + Triangular Prism
+                        let w = getRandomInt(4, 12);
+                        let d = getRandomInt(5, 14);
+                        let hBox = getRandomInt(4, 10);
+                        let hRoof = getRandomInt(2, 7);
+                        promptHTML = `${svgCompositeHouse(w, d, hBox, hRoof)}<div class="dim-caption">Box (${w} &times; ${d} &times; ${hBox} cm) + Triangular Roof (height = ${hRoof} cm)</div>`;
+                        
+                        let vBox = w * d * hBox;
+                        let vRoof = 0.5 * w * hRoof * d;
+                        let total = vBox + vRoof;
+                        
+                        correctAns = `${fmtNum(total, 1)} cm³`;
+                        distractors.add(`${fmtNum(vBox + w * hRoof * d, 1)} cm³`);
+                        distractors.add(`${fmtNum(vBox, 1)} cm³`);
+                        distractors.add(`${fmtNum(vBox + (1/3)*w*hRoof*d, 1)} cm³`);
+                    }
+                }
+
+                problemSignature = promptText + promptHTML + correctAns;
+
+            } while (problemSignature === lastPrompt && loopCount < 20);
+
+            lastPrompt = problemSignature;
+            document.getElementById('promptTitle').innerText = promptText;
+            
+            if (isRawHTML) {
+                displayBox.innerHTML = promptHTML;
+            } else {
+                displayBox.innerHTML = `\\( ${promptHTML} \\)`;
+            }
+
+            // Build options list
+            let options;
+            if (currentMode === 7) {
+                options = ["Yes", "No"];
+            } else {
+                let finalOptions = new Set();
+                finalOptions.add(correctAns);
+                let distArray = shuffle(Array.from(distractors));
+                let i = 0;
+                while (finalOptions.size < targetOptionsSize && i < distArray.length) {
+                    finalOptions.add(distArray[i]);
+                    i++;
+                }
+                
+                let pad = 1;
+                while (finalOptions.size < targetOptionsSize) {
+                    if (isSVGOptions) break;
+                    let numMatch = correctAns.match(/-?\d+(\.\d+)?/);
+                    let baseVal = numMatch ? parseFloat(numMatch[0]) : 10;
+                    let newVal = baseVal + pad * 5.2;
+                    let formatted = correctAns.includes(".") ? newVal.toFixed(1) : Math.round(newVal).toString();
+                    let paddedStr = numMatch ? correctAns.replace(numMatch[0], formatted) : `${formatted}`;
+                    finalOptions.add(paddedStr);
+                    pad++;
+                }
+                options = shuffle(Array.from(finalOptions));
+            }
+
+            const grid = document.getElementById('optionsGrid');
+            grid.innerHTML = '';
+
+            options.forEach(opt => {
+                let btn = document.createElement('button');
+                btn.className = 'option-btn';
+                
+                if (isSVGOptions) {
+                    btn.classList.add('svg-opt');
+                    btn.innerHTML = svgOptionMap[opt];
+                } else if (isTextOptions) {
+                    btn.innerHTML = opt;
+                } else {
+                    btn.innerHTML = `\\(${opt}\\)`;
+                }
+                
+                btn.onclick = (e) => handleGuess(btn, opt === correctAns, e);
+                grid.appendChild(btn);
+            });
+
+            if (window.renderMathInElement) {
+                renderMathInElement(document.getElementById('gameScreen'), { 
+                    delimiters: [
+                        {left: "$$", right: "$$", display: true},
+                        {left: "\\(", right: "\\)", display: false}
+                    ] 
+                });
+            }
+        } catch (err) {
+            console.error(err);
+            document.getElementById('errorAlert').innerText = "Engine Error: " + err.message;
+            document.getElementById('errorAlert').style.display = 'block';
+        }
+    }
+
+    function handleGuess(btn, isCorrect, event) {
+        if (isTransitioning || btn.classList.contains('wrong')) return;
+
+        if (isCorrect) {
+            isTransitioning = true;
+            btn.classList.add('correct');
+            playSuccess();
+            
+            currentStreak++;
+            document.getElementById('streakDisplay').innerText = currentStreak;
+            if (currentStreak > highestStreak) {
+                highestStreak = currentStreak;
+                document.getElementById('highStreakDisplay').innerText = highestStreak;
+            }
+
+            createSparkle(event.clientX, event.clientY);
+            setTimeout(generateProblem, 1000);
+        } else {
+            btn.classList.add('wrong');
+            playWrong();
+            currentStreak = 0; 
+            document.getElementById('streakDisplay').innerText = currentStreak;
+            
+            let display = document.getElementById('problemDisplay');
+            display.classList.add('error');
+            setTimeout(() => display.classList.remove('error'), 400);
+        }
+    }
+
+    function createSparkle(x, y) {
+        const emojis = ['⭐', '🎯', '🚀', '✨', '🏆'];
+        const sparkle = document.createElement('div');
+        sparkle.innerText = emojis[getRandomInt(0, emojis.length - 1)];
+        sparkle.className = 'confetti';
+        sparkle.style.left = (x - 15) + 'px';
+        sparkle.style.top = (y - 15) + 'px';
+        document.body.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 1000);
+    }
+</script>
+</body>
+</html>
