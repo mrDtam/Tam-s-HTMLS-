@@ -144,7 +144,7 @@
     padding:16px;background:var(--card);border:2px solid var(--line);
     border-radius:var(--radius);cursor:pointer;text-align:left;
     font-family:inherit;color:var(--ink);transition:.15s;
-    min-height:84px;outline:none;
+    min-height:92px;outline:none;
   }
   .stylebtn:hover{border-color:var(--accent-border);background:#FFFDFD}
   .stylebtn:active{transform:scale(.98);background:var(--accent-soft)}
@@ -338,7 +338,7 @@
   <!-- ============ SCREEN 0 ============ -->
   <section id="screen0">
     <h1>Choose Your Course</h1>
-    <p class="sub">Build tailored AP-style multiple-choice practice sets by unit, skill, and cognitive tier.</p>
+    <p class="sub">Build tailored AP-style practice worksheets and multiple-choice quizzes by unit, skill, and cognitive tier.</p>
     <h2 class="step">Select Course</h2>
     <div id="courseList"></div>
     <div class="ai-note">
@@ -377,22 +377,22 @@
       </button>
     </div>
 
-    <h2 class="step">4 · Format (All M/C)</h2>
+    <h2 class="step">4 · Format</h2>
     <div class="styles">
       <button class="stylebtn" data-style="worksheet" type="button" aria-pressed="false">
         <span class="sicon">🖨️</span>
         <span class="stitle">Worksheet</span>
-        <span class="sdesc">Printable HTML + toggle solutions</span>
+        <span class="sdesc">Printable HTML · Open-response written work (no M/C)</span>
       </button>
       <button class="stylebtn" data-style="quiz" type="button" aria-pressed="false">
         <span class="sicon">⚡</span>
         <span class="stitle">Quiz</span>
-        <span class="sdesc">Interactive HTML + instant grading</span>
+        <span class="sdesc">Interactive HTML · M/C with instant grading</span>
       </button>
       <button class="stylebtn" data-style="text" type="button" aria-pressed="false">
         <span class="sicon">💬</span>
         <span class="stitle">Chat Text</span>
-        <span class="sdesc">Read directly in AI window</span>
+        <span class="sdesc">M/C set directly in AI chat window</span>
       </button>
     </div>
 
@@ -410,14 +410,14 @@
     <div class="chips" id="summaryChips"></div>
 
     <h2 class="step">1 · Skills to Assess</h2>
-    <p class="hint">Every generated M/C question will assess at least one of the skills you check below.</p>
+    <p class="hint" id="skillsHint">Every generated question will assess at least one of the skills you check below.</p>
     <div class="row-actions">
       <button id="selectAllSkillsBtn" type="button">Select all</button>
       <button id="clearAllSkillsBtn" type="button">Clear all</button>
     </div>
     <div id="skillList"></div>
 
-    <h2 class="step">2 · Multiple-Choice Difficulty Structure</h2>
+    <h2 class="step" id="difficultyHeading">2 · Difficulty Structure</h2>
     <p class="hint">Select <strong>one or more</strong> cognitive tiers. Questions will be distributed across the tiers you check.</p>
     <div id="difficultyList"></div>
 
@@ -456,26 +456,32 @@
 
 <script>
 /* =========================================================
-   DIFFICULTY TIER DEFINITIONS (AP Calculus M/C Style)
+   DIFFICULTY TIER DEFINITIONS (Adaptive: Worksheet vs. M/C)
    ========================================================= */
 const DIFFICULTY_TIERS = {
   easy: {
     label: 'Direct Application',
     summary: 'Straightforward execution of theorems or rules.',
-    definition: 'Questions provide an explicit function (e.g., polynomial, trig, exponential, logarithmic) or clean relation and ask for a direct calculation, derivative, integral, or limit. Standard opening questions of Section I.',
-    example: "If $f(x) = x^3 - 4x + 1$, what is $f'(2)$?"
+    definitionMc: 'Questions provide an explicit function (e.g., polynomial, trig, exponential, logarithmic) or clean relation and ask for a direct calculation, derivative, integral, or limit. Standard opening questions of Section I.',
+    definitionWorksheet: 'Questions provide an explicit function (e.g., polynomial, trig, exponential, logarithmic) or clean relation and ask students to show their work and compute a direct derivative, integral, limit, or exact value.',
+    exampleMc: "If $f(x) = x^3 - 4x + 1$, what is $f'(2)$?",
+    exampleWorksheet: "Given $f(x) = x^3 - 4x + 1$, find $f'(2)$. Show your work."
   },
   medium: {
     label: 'Analytical & Contextual',
     summary: 'Tabular data, word problems, and multi-step combinations.',
-    definition: 'Questions require interpreting tables of values, applying rules in context (e.g., particle motion, rates with units), selecting an algebraic rewrite before applying a rule, or combining two rules (e.g., quotient rule with chain rule).',
-    example: "Given a table of values for $f$, $f'$, $g$, and $g'$, evaluate $h'(2)$ for $h(x) = f(g(x))$."
+    definitionMc: 'Questions require interpreting tables of values, applying rules in context (e.g., particle motion, rates with units), selecting an algebraic rewrite before applying a rule, or combining two rules (e.g., quotient rule with chain rule).',
+    definitionWorksheet: 'Questions require interpreting tables of values, applying rules in context (e.g., particle motion, rates with units), choosing an algebraic rewrite before applying a rule, or combining two rules cleanly with written steps.',
+    exampleMc: "Given a table of values for $f$, $f'$, $g$, and $g'$, evaluate $h'(2)$ for $h(x) = f(g(x))$.",
+    exampleWorksheet: "Using a table of values for $f$, $f'$, $g$, and $g'$, compute $h'(2)$ for $h(x) = f(g(x))$ and show each substitution."
   },
   hard: {
     label: 'Abstract, Reverse, & Conceptual',
-    summary: 'Roman numeral logic, abstract graphs, and parameter solving.',
-    definition: 'Classic AP curveballs. Include Roman Numeral (I, II, III) multiple true/false questions, abstract derivative or function graph analysis, or reverse parameter solving (e.g., finding unknown constants $k$ or $c$ to satisfy a given condition). Do NOT give away the rule setup inside the answer choices.',
-    example: "Given the graph of $f'$, determine the sign of $h'(-1)$ for $h(x) = f(2 - x^2)$."
+    summary: 'True/False logic, abstract graphs, and parameter solving.',
+    definitionMc: 'Classic AP curveballs. Include Roman Numeral (I, II, III) multiple true/false questions, abstract derivative or function graph analysis, or reverse parameter solving (e.g., finding unknown constants $k$ or $c$ to satisfy a given condition). Do NOT give away the rule setup inside the answer choices.',
+    definitionWorksheet: 'Classic AP curveballs adapted for written responses. Include statement lists (I, II, III) asking students to identify each statement as True or False and briefly justify why, abstract derivative or function graph analysis, or reverse parameter solving (e.g., finding unknown constants $k$ or $c$ to satisfy a given condition).',
+    exampleMc: "Given the graph of $f'$, determine the sign of $h'(-1)$ for $h(x) = f(2 - x^2)$.",
+    exampleWorksheet: "Given the graph of $f'$, determine whether each statement (I, II, III) about $f$ or $h(x) = f(2 - x^2)$ is True or False and justify your answer."
   }
 };
 
@@ -876,6 +882,11 @@ function selectAllSkillsForUnit() {
 
 function renderSkills() {
   const unit = getUnit(state.courseId, state.unitId);
+  const isWorksheet = state.style === 'worksheet';
+  $('#skillsHint').textContent = isWorksheet
+    ? 'Every generated open-response question will assess at least one of the skills you check below.'
+    : 'Every generated M/C question will assess at least one of the skills you check below.';
+
   $('#skillList').innerHTML = `
     <div class="skillgroup">
       ${unit.skills.map((s, i) => {
@@ -893,16 +904,23 @@ function renderSkills() {
 }
 
 function renderDifficulty() {
+  const isWorksheet = state.style === 'worksheet';
+  $('#difficultyHeading').textContent = isWorksheet
+    ? '2 · Open-Response Difficulty Structure'
+    : '2 · Multiple-Choice Difficulty Structure';
+
   $('#difficultyList').innerHTML = ['easy', 'medium', 'hard'].map(tier => {
     const info = DIFFICULTY_TIERS[tier];
     const isSel = state.selectedTiers.has(tier);
+    const defText = isWorksheet ? info.definitionWorksheet : info.definitionMc;
+    const exText = isWorksheet ? info.exampleWorksheet : info.exampleMc;
     return `<div class="difficulty-card ${isSel ? 'sel' : ''}" data-tier="${tier}" role="checkbox" aria-checked="${isSel}" tabindex="0">
       <div class="dhead">
         <span class="dcheck" aria-hidden="true">${isSel ? '✓' : ''}</span>
         <span class="dtier">${info.label}</span>
       </div>
-      <p class="ddesc">${info.summary} ${info.definition}</p>
-      <p class="dexample"><strong>e.g.</strong> ${info.example}</p>
+      <p class="ddesc">${info.summary} ${defText}</p>
+      <p class="dexample"><strong>e.g.</strong> ${exText}</p>
     </div>`;
   }).join('');
   renderMath($('#difficultyList'));
@@ -911,9 +929,9 @@ function renderDifficulty() {
 
 function renderChips() {
   const unit = getUnit(state.courseId, state.unitId);
-  const styleLabel = state.style === 'quiz' ? 'Interactive Quiz'
-                   : state.style === 'text' ? 'Chat Text'
-                   : 'Worksheet';
+  const styleLabel = state.style === 'quiz' ? 'Interactive Quiz (M/C)'
+                   : state.style === 'text' ? 'Chat Text (M/C)'
+                   : 'Open-Response Worksheet';
   const paperLabel = state.paper === 'nocalc' ? 'No Calculator' : 'Calculator Required';
   const paperClass = state.paper === 'nocalc' ? 'chip dark' : 'chip';
 
@@ -952,21 +970,22 @@ function updateGenerateState() {
 function buildPrompt() {
   const unit = getUnit(state.courseId, state.unitId);
   const course = getCourse(state.courseId);
-  const isHtml = state.style !== 'text';
   const isWorksheet = state.style === 'worksheet';
+  const isHtml = state.style !== 'text';
   const qTypeLabel = isWorksheet ? 'open-response' : 'multiple-choice';
 
   const paperText = state.paper === 'nocalc'
     ? 'Section I, Part A (No Calculator) — exact algebraic values only (integers, fractions, radicals, pi, e, ln); every question must be solvable cleanly without a calculator.'
     : 'Section I, Part B (Calculator Required) — questions should meaningfully use a graphing calculator (numerical derivatives/integrals, equation solving, or graph intersections), with decimal answers rounded to 3 decimal places per AP Exam standards.';
 
-  const styleWord = state.style === 'worksheet' ? 'standalone HTML worksheet'
+  const styleWord = state.style === 'worksheet' ? 'standalone printable HTML worksheet'
                   : state.style === 'quiz'      ? 'standalone interactive HTML quiz'
                   : 'plain-text practice set';
   const formatIntro = isHtml ? 'Build a' : 'Generate a';
 
   const lines = [];
-  lines.push(`${formatIntro} ${styleWord} with ${state.count} ${qTypeLabel} questions for ${course.name}, focusing on the following selection:`);  lines.push('');
+  lines.push(`${formatIntro} ${styleWord} with ${state.count} ${qTypeLabel} questions for ${course.name}, focusing on the following selection:`);
+  lines.push('');
   lines.push(`Topic: ${unit.name}`);
   lines.push(`Calculator Policy: ${paperText}`);
   lines.push('');
@@ -974,36 +993,48 @@ function buildPrompt() {
   // ---- Skills section ----
   const pickedSkills = unit.skills.filter((_, i) => state.selectedSkills.has(`${unit.id}:skill:${i}`));
   lines.push('=== SKILLS TO ASSESS ===');
-  lines.push('Every multiple-choice question must assess at least one of the following skills (distribute questions across all checked skills):');
+  lines.push(`Every ${qTypeLabel} question must assess at least one of the following skills (distribute questions across all checked skills):`);
   pickedSkills.forEach(s => lines.push(`- ${s}`));
   lines.push('');
 
   // ---- Difficulty section ----
   const tiers = ['easy', 'medium', 'hard'].filter(t => state.selectedTiers.has(t));
-  lines.push('=== MULTIPLE-CHOICE COGNITIVE STRUCTURE ===');
+  lines.push(isWorksheet ? '=== OPEN-RESPONSE COGNITIVE STRUCTURE ===' : '=== MULTIPLE-CHOICE COGNITIVE STRUCTURE ===');
   lines.push('Distribute the questions evenly across the selected AP-style tiers below and match the structure of each tier:');
   lines.push('');
   tiers.forEach(t => {
     const info = DIFFICULTY_TIERS[t];
+    const defText = isWorksheet ? info.definitionWorksheet : info.definitionMc;
+    const exText = isWorksheet ? info.exampleWorksheet : info.exampleMc;
     lines.push(`--- ${info.label.toUpperCase()} ---`);
-    lines.push(`${info.summary} ${info.definition}`);
-    lines.push(`Example: ${info.example}`);
+    lines.push(`${info.summary} ${defText}`);
+    lines.push(`Example: ${exText}`);
     lines.push('');
   });
 
   // ---- AP Quality & Verification Guardrails ----
   lines.push('=== AP EXAM RIGOR & MATH VERIFICATION (CRITICAL) ===');
   if (isWorksheet) {
-    lines.push('- EVERY question must be open-response (written answers, NO multiple-choice A–D options).');
-    lines.push('- Solve each problem completely and independently BEFORE writing the solution. Confirm the final simplified answer is exact and unambiguous, and never leave scratchwork or mid-solution self-corrections in the explanation.');
-    lines.push('- For "Abstract, Reverse, & Conceptual" questions, use prompts like "Determine whether each statement (I, II, III) is True or False and justify your answer," abstract graph analysis, or reverse parameter solving (finding unknown constants k or c).');
+    lines.push('- EVERY question must be open-response with written-out answers — do NOT include multiple-choice A–D options.');
+    lines.push('- Strictly stay within the selected unit and prerequisite earlier units. Do NOT pull in theorems or terminology from later units (e.g., do not test Unit 5 concavity/inflection points inside a Unit 3 set).');
+    lines.push('- SELF-VERIFY EVERY PROBLEM BEFORE WRITING OUTPUT:');
+    lines.push('  1. If a question gives a point (x0, y0) on an implicit curve, plug (x0, y0) into the equation first to confirm it actually lies on the curve.');
+    lines.push('  2. Solve each problem completely and independently BEFORE writing the solution. Confirm the final simplified answer is exact and unambiguous.');
+    lines.push('  3. Never leave scratchwork, hesitation, or mid-solution corrections (e.g., "Wait—check the sign...") in the final explanation.');
+    lines.push('- For "Abstract, Reverse, & Conceptual" questions, present statements (e.g., I, II, III) asking students to identify whether each is True or False and briefly justify why, or use abstract graph analysis and reverse parameter solving (finding unknown constants k or c).');
   } else {
     lines.push('- EVERY question must be Multiple Choice with exactly 4 options (A, B, C, D). Do NOT include Free Response Questions.');
-    lines.push('- Solve each problem completely and independently BEFORE finalizing choices A–D. Confirm the exact simplified answer appears once among A–D and that no two choices are mathematically equivalent.');
+    lines.push('- Strictly stay within the selected unit and prerequisite earlier units. Do NOT pull in theorems or terminology from later units (e.g., do not test Unit 5 concavity/inflection points inside a Unit 3 set).');
+    lines.push('- SELF-VERIFY EVERY PROBLEM BEFORE WRITING OUTPUT:');
+    lines.push('  1. If a question gives a point (x0, y0) on an implicit curve, plug (x0, y0) into the equation first to confirm it actually lies on the curve.');
+    lines.push('  2. Solve each problem completely and independently BEFORE finalizing choices A–D. Confirm the exact simplified answer appears once among A–D and that no two choices are mathematically equivalent.');
+    lines.push('  3. Never leave scratchwork, hesitation, or mid-solution corrections (e.g., "Wait—check the sign...") in the final explanation.');
     lines.push('- Design realistic AP distractors targeting common student errors (dropped chain factors, sign errors, misapplied Product/Quotient Rule, evaluating f\'(a) instead of f\'(f^{-1}(a)), or unit flips).');
     lines.push('- Do NOT leak the rule setup or algebra steps inside the answer choices unless the question explicitly tests choosing a valid justification.');
     lines.push('- Vary the correct answer letters evenly across A, B, C, and D.');
   }
+  lines.push('- Include a brief, subtle note at the bottom stating that these practice questions are AI-generated and encouraging students/teachers to verify steps and flag any errors.');
+  lines.push('');
 
   // ---- Format-specific instructions ----
   if (state.style === 'worksheet') {
@@ -1015,14 +1046,12 @@ function buildPrompt() {
     lines.push('- Include a concise, step-by-step Solution/Explanation for each question (no AP FRQ point rubrics/markschemes). Show clean mathematical steps and clearly box or bold the final written answer (or True/False verdict + brief justification).');
     lines.push('- Include a "Show Solution" toggle button for EACH question individually and a global "Toggle All Solutions" button at the top.');
     lines.push('- Include separate "Print Worksheet" (hides all solutions and preserves workspace before calling window.print) and "Print Solutions" (shows all solutions before calling window.print) buttons with clean @media print CSS.');
-  }
   } else if (state.style === 'quiz') {
     lines.push('=== OUTPUT FORMAT: INTERACTIVE HTML QUIZ ===');
     lines.push('- Single self-contained HTML file, clean and mobile-friendly.');
     lines.push('- Present each question with clickable A, B, C, D buttons that provide immediate visual feedback (correct/incorrect) and track the student\'s live score.');
     lines.push('- Include a "Show Explanation" toggle button for EACH question, plus global "Toggle All Explanations" and "Reset Quiz" buttons at the top.');
     lines.push('- Clearly state the correct option and clean step-by-step mathematical reasoning in every explanation.');
-    lines.push('- Add a print quiz option that shows questions only first and then an answer key at the end.');
   } else {
     lines.push('=== OUTPUT FORMAT: PLAIN TEXT (CHAT WINDOW) ===');
     lines.push('- Output directly in the chat window using clean Markdown and LaTeX math delimiters ($...$ for inline math, $$...$$ for display math).');
