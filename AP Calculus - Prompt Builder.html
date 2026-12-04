@@ -953,6 +953,8 @@ function buildPrompt() {
   const unit = getUnit(state.courseId, state.unitId);
   const course = getCourse(state.courseId);
   const isHtml = state.style !== 'text';
+  const isWorksheet = state.style === 'worksheet';
+  const qTypeLabel = isWorksheet ? 'open-response' : 'multiple-choice';
 
   const paperText = state.paper === 'nocalc'
     ? 'Section I, Part A (No Calculator) — exact algebraic values only (integers, fractions, radicals, pi, e, ln); every question must be solvable cleanly without a calculator.'
@@ -964,8 +966,7 @@ function buildPrompt() {
   const formatIntro = isHtml ? 'Build a' : 'Generate a';
 
   const lines = [];
-  lines.push(`${formatIntro} ${styleWord} with ${state.count} multiple-choice questions for ${course.name}, focusing on the following selection:`);
-  lines.push('');
+  lines.push(`${formatIntro} ${styleWord} with ${state.count} ${qTypeLabel} questions for ${course.name}, focusing on the following selection:`);  lines.push('');
   lines.push(`Topic: ${unit.name}`);
   lines.push(`Calculator Policy: ${paperText}`);
   lines.push('');
@@ -992,26 +993,29 @@ function buildPrompt() {
 
   // ---- AP Quality & Verification Guardrails ----
   lines.push('=== AP EXAM RIGOR & MATH VERIFICATION (CRITICAL) ===');
-  lines.push('- EVERY question must be Multiple Choice with exactly 4 options (A, B, C, D). Do NOT include Free Response Questions.');
-  lines.push('- Strictly stay within the selected unit and prerequisite earlier units. Do NOT pull in theorems or terminology from later units (e.g., do not test Unit 5 concavity/inflection points inside a Unit 3 set).');
-  lines.push('- SELF-VERIFY EVERY PROBLEM BEFORE WRITING OUTPUT:');
-  lines.push('  1. If a question gives a point (x0, y0) on an implicit curve, plug (x0, y0) into the equation first to confirm it actually lies on the curve.');
-  lines.push('  2. Solve each problem completely and independently BEFORE finalizing choices A–D. Confirm the exact simplified answer appears once among A–D and that no two choices are mathematically equivalent.');
-  lines.push('  3. Never leave scratchwork, hesitation, or mid-solution corrections (e.g., "Wait—check the sign...") in the final explanation.');
-  lines.push('- Design realistic AP distractors targeting common student errors (dropped chain factors, sign errors, misapplied Product/Quotient Rule, evaluating f\'(a) instead of f\'(f^{-1}(a)), or unit flips).');
-  lines.push('- Do NOT leak the rule setup or algebra steps inside the answer choices unless the question explicitly tests choosing a valid justification.');
-  lines.push('- Vary the correct answer letters evenly across A, B, C, and D.');
-  lines.push('- Include a brief, subtle note at the bottom stating that these practice questions are AI-generated and encouraging students/teachers to verify steps and flag any errors.');
-  lines.push('');
+  if (isWorksheet) {
+    lines.push('- EVERY question must be open-response (written answers, NO multiple-choice A–D options).');
+    lines.push('- Solve each problem completely and independently BEFORE writing the solution. Confirm the final simplified answer is exact and unambiguous, and never leave scratchwork or mid-solution self-corrections in the explanation.');
+    lines.push('- For "Abstract, Reverse, & Conceptual" questions, use prompts like "Determine whether each statement (I, II, III) is True or False and justify your answer," abstract graph analysis, or reverse parameter solving (finding unknown constants k or c).');
+  } else {
+    lines.push('- EVERY question must be Multiple Choice with exactly 4 options (A, B, C, D). Do NOT include Free Response Questions.');
+    lines.push('- Solve each problem completely and independently BEFORE finalizing choices A–D. Confirm the exact simplified answer appears once among A–D and that no two choices are mathematically equivalent.');
+    lines.push('- Design realistic AP distractors targeting common student errors (dropped chain factors, sign errors, misapplied Product/Quotient Rule, evaluating f\'(a) instead of f\'(f^{-1}(a)), or unit flips).');
+    lines.push('- Do NOT leak the rule setup or algebra steps inside the answer choices unless the question explicitly tests choosing a valid justification.');
+    lines.push('- Vary the correct answer letters evenly across A, B, C, and D.');
+  }
 
   // ---- Format-specific instructions ----
   if (state.style === 'worksheet') {
-    lines.push('=== OUTPUT FORMAT: PRINTABLE HTML WORKSHEET ===');
+    lines.push('=== OUTPUT FORMAT: PRINTABLE HTML WORKSHEET (OPEN-RESPONSE) ===');
     lines.push('- Single self-contained HTML file, clean and mobile-friendly.');
-    lines.push('- Present each question with its 4 multiple-choice options (A–D) neatly aligned and clickable for student self-selection.');
-    lines.push('- Include a concise, step-by-step Solution/Explanation for each question (no AP FRQ markschemes). Clearly state the correct letter first, show clean mathematical steps, and briefly note what common mistake key distractors represent.');
-    lines.push('- Include a "Show Solution" toggle button for EACH question individually, a global "Toggle All Solutions" button, and a "Clear Choices" button at the top.');
-    lines.push('- Include separate "Print Worksheet" (hides all solutions before calling window.print) and "Print Solutions" (shows all solutions before calling window.print) buttons with clean @media print CSS.');
+    lines.push('- Open-response questions ONLY — do NOT include multiple-choice options (no A, B, C, D). Students must write out their work and final answers.');
+    lines.push('- For abstract/conceptual items (including graph or Roman numeral prompts), present statements (e.g., I, II, III) and ask the student to identify whether each statement is True or False and briefly justify why.');
+    lines.push('- Below each question, include a clean, print-friendly workspace area (generous whitespace or a subtle bordered box) where students can write out their steps and final answer.');
+    lines.push('- Include a concise, step-by-step Solution/Explanation for each question (no AP FRQ point rubrics/markschemes). Show clean mathematical steps and clearly box or bold the final written answer (or True/False verdict + brief justification).');
+    lines.push('- Include a "Show Solution" toggle button for EACH question individually and a global "Toggle All Solutions" button at the top.');
+    lines.push('- Include separate "Print Worksheet" (hides all solutions and preserves workspace before calling window.print) and "Print Solutions" (shows all solutions before calling window.print) buttons with clean @media print CSS.');
+  }
   } else if (state.style === 'quiz') {
     lines.push('=== OUTPUT FORMAT: INTERACTIVE HTML QUIZ ===');
     lines.push('- Single self-contained HTML file, clean and mobile-friendly.');
