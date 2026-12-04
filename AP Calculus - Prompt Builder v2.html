@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AP Calculus Prompt Builder</title>
+
+<!-- KaTeX Synchronous Loading (NO defer, NO SRI) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --bg:#FAF9F8;
+    --card:#FFFFFF;
+    --ink:#2C2A29;
+    --muted:#57534E;
+    --line:#E7E5E4;
+    --line-strong:#D6D3D1;
+    --accent:#C8102E;
+    --accent-dark:#A30C24;
+    --accent-soft:#FDF2F4;
+    --accent-border:#F3C2CB;
+    --black:#2C2A29;
+    --black-soft:#44403C;
+    --radius:14px;
+  }
+  html,body{
+    margin:0;padding:0;
+    touch-action:manipulation;
+  }
+  body{
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.48;
+    -webkit-text-size-adjust:100%;
+    -webkit-tap-highlight-color:rgba(200,16,46,0.16);
+    overscroll-behavior-y:contain;
+  }
+
+  /* Branded Top Header */
+  .topbar{
+    background:var(--black);
+    color:#FFFFFF;
+    border-bottom:4px solid var(--accent);
+  }
+  .topbar-inner{
+    max-width:740px;margin:0 auto;padding:16px 18px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand-badge{
+    background:var(--accent);color:#FFFFFF;
+    font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    padding:4px 9px;border-radius:6px;white-space:nowrap;
+  }
+  .brand-title{
+    font-size:.95rem;font-weight:700;letter-spacing:-.01em;color:#FFFFFF;
+  }
+  .step-pill{
+    font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    color:#D6D3D1;background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.14);
+    padding:4px 10px;border-radius:99px;white-space:nowrap;
+  }
+
+  .wrap{max-width:740px;margin:0 auto;padding:24px 16px 148px}
+  h1{font-size:1.5rem;margin:0 0 6px;letter-spacing:-.02em;color:var(--ink)}
+  .sub{color:var(--muted);font-size:.93rem;margin:0 0 20px}
+  h2.step{
+    font-size:.74rem;text-transform:uppercase;letter-spacing:.09em;
+    color:var(--muted);margin:26px 0 10px;font-weight:800;
+    display:flex;align-items:center;gap:8px;
+  }
+  h2.step::before{
+    content:"";display:inline-block;width:3px;height:13px;border-radius:2px;
+    background:var(--accent);
+  }
+
+  button, .unit, .paperbtn, .stylebtn, .skill, .difficulty-card {
+    touch-action:manipulation;
+    -webkit-user-select:none;
+    user-select:none;
+  }
+
+  /* Course & Unit Radio Cards */
+  .unit{
+    display:flex;gap:12px;align-items:center;
+    padding:16px 18px;margin-bottom:10px;
+    background:var(--card);border:2px solid var(--line);
+    border-radius:var(--radius);cursor:pointer;
+    transition:border-color .15s, background .12s, transform .08s;
+    outline:none;min-height:56px;
+  }
+  .unit:hover{border-color:var(--accent-border);background:#FFFDFD}
+  .unit:active{transform:scale(.99);background:var(--accent-soft)}
+  .unit:focus-visible{border-color:var(--accent);box-shadow:0 0 0 3px rgba(200,16,46,0.18)}
+  .unit .dot{
+    flex:0 0 auto;width:20px;height:20px;border-radius:50%;
+    border:2px solid #A8A29E;position:relative;transition:.15s;
+  }
+  .unit.sel{border-color:var(--accent);background:var(--accent-soft)}
+  .unit.sel .dot{border-color:var(--accent);background:var(--accent)}
+  .unit.sel .dot::after{
+    content:"";position:absolute;inset:4px;border-radius:50%;background:#FFFFFF;
+  }
+  .unit .uname{font-size:.95rem;font-weight:600;flex:1;min-width:0;color:var(--ink)}
+
+  /* Question Count Card */
+  .card{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:16px 18px;
+  }
+  .countval{font-size:2.1rem;font-weight:800;letter-spacing:-.03em;text-align:center;color:var(--accent)}
+  .countval small{font-size:.86rem;font-weight:600;color:var(--muted);letter-spacing:0}
+  input[type=range]{
+    width:100%;margin:12px 0 4px;accent-color:var(--accent);height:36px;cursor:pointer;
+  }
+  .rangeticks{display:flex;justify-content:space-between;font-size:.74rem;color:var(--muted);font-weight:600}
+
+  /* Calculator Policy Buttons */
+  .paper-group{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .paperbtn{
+    flex:1 1 200px;padding:14px 16px;border-radius:12px;border:2px solid var(--line);
+    background:var(--card);font-family:inherit;color:var(--ink);cursor:pointer;text-align:left;
+    transition:.15s;min-height:68px;outline:none;
+  }
+  .paperbtn:hover{border-color:var(--accent-border);background:#FFFDFD}
+  .paperbtn:active{transform:scale(.98);background:var(--accent-soft)}
+  .paperbtn:focus-visible{border-color:var(--accent);box-shadow:0 0 0 3px rgba(200,16,46,0.18)}
+  .paperbtn .ptitle{display:block;font-weight:700;font-size:.92rem;color:var(--ink)}
+  .paperbtn .pdesc{display:block;font-size:.74rem;color:var(--muted);margin-top:3px;line-height:1.35}
+  .paperbtn.active{border-color:var(--accent);background:var(--accent-soft)}
+  .paperbtn.active .ptitle{color:var(--accent)}
+
+  /* Format Style Grid */
+  .styles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  @media (max-width:520px){
+    .styles{grid-template-columns:1fr}
+  }
+  .stylebtn{
+    display:flex;flex-direction:column;gap:4px;align-items:flex-start;
+    padding:16px;background:var(--card);border:2px solid var(--line);
+    border-radius:var(--radius);cursor:pointer;text-align:left;
+    font-family:inherit;color:var(--ink);transition:.15s;
+    min-height:84px;outline:none;
+  }
+  .stylebtn:hover{border-color:var(--accent-border);background:#FFFDFD}
+  .stylebtn:active{transform:scale(.98);background:var(--accent-soft)}
+  .stylebtn:focus-visible{border-color:var(--accent);box-shadow:0 0 0 3px rgba(200,16,46,0.18)}
+  .stylebtn .sicon{font-size:1.25rem;line-height:1}
+  .stylebtn .stitle{font-weight:700;font-size:.95rem;color:var(--ink)}
+  .stylebtn .sdesc{font-size:.75rem;color:var(--muted);line-height:1.35}
+  .stylebtn.active{border-color:var(--accent);background:var(--accent-soft)}
+  .stylebtn.active .stitle{color:var(--accent)}
+
+  /* Sticky Bottom Bar */
+  .bottombar{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    background:rgba(255,255,255,.96);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);
+    padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  }
+  .bottombar .inner{max-width:740px;margin:0 auto;display:flex;gap:10px}
+  .primary{
+    flex:1;padding:15px 18px;border-radius:12px;border:none;
+    background:var(--accent);color:#FFFFFF;font-weight:700;font-size:.98rem;
+    font-family:inherit;cursor:pointer;transition:.15s;min-height:52px;
+  }
+  .primary:hover:not(:disabled){background:var(--accent-dark)}
+  .primary:disabled{background:#D6D3D1;color:#78716C;cursor:not-allowed}
+  .primary:not(:disabled):active{transform:scale(.99)}
+  .primary.done{background:#15803D}
+  .ghost{
+    padding:15px 18px;border-radius:12px;border:1.5px solid var(--line-strong);
+    background:#FFFFFF;color:var(--ink);font-weight:700;font-size:.94rem;
+    font-family:inherit;cursor:pointer;min-height:52px;transition:.15s;
+  }
+  .ghost:hover{border-color:var(--black);background:#F5F5F4}
+  .ghost:active{background:#E7E5E4}
+
+  .backbtn{
+    background:none;border:none;padding:8px 0;margin-bottom:4px;
+    font-family:inherit;font-size:.9rem;color:var(--accent);font-weight:700;cursor:pointer;
+    min-height:42px;display:inline-flex;align-items:center;gap:4px;
+  }
+  .backbtn:hover{color:var(--accent-dark);text-decoration:underline;text-underline-offset:3px}
+
+  /* Summary Chips */
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+  .chip{
+    font-size:.75rem;font-weight:600;padding:6px 12px;border-radius:99px;
+    background:#FFFFFF;border:1px solid var(--line-strong);color:var(--muted);
+  }
+  .chip.strong{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent)}
+  .chip.dark{background:var(--black);border-color:var(--black);color:#FFFFFF}
+
+  /* Select All / Clear All */
+  .row-actions{display:flex;gap:10px;margin-bottom:14px}
+  .row-actions button{
+    flex:1;padding:11px;border-radius:10px;border:1px solid var(--line-strong);
+    background:#FFFFFF;font-family:inherit;font-size:.85rem;font-weight:700;
+    color:var(--ink);cursor:pointer;min-height:44px;transition:.15s;
+  }
+  .row-actions button:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+  .row-actions button:active{transform:scale(.99)}
+
+  /* Skill Checkboxes */
+  .skillgroup{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:8px 14px;margin-bottom:12px;
+  }
+  .skill{
+    display:flex;gap:12px;align-items:flex-start;
+    padding:12px 6px;cursor:pointer;font-size:.92rem;line-height:1.45;
+    border-radius:8px;min-height:48px;transition:background .12s;
+  }
+  .skill:hover{background:#FAF9F8}
+  .skill:active{background:var(--accent-soft)}
+  .skill + .skill{border-top:1px solid #F5F5F4}
+  .skill input{
+    flex:0 0 auto;width:20px;height:20px;margin-top:2px;
+    accent-color:var(--accent);cursor:pointer;
+    transform:scale(1.1);transform-origin:left center;
+  }
+  .skill .stext{flex:1;min-width:0;color:var(--ink)}
+  .skill .stext .katex{font-size:1em}
+
+  /* Difficulty Multi-Select Cards (Checkbox Style) */
+  .difficulty-card{
+    background:var(--card);border:2px solid var(--line);
+    border-radius:var(--radius);padding:18px;margin-bottom:12px;
+    cursor:pointer;transition:.15s;min-height:56px;outline:none;
+  }
+  .difficulty-card:hover{border-color:var(--accent-border);background:#FFFDFD}
+  .difficulty-card:active{transform:scale(.99);background:var(--accent-soft)}
+  .difficulty-card:focus-visible{border-color:var(--accent);box-shadow:0 0 0 3px rgba(200,16,46,0.18)}
+  .difficulty-card.sel{border-color:var(--accent);background:var(--accent-soft)}
+  .difficulty-card .dhead{
+    display:flex;align-items:center;gap:12px;margin-bottom:8px;
+  }
+  .difficulty-card .dtier{
+    font-size:.95rem;font-weight:800;color:var(--ink);
+    text-transform:uppercase;letter-spacing:.04em;
+  }
+  .difficulty-card.sel .dtier{color:var(--accent)}
+  .difficulty-card .dcheck{
+    flex:0 0 auto;width:21px;height:21px;border-radius:6px;
+    border:2px solid #A8A29E;background:#FFFFFF;
+    display:flex;align-items:center;justify-content:center;
+    color:#FFFFFF;font-size:.8rem;font-weight:900;line-height:1;transition:.15s;
+  }
+  .difficulty-card.sel .dcheck{
+    border-color:var(--accent);background:var(--accent);
+  }
+  .difficulty-card .ddesc{
+    font-size:.86rem;color:#44403C;line-height:1.5;margin:0 0 10px;
+  }
+  .difficulty-card .dexample{
+    font-size:.81rem;color:#44403C;
+    background:#FAF9F8;border-left:3px solid var(--black);
+    padding:10px 12px;border-radius:0 6px 6px 0;margin:0;
+  }
+  .difficulty-card.sel .dexample{
+    background:#FFFFFF;border-left-color:var(--accent);
+  }
+
+  .hint{font-size:.84rem;color:var(--muted);margin:0 0 14px}
+  .hint strong{color:var(--ink)}
+
+  /* Prompt Output Card */
+  .promptcard{
+    background:var(--card);border:1px solid var(--line-strong);
+    border-radius:var(--radius);overflow:hidden;margin:0 0 14px;
+    box-shadow:0 2px 6px rgba(44,42,41,.06);
+  }
+  .promptcard-head{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    padding:10px 12px 10px 16px;border-bottom:2px solid var(--accent);
+    background:var(--black);font-size:.73rem;font-weight:800;
+    letter-spacing:.09em;text-transform:uppercase;color:#E7E5E4;
+  }
+  .copybtn{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:10px 16px;border-radius:9px;border:none;
+    background:var(--accent);color:#FFFFFF;font-family:inherit;
+    font-weight:700;font-size:.84rem;cursor:pointer;
+    transition:background .15s, transform .06s;min-height:42px;
+  }
+  .copybtn:hover{background:var(--accent-dark)}
+  .copybtn:active{transform:scale(.97)}
+  .copybtn.done{background:#15803D}
+
+  .promptbox{
+    margin:0;background:#1C1917;color:#F5F5F4;padding:16px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:.8rem;line-height:1.58;
+    white-space:pre-wrap;word-break:break-word;
+    max-height:54vh;overflow:auto;-webkit-overflow-scrolling:touch;
+  }
+  .promptbox::selection,.promptbox ::selection{background:var(--accent);color:#FFFFFF}
+
+  .ai-note{
+    font-size:.78rem;color:var(--muted);background:#FFFFFF;
+    border:1px solid var(--line);border-left:3px solid var(--black);
+    border-radius:10px;padding:11px 14px;margin-top:12px;line-height:1.45;
+  }
+  .ai-note strong{color:var(--ink)}
+
+  .toast{
+    position:fixed;left:50%;bottom:92px;transform:translate(-50%,16px);
+    background:var(--black);color:#FFFFFF;padding:12px 20px;border-radius:99px;
+    font-size:.85rem;font-weight:600;border:1px solid rgba(255,255,255,0.12);
+    box-shadow:0 10px 30px -10px rgba(0,0,0,.5);
+    opacity:0;pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease;
+    z-index:60;max-width:88vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-badge">AP Calculus</span>
+      <span class="brand-title">Practice Prompt Builder</span>
+    </div>
+    <span class="step-pill" id="stepPill">Step 1 of 4</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ SCREEN 0 ============ -->
+  <section id="screen0">
+    <h1>Choose Your Course</h1>
+    <p class="sub">Build tailored AP-style multiple-choice practice sets by unit, skill, and cognitive tier.</p>
+    <h2 class="step">Select Course</h2>
+    <div id="courseList"></div>
+    <div class="ai-note">
+      <strong>Note on AI-generated practice:</strong> Prompts created here are designed for fast, repeatable AP-style review. Because AI can occasionally make algebraic or key slips, always verify tricky steps and flag questionable items for your teacher.
+    </div>
+    <div class="bottombar"><div class="inner">
+      <button id="courseContinueBtn" class="primary" disabled type="button">Choose a course to continue</button>
+    </div></div>
+  </section>
+
+  <!-- ============ SCREEN 1 ============ -->
+  <section id="screen1" hidden>
+    <button class="backbtn" id="backToCoursesBtn" type="button">← Back to courses</button>
+    <h1 id="courseTitle">Course</h1>
+    <p class="sub">Pick a unit, question count, calculator policy, and output format.</p>
+
+    <h2 class="step">1 · AP CED Unit</h2>
+    <div id="unitList"></div>
+
+    <h2 class="step">2 · Number of Questions</h2>
+    <div class="card">
+      <div class="countval"><span id="countVal">10</span> <small>questions</small></div>
+      <input id="countRange" type="range" min="5" max="20" step="1" value="10" aria-label="Number of questions">
+      <div class="rangeticks"><span>5</span><span>10</span><span>15</span><span>20</span></div>
+    </div>
+
+    <h2 class="step">3 · Calculator Policy</h2>
+    <div class="paper-group" id="paperGroup">
+      <button class="paperbtn active" data-paper="nocalc" type="button" aria-pressed="true">
+        <span class="ptitle">Section I, Part A</span>
+        <span class="pdesc">No Calculator · Exact values, algebraic manipulation</span>
+      </button>
+      <button class="paperbtn" data-paper="calc" type="button" aria-pressed="false">
+        <span class="ptitle">Section I, Part B</span>
+        <span class="pdesc">Calculator Required · Numerical derivatives/integrals, graphing</span>
+      </button>
+    </div>
+
+    <h2 class="step">4 · Format (All M/C)</h2>
+    <div class="styles">
+      <button class="stylebtn" data-style="worksheet" type="button" aria-pressed="false">
+        <span class="sicon">🖨️</span>
+        <span class="stitle">Worksheet</span>
+        <span class="sdesc">Printable HTML + toggle solutions</span>
+      </button>
+      <button class="stylebtn" data-style="quiz" type="button" aria-pressed="false">
+        <span class="sicon">⚡</span>
+        <span class="stitle">Quiz</span>
+        <span class="sdesc">Interactive HTML + instant grading</span>
+      </button>
+      <button class="stylebtn" data-style="text" type="button" aria-pressed="false">
+        <span class="sicon">💬</span>
+        <span class="stitle">Chat Text</span>
+        <span class="sdesc">Read directly in AI window</span>
+      </button>
+    </div>
+
+    <div class="bottombar"><div class="inner">
+      <button id="continueBtn" class="primary" disabled type="button">Choose a unit to continue</button>
+    </div></div>
+  </section>
+
+  <!-- ============ SCREEN 2 ============ -->
+  <section id="screen2" hidden>
+    <button class="backbtn" id="backBtn" type="button">← Back to units</button>
+    <h1>Choose Your Focus</h1>
+    <p class="sub">Pick the specific skills to assess, then choose one or more difficulty tiers.</p>
+
+    <div class="chips" id="summaryChips"></div>
+
+    <h2 class="step">1 · Skills to Assess</h2>
+    <p class="hint">Every generated M/C question will assess at least one of the skills you check below.</p>
+    <div class="row-actions">
+      <button id="selectAllSkillsBtn" type="button">Select all</button>
+      <button id="clearAllSkillsBtn" type="button">Clear all</button>
+    </div>
+    <div id="skillList"></div>
+
+    <h2 class="step">2 · Multiple-Choice Difficulty Structure</h2>
+    <p class="hint">Select <strong>one or more</strong> cognitive tiers. Questions will be distributed across the tiers you check.</p>
+    <div id="difficultyList"></div>
+
+    <div class="bottombar"><div class="inner">
+      <button id="generateBtn" class="primary" type="button">Generate prompt</button>
+    </div></div>
+  </section>
+
+  <!-- ============ SCREEN 3 ============ -->
+  <section id="screen3" hidden>
+    <button class="backbtn" id="backBtn2" type="button">← Edit selection</button>
+    <h1>Your Prompt</h1>
+    <p class="hint">Tap <strong>Copy</strong> below, then paste it into your AI assistant to generate your practice set.</p>
+
+    <div class="promptcard">
+      <div class="promptcard-head">
+        <span>Generated AI Prompt</span>
+        <button class="copybtn" id="copyTop" type="button">📋 Copy</button>
+      </div>
+      <pre class="promptbox" id="promptOut"></pre>
+    </div>
+
+    <div class="ai-note">
+      <strong>Tip for students &amp; teachers:</strong> This prompt includes built-in math verification checks and unit-boundary rules, but AI can still make occasional errors—double-check unexpected answers before grading.
+    </div>
+
+    <div class="bottombar"><div class="inner">
+      <button class="ghost" id="startOverBtn" type="button">Start over</button>
+      <button class="primary" id="copyBtn" type="button">Copy prompt</button>
+    </div></div>
+  </section>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   DIFFICULTY TIER DEFINITIONS (AP Calculus M/C Style)
+   ========================================================= */
+const DIFFICULTY_TIERS = {
+  easy: {
+    label: 'Direct Application',
+    summary: 'Straightforward execution of theorems or rules.',
+    definition: 'Questions provide an explicit function (e.g., polynomial, trig, exponential, logarithmic) or clean relation and ask for a direct calculation, derivative, integral, or limit. Standard opening questions of Section I.',
+    example: "If $f(x) = x^3 - 4x + 1$, what is $f'(2)$?"
+  },
+  medium: {
+    label: 'Analytical & Contextual',
+    summary: 'Tabular data, word problems, and multi-step combinations.',
+    definition: 'Questions require interpreting tables of values, applying rules in context (e.g., particle motion, rates with units), selecting an algebraic rewrite before applying a rule, or combining two rules (e.g., quotient rule with chain rule).',
+    example: "Given a table of values for $f$, $f'$, $g$, and $g'$, evaluate $h'(2)$ for $h(x) = f(g(x))$."
+  },
+  hard: {
+    label: 'Abstract, Reverse, & Conceptual',
+    summary: 'Roman numeral logic, abstract graphs, and parameter solving.',
+    definition: 'Classic AP curveballs. Include Roman Numeral (I, II, III) multiple true/false questions, abstract derivative or function graph analysis, or reverse parameter solving (e.g., finding unknown constants $k$ or $c$ to satisfy a given condition). Do NOT give away the rule setup inside the answer choices.',
+    example: "Given the graph of $f'$, determine the sign of $h'(-1)$ for $h(x) = f(2 - x^2)$."
+  }
+};
+
+/* =========================================================
+   MASTER DATA (AP Calculus AB and BC — CED Aligned)
+   ========================================================= */
+const COURSES = {
+  ap_calc_ab: {
+    name: "AP Calculus AB",
+    units: [
+      {
+        id: 'ab1', name: 'Unit 1: Limits & Continuity',
+        skills: [
+          'Evaluate limits analytically (algebraic manipulation)',
+          'Evaluate limits from graphs and tables',
+          'Determine one-sided limits',
+          'Evaluate limits at infinity (horizontal asymptotes)',
+          'Identify vertical asymptotes using limits',
+          'Apply the Squeeze Theorem',
+          'Determine continuity at a point and over an interval',
+          'Apply the Intermediate Value Theorem (IVT)'
+        ]
+      },
+      {
+        id: 'ab2', name: 'Unit 2: Differentiation: Fundamental',
+        skills: [
+          'Calculate average rate of change vs. instantaneous rate of change',
+          'Apply the limit definition of the derivative',
+          'Determine differentiability and continuity',
+          'Apply the Power Rule',
+          'Apply the Product and Quotient Rules',
+          'Find derivatives of trigonometric functions',
+          'Find derivatives of exponential and logarithmic functions'
+        ]
+      },
+      {
+        id: 'ab3', name: 'Unit 3: Differentiation: Composite, Implicit & Inverse',
+        skills: [
+          'Apply the Chain Rule (including trig, exponential, and logarithmic composites)',
+          'Perform implicit differentiation',
+          'Find derivatives of inverse functions (explicit, tabular, and contextual)',
+          'Find derivatives of inverse trigonometric functions ($\\arcsin$, $\\arccos$, $\\arctan$)',
+          'Select appropriate procedures and algebraic rewrites before differentiating',
+          'Calculate higher-order derivatives (explicit and implicit)'
+        ]
+      },
+      {
+        id: 'ab4', name: 'Unit 4: Contextual Applications of Differentiation',
+        skills: [
+          'Interpret the meaning of the derivative in context (with units)',
+          'Solve related rates problems',
+          'Analyze straight-line particle motion (position, velocity, acceleration)',
+          'Use local linear approximation (linearization)',
+          "Apply L'Hospital's Rule for indeterminate limits"
+        ]
+      },
+      {
+        id: 'ab5', name: 'Unit 5: Analytical Applications of Differentiation',
+        skills: [
+          'Apply the Mean Value Theorem (MVT)',
+          'Apply the Extreme Value Theorem (EVT)',
+          'Use the First Derivative Test (increasing/decreasing/extrema)',
+          'Use the Second Derivative Test (concavity/inflection points)',
+          "Connect properties of $f$ with graphs of $f'$ or $f''$",
+          'Solve optimization problems'
+        ]
+      },
+      {
+        id: 'ab6', name: 'Unit 6: Integration & Accumulation of Change',
+        skills: [
+          'Approximate area using Riemann Sums (left, right, midpoint, trapezoidal)',
+          'Interpret the definite integral as a limit of Riemann sums',
+          'Apply the Fundamental Theorem of Calculus (Parts 1 and 2)',
+          'Evaluate basic antiderivatives',
+          'Apply integration by substitution ($u$-substitution)',
+          'Integrate using long division and completing the square'
+        ]
+      },
+      {
+        id: 'ab7', name: 'Unit 7: Differential Equations',
+        skills: [
+          'Sketch and interpret slope fields',
+          'Verify solutions to differential equations',
+          'Solve differential equations using separation of variables',
+          'Model exponential growth and decay'
+        ]
+      },
+      {
+        id: 'ab8', name: 'Unit 8: Applications of Integration',
+        skills: [
+          'Find the average value of a function on an interval',
+          'Calculate the area between curves',
+          'Find volumes with known cross sections',
+          'Find volumes of revolution (Disk and Washer methods)',
+          'Solve particle motion accumulation problems (net vs. total distance)'
+        ]
+      }
+    ]
+  },
+
+  ap_calc_bc: {
+    name: "AP Calculus BC",
+    units: [
+      {
+        id: 'bc1', name: 'Unit 1: Limits & Continuity',
+        skills: [
+          'Evaluate limits analytically (algebraic manipulation)',
+          'Evaluate limits from graphs and tables',
+          'Determine one-sided limits and limits at infinity',
+          'Identify vertical asymptotes and continuity at a point/interval',
+          'Apply the Squeeze Theorem and Intermediate Value Theorem (IVT)'
+        ]
+      },
+      {
+        id: 'bc2', name: 'Unit 2: Differentiation: Fundamental',
+        skills: [
+          'Calculate average vs. instantaneous rate of change and limit definition of the derivative',
+          'Determine differentiability and continuity',
+          'Apply Power, Product, and Quotient Rules',
+          'Find derivatives of trigonometric, exponential, and logarithmic functions'
+        ]
+      },
+      {
+        id: 'bc3', name: 'Unit 3: Differentiation: Composite, Implicit & Inverse',
+        skills: [
+          'Apply the Chain Rule (including trig, exponential, and logarithmic composites)',
+          'Perform implicit differentiation',
+          'Find derivatives of inverse and inverse trigonometric functions',
+          'Select appropriate procedures and algebraic rewrites before differentiating',
+          'Calculate higher-order derivatives (explicit and implicit)'
+        ]
+      },
+      {
+        id: 'bc4', name: 'Unit 4: Contextual Applications of Differentiation',
+        skills: [
+          'Interpret the meaning of the derivative in context (with units)',
+          'Solve related rates problems',
+          'Analyze straight-line particle motion (position, velocity, acceleration)',
+          'Use local linear approximation (linearization)',
+          "Apply L'Hospital's Rule for indeterminate limits"
+        ]
+      },
+      {
+        id: 'bc5', name: 'Unit 5: Analytical Applications of Differentiation',
+        skills: [
+          'Apply the Mean Value Theorem (MVT) and Extreme Value Theorem (EVT)',
+          'Use the First and Second Derivative Tests (extrema, concavity, inflection points)',
+          "Connect properties of $f$ with graphs of $f'$ or $f''$",
+          'Solve optimization problems'
+        ]
+      },
+      {
+        id: 'bc6', name: 'Unit 6: Integration & Accumulation of Change',
+        skills: [
+          'Approximate area using Riemann Sums and the Trapezoidal Rule',
+          'Apply the Fundamental Theorem of Calculus (Parts 1 and 2)',
+          'Apply integration by substitution ($u$-substitution)',
+          'Apply Integration by Parts (BC)',
+          'Integrate using Linear Partial Fractions (BC)',
+          'Evaluate Improper Integrals (BC)'
+        ]
+      },
+      {
+        id: 'bc7', name: 'Unit 7: Differential Equations',
+        skills: [
+          'Interpret slope fields and verify solutions',
+          'Solve differential equations via separation of variables',
+          "Approximate solutions using Euler's Method (BC)",
+          'Model and solve Logistic Growth differential equations (BC)'
+        ]
+      },
+      {
+        id: 'bc8', name: 'Unit 8: Applications of Integration',
+        skills: [
+          'Find average value and area between curves',
+          'Find volumes (known cross sections, disks, washers)',
+          'Solve particle motion accumulation problems (net vs. total distance)',
+          'Calculate Arc Length of a smooth curve (BC)'
+        ]
+      },
+      {
+        id: 'bc9', name: 'Unit 9: Parametric, Polar & Vectors (BC Only)',
+        skills: [
+          'Find first and second derivatives of parametric equations',
+          'Analyze planar motion with vector-valued functions (velocity, acceleration, speed)',
+          'Find arc length and distance traveled for parametric and vector functions',
+          'Find derivatives and tangent slopes of polar functions',
+          'Calculate area bounded by polar curves'
+        ]
+      },
+      {
+        id: 'bc10', name: 'Unit 10: Infinite Sequences & Series (BC Only)',
+        skills: [
+          'Determine limits of sequences',
+          'Determine convergence of Geometric and $p$-series',
+          'Apply convergence tests (Integral, Comparison, Limit Comparison, Ratio, Alternating)',
+          'Determine absolute vs. conditional convergence',
+          'Calculate Alternating Series Error Bound',
+          'Find Radius and Interval of Convergence for Power Series',
+          'Construct Taylor and Maclaurin polynomials',
+          'Calculate Lagrange Error Bound',
+          'Manipulate familiar Maclaurin series ($e^x$, $\\sin x$, $\\cos x$, $\\frac{1}{1-x}$)'
+        ]
+      }
+    ]
+  }
+};
+
+/* =========================================================
+   STATE / HELPERS
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const state = {
+  courseId: null,
+  unitId: null,
+  count: 10,
+  paper: 'nocalc',
+  style: 'worksheet',
+  selectedSkills: new Set(),
+  selectedTiers: new Set()
+};
+
+const STEP_LABELS = {
+  screen0: 'Step 1 of 4',
+  screen1: 'Step 2 of 4',
+  screen2: 'Step 3 of 4',
+  screen3: 'Step 4 of 4'
+};
+
+const getCourse = id => COURSES[id];
+const getUnit = (courseId, unitId) => getCourse(courseId).units.find(u => u.id === unitId);
+
+function safeUpdateUrl(courseId) {
+  if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') return;
+  try {
+    const base = window.location.protocol + '//' + window.location.host + window.location.pathname;
+    const next = courseId ? base + '?course=' + encodeURIComponent(courseId) : base;
+    window.history.pushState({ path: next }, '', next);
+  } catch (e) {}
+}
+
+function renderMath(el) {
+  if (typeof renderMathInElement !== 'function' || !el) return;
+  renderMathInElement(el, {
+    delimiters: [
+      { left: '$$', right: '$$', display: true },
+      { left: '$', right: '$', display: false },
+      { left: '\\(', right: '\\)', display: false },
+      { left: '\\[', right: '\\]', display: true }
+    ],
+    throwOnError: false
+  });
+}
+
+function show(id) {
+  ['screen0', 'screen1', 'screen2', 'screen3'].forEach(s => {
+    document.getElementById(s).hidden = (s !== id);
+  });
+  $('#stepPill').textContent = STEP_LABELS[id] || '';
+  window.scrollTo(0, 0);
+}
+
+let toastTimer;
+function showToast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2300);
+}
+
+async function copyPrompt(btn) {
+  const text = $('#promptOut').textContent;
+  let ok = false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    }
+  } catch (e) {}
+  if (!ok) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+  }
+  if (!ok) {
+    const pre = $('#promptOut');
+    const range = document.createRange();
+    range.selectNodeContents(pre);
+    const sel = window.getSelection();
+    sel.removeAllRanges(); sel.addRange(range);
+    showToast('Text selected — press Ctrl / ⌘ + C to copy');
+    return;
+  }
+  showToast('Prompt copied to clipboard ✓');
+  if (btn) {
+    const original = btn.dataset.originalLabel || btn.innerHTML;
+    btn.dataset.originalLabel = original;
+    btn.classList.add('done');
+    btn.innerHTML = '✓ Copied';
+    clearTimeout(btn._resetTimer);
+    btn._resetTimer = setTimeout(() => {
+      btn.classList.remove('done');
+      btn.innerHTML = original;
+    }, 1700);
+  }
+}
+
+/* =========================================================
+   SCREEN 0
+   ========================================================= */
+function renderCourses() {
+  $('#courseList').innerHTML = Object.keys(COURSES).map(key => {
+    const c = COURSES[key];
+    return `
+      <div class="unit" data-id="${key}" role="button" tabindex="0" aria-pressed="false">
+        <span class="dot"></span>
+        <span class="uname">${c.name}</span>
+      </div>
+    `;
+  }).join('');
+}
+
+function selectCourse(id) {
+  state.courseId = id;
+  safeUpdateUrl(id);
+  document.querySelectorAll('#courseList .unit').forEach(c => {
+    const isSel = c.dataset.id === id;
+    c.classList.toggle('sel', isSel);
+    c.setAttribute('aria-pressed', String(isSel));
+  });
+  $('#courseTitle').textContent = getCourse(id).name;
+  const btn = $('#courseContinueBtn');
+  btn.disabled = false;
+  btn.textContent = 'Continue →';
+}
+
+/* =========================================================
+   SCREEN 1
+   ========================================================= */
+function renderUnits() {
+  const course = getCourse(state.courseId);
+  $('#unitList').innerHTML = course.units.map(u => `
+    <div class="unit" data-id="${u.id}" role="button" tabindex="0" aria-pressed="false">
+      <span class="dot"></span>
+      <span class="uname">${u.name}</span>
+    </div>
+  `).join('');
+  state.unitId = null;
+  const btn = $('#continueBtn');
+  btn.disabled = true;
+  btn.textContent = 'Choose a unit to continue';
+}
+
+function selectUnit(id) {
+  state.unitId = id;
+  document.querySelectorAll('#unitList .unit').forEach(c => {
+    const isSel = c.dataset.id === id;
+    c.classList.toggle('sel', isSel);
+    c.setAttribute('aria-pressed', String(isSel));
+  });
+  const btn = $('#continueBtn');
+  btn.disabled = false;
+  btn.textContent = 'Continue →';
+}
+
+function setPaper(paper) {
+  state.paper = paper;
+  document.querySelectorAll('.paperbtn').forEach(b => {
+    const isActive = b.dataset.paper === paper;
+    b.classList.toggle('active', isActive);
+    b.setAttribute('aria-pressed', String(isActive));
+  });
+}
+
+function setStyle(style) {
+  state.style = style;
+  document.querySelectorAll('.stylebtn').forEach(b => {
+    const isActive = b.dataset.style === style;
+    b.classList.toggle('active', isActive);
+    b.setAttribute('aria-pressed', String(isActive));
+  });
+}
+
+/* =========================================================
+   SCREEN 2 — RENDERERS
+   ========================================================= */
+function selectAllSkillsForUnit() {
+  const unit = getUnit(state.courseId, state.unitId);
+  unit.skills.forEach((_, i) => state.selectedSkills.add(`${unit.id}:skill:${i}`));
+}
+
+function renderSkills() {
+  const unit = getUnit(state.courseId, state.unitId);
+  $('#skillList').innerHTML = `
+    <div class="skillgroup">
+      ${unit.skills.map((s, i) => {
+        const id = `${unit.id}:skill:${i}`;
+        const checked = state.selectedSkills.has(id) ? 'checked' : '';
+        return `<label class="skill">
+          <input type="checkbox" data-id="${id}" ${checked}>
+          <span class="stext">${s}</span>
+        </label>`;
+      }).join('')}
+    </div>
+  `;
+  renderMath($('#skillList'));
+  updateGenerateState();
+}
+
+function renderDifficulty() {
+  $('#difficultyList').innerHTML = ['easy', 'medium', 'hard'].map(tier => {
+    const info = DIFFICULTY_TIERS[tier];
+    const isSel = state.selectedTiers.has(tier);
+    return `<div class="difficulty-card ${isSel ? 'sel' : ''}" data-tier="${tier}" role="checkbox" aria-checked="${isSel}" tabindex="0">
+      <div class="dhead">
+        <span class="dcheck" aria-hidden="true">${isSel ? '✓' : ''}</span>
+        <span class="dtier">${info.label}</span>
+      </div>
+      <p class="ddesc">${info.summary} ${info.definition}</p>
+      <p class="dexample"><strong>e.g.</strong> ${info.example}</p>
+    </div>`;
+  }).join('');
+  renderMath($('#difficultyList'));
+  updateGenerateState();
+}
+
+function renderChips() {
+  const unit = getUnit(state.courseId, state.unitId);
+  const styleLabel = state.style === 'quiz' ? 'Interactive Quiz'
+                   : state.style === 'text' ? 'Chat Text'
+                   : 'Worksheet';
+  const paperLabel = state.paper === 'nocalc' ? 'No Calculator' : 'Calculator Required';
+  const paperClass = state.paper === 'nocalc' ? 'chip dark' : 'chip';
+
+  const s = state.selectedSkills.size;
+  const t = state.selectedTiers.size;
+
+  $('#summaryChips').innerHTML = `
+    <span class="chip strong">${unit.name.split(':')[0]}</span>
+    <span class="chip">${state.count} questions</span>
+    <span class="${paperClass}">${paperLabel}</span>
+    <span class="chip">${styleLabel}</span>
+    <span class="chip strong">${s} skill${s === 1 ? '' : 's'}</span>
+    <span class="chip strong">${t} tier${t === 1 ? '' : 's'}</span>
+  `;
+}
+
+function updateGenerateState() {
+  const btn = $('#generateBtn');
+  const s = state.selectedSkills.size;
+  const t = state.selectedTiers.size;
+  btn.disabled = s === 0 || t === 0;
+  if (s === 0 && t === 0) {
+    btn.textContent = 'Select skills and difficulty tiers';
+  } else if (s === 0) {
+    btn.textContent = 'Select at least one skill';
+  } else if (t === 0) {
+    btn.textContent = 'Select at least one difficulty tier';
+  } else {
+    btn.textContent = `Generate prompt (${s} skill${s === 1 ? '' : 's'} · ${t} tier${t === 1 ? '' : 's'})`;
+  }
+}
+
+/* =========================================================
+   PROMPT BUILDER
+   ========================================================= */
+function buildPrompt() {
+  const unit = getUnit(state.courseId, state.unitId);
+  const course = getCourse(state.courseId);
+  const isHtml = state.style !== 'text';
+
+  const paperText = state.paper === 'nocalc'
+    ? 'Section I, Part A (No Calculator) — exact algebraic values only (integers, fractions, radicals, pi, e, ln); every question must be solvable cleanly without a calculator.'
+    : 'Section I, Part B (Calculator Required) — questions should meaningfully use a graphing calculator (numerical derivatives/integrals, equation solving, or graph intersections), with decimal answers rounded to 3 decimal places per AP Exam standards.';
+
+  const styleWord = state.style === 'worksheet' ? 'standalone HTML worksheet'
+                  : state.style === 'quiz'      ? 'standalone interactive HTML quiz'
+                  : 'plain-text practice set';
+  const formatIntro = isHtml ? 'Build a' : 'Generate a';
+
+  const lines = [];
+  lines.push(`${formatIntro} ${styleWord} with ${state.count} multiple-choice questions for ${course.name}, focusing on the following selection:`);
+  lines.push('');
+  lines.push(`Topic: ${unit.name}`);
+  lines.push(`Calculator Policy: ${paperText}`);
+  lines.push('');
+
+  // ---- Skills section ----
+  const pickedSkills = unit.skills.filter((_, i) => state.selectedSkills.has(`${unit.id}:skill:${i}`));
+  lines.push('=== SKILLS TO ASSESS ===');
+  lines.push('Every multiple-choice question must assess at least one of the following skills (distribute questions across all checked skills):');
+  pickedSkills.forEach(s => lines.push(`- ${s}`));
+  lines.push('');
+
+  // ---- Difficulty section ----
+  const tiers = ['easy', 'medium', 'hard'].filter(t => state.selectedTiers.has(t));
+  lines.push('=== MULTIPLE-CHOICE COGNITIVE STRUCTURE ===');
+  lines.push('Distribute the questions evenly across the selected AP-style tiers below and match the structure of each tier:');
+  lines.push('');
+  tiers.forEach(t => {
+    const info = DIFFICULTY_TIERS[t];
+    lines.push(`--- ${info.label.toUpperCase()} ---`);
+    lines.push(`${info.summary} ${info.definition}`);
+    lines.push(`Example: ${info.example}`);
+    lines.push('');
+  });
+
+  // ---- AP Quality & Verification Guardrails ----
+  lines.push('=== AP EXAM RIGOR & MATH VERIFICATION (CRITICAL) ===');
+  lines.push('- EVERY question must be Multiple Choice with exactly 4 options (A, B, C, D). Do NOT include Free Response Questions.');
+  lines.push('- Strictly stay within the selected unit and prerequisite earlier units. Do NOT pull in theorems or terminology from later units (e.g., do not test Unit 5 concavity/inflection points inside a Unit 3 set).');
+  lines.push('- SELF-VERIFY EVERY PROBLEM BEFORE WRITING OUTPUT:');
+  lines.push('  1. If a question gives a point (x0, y0) on an implicit curve, plug (x0, y0) into the equation first to confirm it actually lies on the curve.');
+  lines.push('  2. Solve each problem completely and independently BEFORE finalizing choices A–D. Confirm the exact simplified answer appears once among A–D and that no two choices are mathematically equivalent.');
+  lines.push('  3. Never leave scratchwork, hesitation, or mid-solution corrections (e.g., "Wait—check the sign...") in the final explanation.');
+  lines.push('- Design realistic AP distractors targeting common student errors (dropped chain factors, sign errors, misapplied Product/Quotient Rule, evaluating f\'(a) instead of f\'(f^{-1}(a)), or unit flips).');
+  lines.push('- Do NOT leak the rule setup or algebra steps inside the answer choices unless the question explicitly tests choosing a valid justification.');
+  lines.push('- Vary the correct answer letters evenly across A, B, C, and D.');
+  lines.push('- Include a brief, subtle note at the bottom stating that these practice questions are AI-generated and encouraging students/teachers to verify steps and flag any errors.');
+  lines.push('');
+
+  // ---- Format-specific instructions ----
+  if (state.style === 'worksheet') {
+    lines.push('=== OUTPUT FORMAT: PRINTABLE HTML WORKSHEET ===');
+    lines.push('- Single self-contained HTML file, clean and mobile-friendly.');
+    lines.push('- Present each question with its 4 multiple-choice options (A–D) neatly aligned and clickable for student self-selection.');
+    lines.push('- Include a concise, step-by-step Solution/Explanation for each question (no AP FRQ markschemes). Clearly state the correct letter first, show clean mathematical steps, and briefly note what common mistake key distractors represent.');
+    lines.push('- Include a "Show Solution" toggle button for EACH question individually, a global "Toggle All Solutions" button, and a "Clear Choices" button at the top.');
+    lines.push('- Include separate "Print Worksheet" (hides all solutions before calling window.print) and "Print Solutions" (shows all solutions before calling window.print) buttons with clean @media print CSS.');
+  } else if (state.style === 'quiz') {
+    lines.push('=== OUTPUT FORMAT: INTERACTIVE HTML QUIZ ===');
+    lines.push('- Single self-contained HTML file, clean and mobile-friendly.');
+    lines.push('- Present each question with clickable A, B, C, D buttons that provide immediate visual feedback (correct/incorrect) and track the student\'s live score.');
+    lines.push('- Include a "Show Explanation" toggle button for EACH question, plus global "Toggle All Explanations" and "Reset Quiz" buttons at the top.');
+    lines.push('- Clearly state the correct option and clean step-by-step mathematical reasoning in every explanation.');
+  } else {
+    lines.push('=== OUTPUT FORMAT: PLAIN TEXT (CHAT WINDOW) ===');
+    lines.push('- Output directly in the chat window using clean Markdown and LaTeX math delimiters ($...$ for inline math, $$...$$ for display math).');
+    lines.push('- Do NOT output any HTML, CSS, JavaScript, or inline SVG code.');
+    lines.push('- Number each question clearly (Question 1, Question 2, ...) followed by options A, B, C, and D.');
+    lines.push('- Place an "Answer Key & Explanations" section at the very end with the correct letter and concise step-by-step reasoning for every question.');
+  }
+
+  // ---- HTML-only technical & branding specs ----
+  if (isHtml) {
+    lines.push('');
+    lines.push('=== STYLING, KATEX & DIAGRAMS (HTML ONLY) ===');
+    lines.push('- Color theme: SGS Red #C8102E / RGB(200,16,46) as MAIN color, SGS Black #2C2A29 / RGB(44,42,41) as ACCENT, warm light background #FAF9F8.');
+    lines.push('- CRITICAL KaTeX loading: Load KaTeX synchronously (WITHOUT the defer attribute and WITHOUT Subresource Integrity / SRI hashes) from cdnjs: https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css, katex.min.js, and contrib/auto-render.min.js. Trigger renderMathInElement(document.body, ...) inside window.addEventListener(\'load\', ...) so all scripts finish loading before math renders.');
+    lines.push('- Diagrams: Include clean inline SVG diagrams ONLY where mathematically necessary to solve the problem (e.g., abstract derivative graphs, slope fields, area/volume regions). Do NOT add decorative images for pure algebra problems. Ensure every SVG matches the prompt\'s exact signs/intercepts/coordinates and does NOT reveal the answer.');
+  }
+
+  return lines.join('\n');
+}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+function init() {
+  renderCourses();
+
+  // --- screen 0 ---
+  $('#courseList').addEventListener('click', e => {
+    const card = e.target.closest('.unit');
+    if (card) selectCourse(card.dataset.id);
+  });
+  $('#courseList').addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const card = e.target.closest('.unit');
+    if (card) { e.preventDefault(); selectCourse(card.dataset.id); }
+  });
+
+  $('#courseContinueBtn').addEventListener('click', () => {
+    if (!state.courseId) return;
+    renderUnits();
+    show('screen1');
+  });
+
+  const params = new URLSearchParams(window.location.search);
+  const courseFromUrl = params.get('course');
+  if (courseFromUrl && COURSES[courseFromUrl]) {
+    selectCourse(courseFromUrl);
+    renderUnits();
+    show('screen1');
+  }
+
+  // --- screen 1 ---
+  $('#backToCoursesBtn').addEventListener('click', () => {
+    safeUpdateUrl(null);
+    state.courseId = null;
+    state.unitId = null;
+    document.querySelectorAll('#courseList .unit').forEach(c => {
+      c.classList.remove('sel');
+      c.setAttribute('aria-pressed', 'false');
+    });
+    const btn = $('#courseContinueBtn');
+    btn.disabled = true;
+    btn.textContent = 'Choose a course to continue';
+    show('screen0');
+  });
+
+  $('#unitList').addEventListener('click', e => {
+    const card = e.target.closest('.unit');
+    if (card) selectUnit(card.dataset.id);
+  });
+  $('#unitList').addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const card = e.target.closest('.unit');
+    if (card) { e.preventDefault(); selectUnit(card.dataset.id); }
+  });
+
+  $('#countRange').addEventListener('input', e => {
+    state.count = Number(e.target.value);
+    $('#countVal').textContent = state.count;
+    if (!$('#screen2').hidden) renderChips();
+  });
+
+  document.querySelectorAll('.paperbtn')
+    .forEach(btn => btn.addEventListener('click', () => setPaper(btn.dataset.paper)));
+  setPaper('nocalc');
+
+  document.querySelectorAll('.stylebtn')
+    .forEach(btn => btn.addEventListener('click', () => setStyle(btn.dataset.style)));
+  setStyle('worksheet');
+
+  $('#continueBtn').addEventListener('click', () => {
+    if (!state.unitId) return;
+    state.selectedSkills.clear();
+    state.selectedTiers.clear();
+    selectAllSkillsForUnit();
+    state.selectedTiers = new Set(['easy', 'medium', 'hard']);
+
+    renderSkills();
+    renderDifficulty();
+    renderChips();
+    show('screen2');
+  });
+
+  // --- screen 2 ---
+  $('#backBtn').addEventListener('click', () => show('screen1'));
+
+  $('#skillList').addEventListener('change', e => {
+    const cb = e.target.closest('input[type=checkbox]');
+    if (!cb) return;
+    if (cb.checked) state.selectedSkills.add(cb.dataset.id);
+    else state.selectedSkills.delete(cb.dataset.id);
+    renderChips();
+    updateGenerateState();
+  });
+
+  $('#selectAllSkillsBtn').addEventListener('click', () => {
+    selectAllSkillsForUnit();
+    renderSkills();
+    renderChips();
+  });
+
+  $('#clearAllSkillsBtn').addEventListener('click', () => {
+    state.selectedSkills.clear();
+    renderSkills();
+    renderChips();
+  });
+
+  function toggleTier(tier) {
+    if (state.selectedTiers.has(tier)) state.selectedTiers.delete(tier);
+    else state.selectedTiers.add(tier);
+    renderDifficulty();
+    renderChips();
+  }
+
+  $('#difficultyList').addEventListener('click', e => {
+    const card = e.target.closest('.difficulty-card');
+    if (card) toggleTier(card.dataset.tier);
+  });
+
+  $('#difficultyList').addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const card = e.target.closest('.difficulty-card');
+    if (card) { e.preventDefault(); toggleTier(card.dataset.tier); }
+  });
+
+  $('#generateBtn').addEventListener('click', () => {
+    if (state.selectedSkills.size === 0 || state.selectedTiers.size === 0) return;
+    $('#promptOut').textContent = buildPrompt();
+
+    const top = $('#copyTop');
+    clearTimeout(top._resetTimer);
+    top.classList.remove('done');
+    top.innerHTML = '📋 Copy';
+
+    const bottom = $('#copyBtn');
+    clearTimeout(bottom._resetTimer);
+    bottom.classList.remove('done');
+    bottom.textContent = 'Copy prompt';
+
+    show('screen3');
+  });
+
+  // --- screen 3 ---
+  $('#backBtn2').addEventListener('click', () => show('screen2'));
+
+  $('#startOverBtn').addEventListener('click', () => {
+    state.selectedSkills.clear();
+    state.selectedTiers.clear();
+    state.unitId = null;
+    document.querySelectorAll('#unitList .unit').forEach(c => {
+      c.classList.remove('sel');
+      c.setAttribute('aria-pressed', 'false');
+    });
+    const unitBtn = $('#continueBtn');
+    unitBtn.disabled = true;
+    unitBtn.textContent = 'Choose a unit to continue';
+    show('screen1');
+  });
+
+  $('#copyTop').addEventListener('click', e => copyPrompt(e.currentTarget));
+  $('#copyBtn').addEventListener('click', e => copyPrompt(e.currentTarget));
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+</script>
+</body>
+</html>
