@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calc 12: Derivative Applications Part 2</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+
+    <style>
+        :root {
+            --level1: #e67e22;
+            --level2: #f39c12;
+            --level3: #27ae60;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+            --secondary: #3498db;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f6f7;
+            color: var(--dark);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 90vh;
+            user-select: none;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            max-width: 880px;
+            width: 100%;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            color: var(--dark);
+            font-size: 26px;
+            margin-top: 0;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 15px;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+        /* --- Menu Layout --- */
+        #menuScreen { display: block; }
+        
+        .level-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: left;
+            background: white;
+            border: 2px solid var(--level1);
+        }
+        
+        .level-section.lvl-2 { border-color: var(--level2); }
+        .level-section.lvl-3 { border-color: var(--level3); }
+
+        .level-title { 
+            background: var(--level1); 
+            color: white; 
+            display: inline-block; 
+            padding: 5px 15px; 
+            border-radius: 5px; 
+            margin-top: -35px; 
+            margin-bottom: 15px; 
+            font-weight: bold; 
+        }
+        
+        .lvl-2 .level-title { background: var(--level2); }
+        .lvl-3 .level-title { background: var(--level3); }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .menu-btn {
+            background-color: var(--light);
+            color: var(--dark);
+            border: 2px solid #bdc3c7;
+            padding: 12px 15px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            display: flex;
+            align-items: center;
+        }
+
+        .menu-btn span {
+            background-color: var(--level1);
+            color: white;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 12px;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+        
+        .lvl-2 .menu-btn span { background-color: var(--level2); }
+        .lvl-3 .menu-btn span { background-color: var(--level3); }
+
+        .menu-btn:hover {
+            background-color: var(--level1);
+            color: white;
+            border-color: var(--level1);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(230, 126, 34, 0.25);
+        }
+        
+        .lvl-2 .menu-btn:hover { background-color: var(--level2); border-color: var(--level2); box-shadow: 0 4px 10px rgba(243, 156, 18, 0.25); }
+        .lvl-3 .menu-btn:hover { background-color: var(--level3); border-color: var(--level3); box-shadow: 0 4px 10px rgba(39, 174, 96, 0.25); }
+
+        .menu-btn:hover span { background-color: white; color: var(--level1); }
+        .lvl-2 .menu-btn:hover span { color: var(--level2); }
+        .lvl-3 .menu-btn:hover span { color: var(--level3); }
+
+        /* --- Game Screen --- */
+        #gameScreen { display: none; animation: fadeIn 0.3s ease; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .icon-btn {
+            background-color: #ecf0f1;
+            color: #7f8c8d;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+        .icon-btn:hover { background-color: #e0e6ed; }
+
+        .streak-counter {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--secondary);
+            background: #ebf5fb;
+            padding: 10px 15px;
+            border-radius: 10px;
+            border: 2px solid var(--secondary);
+        }
+
+        .prompt-text {
+            font-size: 19px;
+            color: var(--dark);
+            font-weight: bold;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .problem-display {
+            font-size: 26px;
+            margin: 0 0 22px 0;
+            padding: 18px 22px;
+            background-color: #fdfbf7;
+            border-radius: 12px;
+            border: 2px solid var(--level1);
+            color: var(--dark);
+            min-height: 90px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s;
+            overflow-x: auto;
+            line-height: 1.5;
+        }
+
+        .problem-display svg {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .problem-display.error {
+            background-color: #fadbd8;
+            border-color: #e74c3c;
+            animation: shake 0.4s;
+        }
+
+        /* --- Specialized Cards inside Problem Display --- */
+        .deriv-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+            max-width: 560px;
+            text-align: left;
+        }
+
+        .deriv-row {
+            background: white;
+            border: 1px solid #d5dbdb;
+            border-left: 4px solid var(--level3);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 20px;
+            overflow-x: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .deriv-row.d1 { border-left-color: var(--secondary); }
+        .deriv-row.d2 { border-left-color: var(--level1); }
+
+        .condition-box {
+            width: 100%;
+            max-width: 600px;
+            text-align: left;
+            background: white;
+            border: 1px solid #d5dbdb;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-bottom: 14px;
+            font-size: 16px;
+            line-height: 1.55;
+            box-sizing: border-box;
+        }
+
+        .condition-item {
+            margin: 5px 0;
+        }
+
+        .cond-tag {
+            display: inline-block;
+            background: var(--dark);
+            color: white;
+            font-weight: bold;
+            font-size: 13px;
+            padding: 2px 7px;
+            border-radius: 5px;
+            margin-right: 8px;
+        }
+
+        .concept-text {
+            font-size: 19px;
+            line-height: 1.5;
+            max-width: 660px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .sub-badge {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: bold;
+            padding: 3px 10px;
+            border-radius: 14px;
+            background: #ebf5fb;
+            color: #2980b9;
+            margin-top: 8px;
+        }
+
+        #errorAlert {
+            display: none;
+            color: #c0392b;
+            font-weight: bold;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #fadbd8;
+            border-radius: 8px;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .option-btn {
+            flex: 1 1 calc(50% - 14px); 
+            background-color: white;
+            color: var(--dark);
+            border: 2px solid #bdc3c7;
+            padding: 14px 12px;
+            font-size: 19px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 0 #bdc3c7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 58px;
+            box-sizing: border-box;
+            text-align: center;
+            line-height: 1.35;
+        }
+        
+        .option-btn.full-width { flex: 1 1 100%; }
+        .option-btn.text-opt { font-size: 16px; font-weight: 600; }
+
+        .option-btn:hover {
+            background-color: #f0f8ff;
+            border-color: var(--secondary);
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 var(--secondary);
+        }
+
+        .option-btn:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        .option-btn.correct {
+            background-color: #e8f8f5 !important;
+            border-color: #27ae60 !important;
+            color: #27ae60 !important;
+            box-shadow: 0 4px 0 #2ecc71 !important;
+        }
+
+        .option-btn.wrong {
+            background-color: #fadbd8 !important;
+            border-color: #c0392b !important;
+            color: #c0392b !important;
+            box-shadow: 0 2px 0 #e74c3c !important;
+            transform: translateY(2px);
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+        }
+
+        .confetti {
+            position: absolute;
+            font-size: 30px;
+            pointer-events: none;
+            animation: floatUp 1s ease-out forwards;
+            z-index: 100;
+        }
+
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-80px) scale(1.5); }
+        }
+
+        @media (max-width: 600px) {
+            .menu-grid { grid-template-columns: 1fr; }
+            .option-btn { flex: 1 1 100%; font-size: 17px; } 
+            .option-btn.text-opt { font-size: 15px; }
+            .problem-display { font-size: 21px; padding: 14px; }
+            .deriv-row { font-size: 17px; }
+            .condition-box { font-size: 14px; padding: 10px 12px; }
+            .prompt-text { font-size: 17px; }
+            .container { padding: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <!-- Menu Screen -->
+    <div id="menuScreen">
+        <h1>Derivative Applications Part 2</h1>
+        <p class="subtitle">Calculus 12 &bull; Asymptotes, Concavity &amp; Curve Sketching</p>
+        
+        <div class="level-section">
+            <div class="level-title">Level 1 to Level 2</div>
+            <div class="menu-grid">
+                <button class="menu-btn" onclick="startGame(1)"><span>1</span> Vertical &amp; Horizontal Asymptotes</button>
+                <button class="menu-btn" onclick="startGame(2)"><span>2</span> Concavity &amp; IPs (Poly / Power)</button>
+                <button class="menu-btn" onclick="startGame(3)" style="grid-column: 1 / -1;"><span>3</span> Conceptual: f, f&prime;, f&Prime; &amp; Graph Analysis</button>
+            </div>
+        </div>
+
+        <div class="level-section lvl-2">
+            <div class="level-title">Level 3 to Level 4</div>
+            <div class="menu-grid">
+                <button class="menu-btn" onclick="startGame(4)"><span>4</span> Second Derivative Test (Algebraic)</button>
+                <button class="menu-btn" onclick="startGame(5)"><span>5</span> Concavity &amp; IPs (Rationals / Radicals)</button>
+            </div>
+        </div>
+
+        <div class="level-section lvl-3">
+            <div class="level-title">Level 5</div>
+            <div class="menu-grid">
+                <button class="menu-btn" onclick="startGame(6)"><span>6</span> Full Analysis: Given f, f&prime;, and f&Prime;</button>
+                <button class="menu-btn" onclick="startGame(7)"><span>7</span> Graph Diagnosis from Feature List</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen">
+        <div class="game-header">
+            <div>
+                <button class="icon-btn" onclick="showMenu()">&#128281; Menu</button>
+            </div>
+            <div class="streak-counter">&#128293; Streak: <span id="streakDisplay">0</span> | &#127942; Best: <span id="highStreakDisplay">0</span></div>
+        </div>
+
+        <div id="errorAlert"></div>
+
+        <div class="prompt-text" id="promptTitle">Question:</div>
+        <div class="problem-display" id="problemDisplay"></div>
+        <div class="options-grid" id="optionsGrid"></div>
+    </div>
+
+</div>
+
+<script>
+    let currentMode = 1;
+    let currentStreak = 0;
+    let highestStreak = 0;
+    let isTransitioning = false;
+    let lastPrompt = "";
+
+    // --- Audio System ---
+    let audioCtx;
+    function lazyInitAudio() {
+        if (audioCtx) return;
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) {
+            try { audioCtx = new AudioContext(); if (audioCtx.state === 'suspended') audioCtx.resume(); }
+            catch (e) {}
+        }
+    }
+    function playTone(freq, type, duration, vol) {
+        lazyInitAudio();
+        if (!audioCtx) return;
+        try {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+            osc.start(); osc.stop(audioCtx.currentTime + duration);
+        } catch (e) {}
+    }
+    function playSuccess() {
+        playTone(523.25, 'triangle', 0.15, 0.3);
+        setTimeout(() => playTone(659.25, 'triangle', 0.2, 0.3), 100);
+        setTimeout(() => playTone(783.99, 'triangle', 0.4, 0.3), 200);
+    }
+    function playWrong() { playTone(200, 'sine', 0.3, 0.3); }
+
+    // --- Math Utilities ---
+    function getRandomInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+    function getRandomEl(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+    function getRandomNonZero(min, max) {
+        let v; do { v = getRandomInt(min, max); } while (v === 0); return v;
+    }
+    function shuffle(arr) {
+        let copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+    function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { let t = b; b = a % b; a = t; } return a || 1; }
+
+    function formatFrac(n, d) {
+        if (n === 0) return "0";
+        let g = gcd(n, d);
+        n /= g; d /= g;
+        if (d < 0) { n = -n; d = -d; }
+        if (d === 1) return n.toString();
+        return n < 0 ? `-\\frac{${Math.abs(n)}}{${d}}` : `\\frac{${n}}{${d}}`;
+    }
+
+    function formatPoly(terms) {
+        let str = "";
+        let isFirst = true;
+        for (let t of terms) {
+            if (t.c === 0) continue;
+            let sign = t.c < 0 ? (isFirst ? "-" : " - ") : (isFirst ? "" : " + ");
+            let absC = Math.abs(t.c);
+            let cStr = (absC === 1 && t.p !== 0) ? "" : absC.toString();
+            let vStr = t.p === 0 ? "" : (t.p === 1 ? "x" : `x^{${t.p}}`);
+            str += `${sign}${cStr}${vStr}`;
+            isFirst = false;
+        }
+        return str || "0";
+    }
+
+    function fmtLinearFactor(r, power = 1) {
+        let inner = r === 0 ? "x" : (r > 0 ? `(x - ${r})` : `(x + ${Math.abs(r)})`);
+        if (power === 1) return inner;
+        return r === 0 ? `x^{${power}}` : `${inner}^{${power}}`;
+    }
+
+    function fmtSignedConst(c) {
+        if (c === 0) return "";
+        return c > 0 ? ` + ${c}` : ` - ${Math.abs(c)}`;
+    }
+
+    // =========================================================
+    // MATHEMATICALLY ACCURATE SVG GRAPH PLOTTER
+    // =========================================================
+    function renderPlotSVG(cfg) {
+        const W = 340, H = 250, pad = 26;
+        const xMin = cfg.xMin ?? -5, xMax = cfg.xMax ?? 5;
+        const yMin = cfg.yMin ?? -4, yMax = cfg.yMax ?? 4;
+        const plotW = W - 2 * pad, plotH = H - 2 * pad;
+        const clipId = "clip_" + Math.floor(Math.random() * 1e9);
+
+        const toX = x => pad + ((x - xMin) / (xMax - xMin)) * plotW;
+        const toY = y => pad + ((yMax - y) / (yMax - yMin)) * plotH;
+
+        let svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="background:white; border:2px solid #bdc3c7; border-radius:10px; margin-top:4px;">`;
+        svg += `<defs><clipPath id="${clipId}"><rect x="${pad}" y="${pad}" width="${plotW}" height="${plotH}"/></clipPath></defs>`;
+
+        // Grid lines
+        for (let x = Math.ceil(xMin); x <= Math.floor(xMax); x++) {
+            let px = toX(x);
+            svg += `<line x1="${px.toFixed(1)}" y1="${pad}" x2="${px.toFixed(1)}" y2="${H - pad}" stroke="#ecf0f1" stroke-width="1"/>`;
+        }
+        for (let y = Math.ceil(yMin); y <= Math.floor(yMax); y++) {
+            let py = toY(y);
+            svg += `<line x1="${pad}" y1="${py.toFixed(1)}" x2="${W - pad}" y2="${py.toFixed(1)}" stroke="#ecf0f1" stroke-width="1"/>`;
+        }
+
+        // Axes
+        let axY = toY(0), axX = toX(0);
+        if (axY >= pad && axY <= H - pad) {
+            svg += `<line x1="${pad}" y1="${axY.toFixed(1)}" x2="${W - pad}" y2="${axY.toFixed(1)}" stroke="#2c3e50" stroke-width="1.8"/>`;
+            svg += `<text x="${W - pad + 8}" y="${(axY + 4).toFixed(1)}" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">x</text>`;
+        }
+        if (axX >= pad && axX <= W - pad) {
+            svg += `<line x1="${axX.toFixed(1)}" y1="${pad}" x2="${axX.toFixed(1)}" y2="${H - pad}" stroke="#2c3e50" stroke-width="1.8"/>`;
+            svg += `<text x="${(axX + 5).toFixed(1)}" y="${pad - 7}" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">y</text>`;
+        }
+
+        // Tick labels
+        const xTicks = cfg.xTicks || [-4, -3, -2, -1, 1, 2, 3, 4];
+        xTicks.forEach(t => {
+            if (t < xMin || t > xMax) return;
+            let px = toX(t);
+            let ty = Math.min(H - pad, Math.max(pad, axY));
+            svg += `<line x1="${px.toFixed(1)}" y1="${(ty - 3).toFixed(1)}" x2="${px.toFixed(1)}" y2="${(ty + 3).toFixed(1)}" stroke="#2c3e50" stroke-width="1.4"/>`;
+            svg += `<text x="${px.toFixed(1)}" y="${(ty + 15).toFixed(1)}" font-family="sans-serif" font-size="10" font-weight="bold" fill="#5d6d7e" text-anchor="middle">${t}</text>`;
+        });
+
+        const yTicks = cfg.yTicks || [-3, -2, -1, 1, 2, 3];
+        yTicks.forEach(t => {
+            if (t < yMin || t > yMax) return;
+            let py = toY(t);
+            let tx = Math.min(W - pad, Math.max(pad, axX));
+            svg += `<line x1="${(tx - 3).toFixed(1)}" y1="${py.toFixed(1)}" x2="${(tx + 3).toFixed(1)}" y2="${py.toFixed(1)}" stroke="#2c3e50" stroke-width="1.4"/>`;
+            svg += `<text x="${(tx - 7).toFixed(1)}" y="${(py + 3.5).toFixed(1)}" font-family="sans-serif" font-size="10" font-weight="bold" fill="#5d6d7e" text-anchor="end">${t}</text>`;
+        });
+
+        // Asymptotes & Curve (clipped to plot box)
+        svg += `<g clip-path="url(#${clipId})">`;
+        if (cfg.vas) {
+            cfg.vas.forEach(vx => {
+                let px = toX(vx);
+                svg += `<line x1="${px.toFixed(1)}" y1="${pad}" x2="${px.toFixed(1)}" y2="${H - pad}" stroke="#e74c3c" stroke-width="1.8" stroke-dasharray="5,4"/>`;
+            });
+        }
+        if (cfg.has) {
+            cfg.has.forEach(hy => {
+                let py = toY(hy);
+                svg += `<line x1="${pad}" y1="${py.toFixed(1)}" x2="${W - pad}" y2="${py.toFixed(1)}" stroke="#e67e22" stroke-width="1.8" stroke-dasharray="5,4"/>`;
+            });
+        }
+
+        // 320 steps on [-5, 5] hits every integer x cleanly (sharp corners & cusps!)
+        const steps = 320;
+        const dx = (xMax - xMin) / steps;
+        let pathD = "";
+        let drawing = false;
+        let prevY = null;
+        const yRange = yMax - yMin;
+
+        for (let i = 0; i <= steps; i++) {
+            let x = xMin + i * dx;
+            let nearVA = cfg.vas && cfg.vas.some(v => Math.abs(x - v) < dx * 1.1);
+            if (nearVA) { drawing = false; prevY = null; continue; }
+
+            let y = cfg.fn(x);
+            if (!isFinite(y) || isNaN(y) || y < yMin - yRange * 0.8 || y > yMax + yRange * 0.8) {
+                drawing = false; prevY = null; continue;
+            }
+            if (prevY !== null && Math.abs(y - prevY) > yRange * 0.75) {
+                drawing = false;
+            }
+            let px = toX(x), py = toY(y);
+            pathD += (drawing ? `L${px.toFixed(1)},${py.toFixed(1)} ` : `M${px.toFixed(1)},${py.toFixed(1)} `);
+            drawing = true;
+            prevY = y;
+        }
+        const curveColor = cfg.curveColor || "#2980b9";
+        svg += `<path d="${pathD}" fill="none" stroke="${curveColor}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+        svg += `</g>`;
+
+        // Labeled Points
+        if (cfg.points) {
+            cfg.points.forEach(pt => {
+                let px = toX(pt.x), py = toY(pt.y);
+                let col = pt.color || "#e74c3c";
+                let lx = px + (pt.dx || 0);
+                let ly = py + (pt.dy || -11);
+                svg += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5" fill="${col}" stroke="white" stroke-width="1.8"/>`;
+                if (pt.label) {
+                    svg += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" font-family="sans-serif" font-size="13" font-weight="bold" fill="${col}" text-anchor="middle">${pt.label}</text>`;
+                }
+            });
+        }
+
+        // Function Badge in Top-Left
+        if (cfg.badge) {
+            const bgCol = cfg.badgeBg || "#ebf5fb";
+            const txtCol = cfg.badgeColor || "#2980b9";
+            svg += `<rect x="${pad + 4}" y="${pad + 4}" width="${cfg.badgeW || 72}" height="22" rx="5" fill="${bgCol}" stroke="${txtCol}" stroke-width="1.2"/>`;
+            svg += `<text x="${pad + 4 + (cfg.badgeW || 72) / 2}" y="${pad + 19}" font-family="sans-serif" font-size="12" font-weight="bold" fill="${txtCol}" text-anchor="middle">${cfg.badge}</text>`;
+        }
+
+        svg += `</svg>`;
+        return svg;
+    }
+
+    // --- Navigation ---
+    function startGame(mode) {
+        try {
+            document.getElementById('errorAlert').style.display = 'none';
+            currentMode = mode;
+            currentStreak = 0;
+            document.getElementById('streakDisplay').innerText = currentStreak;
+            
+            document.getElementById('menuScreen').style.display = 'none';
+            document.getElementById('gameScreen').style.display = 'block';
+            
+            let colorVar = mode <= 3 ? "var(--level1)" : (mode <= 5 ? "var(--level2)" : "var(--level3)");
+            document.getElementById('gameScreen').style.borderColor = colorVar;
+            document.getElementById('problemDisplay').style.borderColor = colorVar;
+
+            generateProblem();
+        } catch (e) {
+            console.error(e);
+            alert("App initialization failed: " + e.message);
+        }
+    }
+
+    function showMenu() {
+        document.getElementById('gameScreen').style.display = 'none';
+        document.getElementById('menuScreen').style.display = 'block';
+        highestStreak = 0;
+        document.getElementById('highStreakDisplay').innerText = highestStreak;
+    }
+
+    // --- Problem Generation Engine ---
+    function generateProblem() {
+        try {
+            isTransitioning = false;
+            let correctAns = "";
+            let distractors = new Set();
+            let promptHTML = "";
+            let promptText = "";
+            let problemSignature = "";
+            let loopCount = 0;
+            let isRawHTML = false;
+            let isTextOptions = false;
+            let forceFullWidth = false;
+            let fixedOptionsOrder = null;
+
+            let displayBox = document.getElementById('problemDisplay');
+            displayBox.classList.remove('error');
+
+            do {
+                loopCount++;
+                if (loopCount > 100) break;
+                distractors.clear();
+                isRawHTML = false;
+                isTextOptions = false;
+                forceFullWidth = false;
+                fixedOptionsOrder = null;
+
+                // =========================================================
+                // MODE 1: Vertical & Horizontal Asymptotes (Rationals)
+                // =========================================================
+                if (currentMode === 1) {
+                    let isVA = Math.random() > 0.45;
+                    if (isVA) {
+                        promptText = "Find all vertical asymptote(s) of the function:";
+                        let sub = getRandomInt(1, 3);
+                        if (sub === 1) { // Hole trap
+                            let h = getRandomNonZero(-5, 5);
+                            let v; do { v = getRandomNonZero(-5, 5); } while (v === h);
+                            let numStr = formatPoly([{ c: 1, p: 1 }, { c: -h, p: 0 }]);
+                            let denStr = formatPoly([{ c: 1, p: 2 }, { c: -(h + v), p: 1 }, { c: h * v, p: 0 }]);
+                            promptHTML = `f(x) = \\frac{${numStr}}{${denStr}}`;
+                            correctAns = `x = ${v}`;
+                            let sorted = [h, v].sort((a, b) => a - b);
+                            distractors.add(`x = ${sorted[0]}, \\; ${sorted[1]}`);
+                            distractors.add(`x = ${h}`);
+                            distractors.add(`\\text{None}`);
+                        } else if (sub === 2) { // Two distinct VAs
+                            let r1 = getRandomInt(-4, 0);
+                            let r2 = getRandomInt(1, 5);
+                            let a = getRandomNonZero(1, 3);
+                            let b;
+                            do { b = getRandomNonZero(-6, 6); } while (a * r1 + b === 0 || a * r2 + b === 0);
+                            let numStr = formatPoly([{ c: a, p: 1 }, { c: b, p: 0 }]);
+                            let denStr = formatPoly([{ c: 1, p: 2 }, { c: -(r1 + r2), p: 1 }, { c: r1 * r2, p: 0 }]);
+                            promptHTML = `f(x) = \\frac{${numStr}}{${denStr}}`;
+                            correctAns = `x = ${r1}, \\; ${r2}`;
+                            let flipped = [-r1, -r2].sort((x, y) => x - y);
+                            distractors.add(`x = ${flipped[0]}, \\; ${flipped[1]}`);
+                            distractors.add(`x = ${r1}`);
+                            distractors.add(`x = ${r2}`);
+                        } else { // No VA (x^2 + k^2)
+                            let k = getRandomInt(1, 4);
+                            let a = getRandomNonZero(-4, 4);
+                            let b = getRandomNonZero(-5, 5);
+                            let numStr = formatPoly([{ c: a, p: 1 }, { c: b, p: 0 }]);
+                            promptHTML = `f(x) = \\frac{${numStr}}{x^2 + ${k * k}}`;
+                            correctAns = `\\text{None}`;
+                            distractors.add(`x = \\pm ${k}`);
+                            distractors.add(`x = -${k}`);
+                            distractors.add(`x = ${formatFrac(-b, a)}`);
+                        }
+                    } else { // Horizontal Asymptote
+                        promptText = "Find the horizontal asymptote of the function:";
+                        let degCase = getRandomInt(1, 3);
+                        let a = getRandomNonZero(-6, 6);
+                        let d = getRandomNonZero(1, 6);
+                        let b = getRandomNonZero(-5, 5);
+                        let c = getRandomNonZero(-7, 7);
+
+                        if (degCase === 1) {
+                            let numStr = formatPoly([{ c: a, p: 2 }, { c: b, p: 1 }, { c: c, p: 0 }]);
+                            let denStr = formatPoly([{ c: d, p: 2 }, { c: getRandomNonZero(-4, 4), p: 1 }, { c: getRandomNonZero(-5, 5), p: 0 }]);
+                            promptHTML = `f(x) = \\frac{${numStr}}{${denStr}}`;
+                            correctAns = `y = ${formatFrac(a, d)}`;
+                            distractors.add(`y = 0`);
+                            distractors.add(`\\text{None}`);
+                            distractors.add(`y = ${formatFrac(-a, d)}`);
+                            distractors.add(`y = ${formatFrac(d, a)}`);
+                        } else if (degCase === 2) {
+                            let numStr = formatPoly([{ c: a, p: 1 }, { c: c, p: 0 }]);
+                            let denStr = formatPoly([{ c: d, p: 2 }, { c: b, p: 1 }, { c: getRandomNonZero(-5, 5), p: 0 }]);
+                            promptHTML = `f(x) = \\frac{${numStr}}{${denStr}}`;
+                            correctAns = `y = 0`;
+                            distractors.add(`y = ${formatFrac(a, d)}`);
+                            distractors.add(`\\text{None}`);
+                            distractors.add(`y = ${a}`);
+                        } else {
+                            let numStr = formatPoly([{ c: a, p: 3 }, { c: b, p: 1 }]);
+                            let denStr = formatPoly([{ c: d, p: 2 }, { c: Math.abs(c), p: 0 }]);
+                            promptHTML = `f(x) = \\frac{${numStr}}{${denStr}}`;
+                            correctAns = `\\text{None}`;
+                            distractors.add(`y = ${formatFrac(a, d)}`);
+                            distractors.add(`y = 0`);
+                            distractors.add(`y = ${formatFrac(b, Math.abs(c))}`);
+                        }
+                    }
+                }
+
+                // =========================================================
+                // MODE 2: Concavity & Inflection Points (Poly / Power Rule)
+                // =========================================================
+                else if (currentMode === 2) {
+                    let sub = getRandomInt(1, 4);
+
+                    if (sub === 1) {
+                        let k = getRandomEl([-2, -1, 1, 2]);
+                        let p = getRandomInt(-3, 3);
+                        let c = getRandomInt(-6, 6);
+                        let d = getRandomInt(-5, 5);
+                        promptHTML = `f(x) = ${formatPoly([{ c: k, p: 3 }, { c: -3 * k * p, p: 2 }, { c: c, p: 1 }, { c: d, p: 0 }])}`;
+
+                        let askIP = Math.random() > 0.55;
+                        if (askIP) {
+                            promptText = "Find the x-coordinate of the inflection point:";
+                            correctAns = `x = ${p}`;
+                            distractors.add(`x = ${-p === p ? p + 2 : -p}`);
+                            distractors.add(`x = ${2 * p === p ? p + 1 : 2 * p}`);
+                            distractors.add(`\\text{None}`);
+                        } else {
+                            let askUp = Math.random() > 0.5;
+                            promptText = `Find the interval where f(x) is CONCAVE ${askUp ? 'UP' : 'DOWN'}:`;
+                            let rightInt = `(${p}, \\infty)`;
+                            let leftInt = `(-\\infty, ${p})`;
+                            let upInt = k > 0 ? rightInt : leftInt;
+                            let downInt = k > 0 ? leftInt : rightInt;
+                            correctAns = askUp ? upInt : downInt;
+                            distractors.add(askUp ? downInt : upInt);
+                            distractors.add(`(${-p === p ? p + 2 : -p}, \\infty)`);
+                            distractors.add(`(-\\infty, ${-p === p ? p - 2 : -p})`);
+                        }
+                    } else if (sub === 2) {
+                        let r1 = getRandomInt(-3, 0);
+                        let r2 = getRandomInt(1, 3);
+                        let k = getRandomEl([-1, 1]);
+                        let d = getRandomInt(-4, 4);
+                        promptHTML = `f(x) = ${formatPoly([
+                            { c: k, p: 4 },
+                            { c: -2 * k * (r1 + r2), p: 3 },
+                            { c: 6 * k * r1 * r2, p: 2 },
+                            { c: d, p: 0 }
+                        ])}`;
+                        forceFullWidth = true;
+
+                        let askUp = Math.random() > 0.5;
+                        promptText = `Find the interval(s) where f(x) is CONCAVE ${askUp ? 'UP' : 'DOWN'}:`;
+                        let outerInt = `(-\\infty, ${r1}) \\cup (${r2}, \\infty)`;
+                        let innerInt = `(${r1}, ${r2})`;
+                        let upInt = k > 0 ? outerInt : innerInt;
+                        let downInt = k > 0 ? innerInt : outerInt;
+                        correctAns = askUp ? upInt : downInt;
+                        distractors.add(askUp ? downInt : upInt);
+                        distractors.add(`(-\\infty, ${-r2}) \\cup (${-r1}, \\infty)`);
+                        distractors.add(`(${-r2}, ${-r1})`);
+                    } else if (sub === 3) {
+                        let k = getRandomEl([-3, -2, -1, 1, 2, 3]);
+                        let c = getRandomNonZero(-6, 6);
+                        let d = getRandomInt(-5, 5);
+                        promptHTML = `f(x) = ${formatPoly([{ c: k, p: 4 }, { c: c, p: 1 }, { c: d, p: 0 }])}`;
+                        promptText = "Find all inflection point x-values of f(x):";
+                        correctAns = `\\text{None}`;
+                        distractors.add(`x = 0`);
+                        distractors.add(`x = \\pm 1`);
+                        distractors.add(`x = 0, \\; \\pm 1`);
+                    } else {
+                        let isCubeRoot = Math.random() > 0.45;
+                        let a = getRandomEl([-3, -1, 1, 3]);
+                        let b = getRandomNonZero(-5, 5);
+                        let aStr = a === 1 ? "" : (a === -1 ? "-" : a);
+                        let bStr = b > 0 ? ` + ${b}x` : ` - ${Math.abs(b)}x`;
+
+                        if (isCubeRoot) {
+                            promptHTML = `f(x) = ${aStr}x^{1/3}${bStr}`;
+                            if (Math.random() > 0.5) {
+                                promptText = "Find all inflection point x-values of f(x):";
+                                correctAns = `x = 0`;
+                                distractors.add(`\\text{None}`);
+                                distractors.add(`x = ${b}`);
+                                distractors.add(`x = 0, \\; ${b}`);
+                            } else {
+                                let askUp = Math.random() > 0.5;
+                                promptText = `Find the interval where f(x) is CONCAVE ${askUp ? 'UP' : 'DOWN'}:`;
+                                let upInt = a > 0 ? `(-\\infty, 0)` : `(0, \\infty)`;
+                                let downInt = a > 0 ? `(0, \\infty)` : `(-\\infty, 0)`;
+                                correctAns = askUp ? upInt : downInt;
+                                distractors.add(askUp ? downInt : upInt);
+                                distractors.add(`(-\\infty, \\infty)`);
+                                distractors.add(`\\text{None}`);
+                            }
+                        } else {
+                            promptHTML = `f(x) = ${aStr}x^{2/3}${bStr}`;
+                            promptText = "Find all inflection point x-values of f(x):";
+                            correctAns = `\\text{None}`;
+                            distractors.add(`x = 0`);
+                            distractors.add(`x = ${-b}`);
+                            distractors.add(`x = 0, \\; ${Math.abs(b)}`);
+                        }
+                    }
+                }
+
+                // =========================================================
+                // MODE 3: Conceptual (5 Graph Types + Conceptual Text Bank)
+                // =========================================================
+                else if (currentMode === 3) {
+                    let sub = getRandomInt(1, 6);
+
+                    if (sub === 1) { // Graph 1: Smooth Cubic y = f(x) with points A, B, C, D
+                        isRawHTML = true;
+                        isTextOptions = true;
+                        let s = getRandomEl([-1, 1]);
+                        let h = getRandomEl([-1, 0, 1]);
+                        const fn = x => { let u = x - h; return s * (0.125 * u * u * u - 1.5 * u); };
+
+                        const pts = [
+                            { x: h - 3.2, y: fn(h - 3.2), label: "A", color: "#e74c3c", dx: -12, dy: -8 },
+                            { x: h - 2,   y: fn(h - 2),   label: "B", color: "#8e44ad", dx: 0,   dy: s > 0 ? -12 : 20 },
+                            { x: h,       y: fn(h),       label: "C", color: "#e67e22", dx: 14,  dy: -6 },
+                            { x: h + 3.2, y: fn(h + 3.2), label: "D", color: "#27ae60", dx: 12,  dy: -8 }
+                        ];
+
+                        promptHTML = renderPlotSVG({
+                            fn, xMin: -5, xMax: 5, yMin: -3.5, yMax: 3.5,
+                            points: pts, badge: "y = f(x)", badgeW: 66
+                        });
+
+                        let qType = getRandomInt(1, 4);
+                        fixedOptionsOrder = ["Point A", "Point B", "Point C", "Point D"];
+                        if (qType === 1) {
+                            promptText = "The graph of y = f(x) is shown. Which labeled point is an INFLECTION POINT?";
+                            correctAns = "Point C";
+                        } else if (qType === 2) {
+                            promptText = s > 0
+                                ? "At which point is f'(x) = 0 and f''(x) < 0?"
+                                : "At which point is f'(x) = 0 and f''(x) > 0?";
+                            correctAns = "Point B";
+                        } else if (qType === 3) {
+                            promptText = s > 0
+                                ? "At which point is f'(x) > 0 and f''(x) < 0?"
+                                : "At which point is f'(x) < 0 and f''(x) > 0?";
+                            correctAns = "Point A";
+                        } else {
+                            promptText = s > 0
+                                ? "At which point is f'(x) > 0 and f''(x) > 0?"
+                                : "At which point is f'(x) < 0 and f''(x) < 0?";
+                            correctAns = "Point D";
+                        }
+                    } else if (sub === 2) { // Graph 2: Piecewise y = f(x) with Linear Segment, Sharp Corner, Smooth Turn & IP
+                        isRawHTML = true;
+                        isTextOptions = true;
+                        let s = getRandomEl([-1, 1]);
+                        let h = getRandomEl([-1, 0, 1]);
+                        const fn = x => {
+                            let u = x - h;
+                            if (u <= -1) return s * (2 + 1.5 * (u + 1));
+                            if (u <= 2)  return s * (-2 + (u - 1) * (u - 1));
+                            return s * (-1 + 2 * (u - 2) - 0.5 * (u - 2) * (u - 2));
+                        };
+
+                        const pts = [
+                            { x: h - 2.2, y: fn(h - 2.2), label: "A", color: "#e74c3c", dx: -14, dy: -6 },
+                            { x: h - 1,   y: fn(h - 1),   label: "B", color: "#8e44ad", dx: 0,   dy: s > 0 ? -12 : 20 },
+                            { x: h + 1,   y: fn(h + 1),   label: "C", color: "#27ae60", dx: 0,   dy: s > 0 ? 20 : -12 },
+                            { x: h + 2,   y: fn(h + 2),   label: "D", color: "#e67e22", dx: 15,  dy: 4 }
+                        ];
+
+                        promptHTML = renderPlotSVG({
+                            fn, xMin: -5, xMax: 5, yMin: -3.5, yMax: 3.5,
+                            points: pts, badge: "y = f(x)", badgeW: 66
+                        });
+
+                        let qType = getRandomInt(1, 4);
+                        fixedOptionsOrder = ["Point A", "Point B", "Point C", "Point D"];
+                        if (qType === 1) {
+                            promptText = "At which labeled point is f'(x) UNDEFINED (a corner)?";
+                            correctAns = "Point B";
+                        } else if (qType === 2) {
+                            promptText = "At which labeled point is f'(x) = 0 with a smooth turn?";
+                            correctAns = "Point C";
+                        } else if (qType === 3) {
+                            promptText = "Which labeled point lies on a straight-line segment where f''(x) = 0 (not an IP)?";
+                            correctAns = "Point A";
+                        } else {
+                            promptText = "At which labeled point does the graph have a smooth INFLECTION POINT?";
+                            correctAns = "Point D";
+                        }
+                    } else if (sub === 3) { // Graph 3: Visual 4-Way Classifier at x = h (Cusp vs Vertical Tangent vs Smooth Turn vs Saddle)
+                        isRawHTML = true;
+                        isTextOptions = true;
+                        forceFullWidth = true;
+                        let h = getRandomEl([-1, 0, 1]);
+                        let k = getRandomEl([-1, 0, 1]);
+                        let s = getRandomEl([-1, 1]);
+                        let curveType = getRandomInt(1, 4);
+
+                        let fn;
+                        if (curveType === 1) { // Cusp
+                            fn = x => s * (1.4 * Math.pow(Math.abs(x - h), 2 / 3)) + (k - 0.8 * s);
+                        } else if (curveType === 2) { // Vertical Tangent IP
+                            fn = x => s * 1.45 * Math.cbrt(x - h) + k;
+                        } else if (curveType === 3) { // Smooth Parabola Turn
+                            fn = x => s * 0.45 * (x - h) * (x - h) + (k - 0.8 * s);
+                        } else { // Horizontal Tangent Saddle IP
+                            fn = x => s * 0.2 * Math.pow(x - h, 3) + k;
+                        }
+
+                        promptText = `Examine the highlighted point at x = ${h}. Which description is TRUE?`;
+                        promptHTML = renderPlotSVG({
+                            fn, xMin: -5, xMax: 5, yMin: -3.5, yMax: 3.5,
+                            points: [{ x: h, y: fn(h), color: "#e74c3c" }],
+                            badge: "y = f(x)", badgeW: 66
+                        });
+
+                        fixedOptionsOrder = [
+                            "Local extremum where f'(x) is undefined (cusp — NOT an inflection point)",
+                            "Inflection point where f'(x) is undefined (vertical tangent — NOT an extremum)",
+                            "Local extremum where f'(x) = 0 (smooth turn)",
+                            "Inflection point where f'(x) = 0 (horizontal tangent — NOT an extremum)"
+                        ];
+                        correctAns = fixedOptionsOrder[curveType - 1];
+                    } else if (sub === 4) { // Graph 4: Quadratic y = f'(x)
+                        isRawHTML = true;
+                        let s = getRandomEl([-1, 1]);
+                        let h = getRandomEl([-1, 0, 1]);
+                        let r1 = h - 2, r2 = h + 2;
+                        const fp = x => s * (0.5 * (x - h) * (x - h) - 2);
+
+                        promptHTML = renderPlotSVG({
+                            fn: fp, xMin: -5, xMax: 5, yMin: -3.5, yMax: 3.5,
+                            curveColor: "#8e44ad",
+                            badge: "y = f'(x)", badgeBg: "#f5eef8", badgeColor: "#8e44ad", badgeW: 70
+                        }) + `<div class="sub-badge">Careful: This is the graph of the DERIVATIVE f'(x)!</div>`;
+
+                        let qType = getRandomInt(1, 3);
+                        if (qType === 1) {
+                            let askUp = Math.random() > 0.5;
+                            promptText = `Using the graph of f'(x), where is the original function f(x) CONCAVE ${askUp ? 'UP' : 'DOWN'}?`;
+                            forceFullWidth = true;
+                            let upInt = s > 0 ? `(${h}, \\infty)` : `(-\\infty, ${h})`;
+                            let downInt = s > 0 ? `(-\\infty, ${h})` : `(${h}, \\infty)`;
+                            correctAns = askUp ? upInt : downInt;
+                            distractors.add(askUp ? downInt : upInt);
+                            distractors.add(`(${r1}, ${r2})`);
+                            distractors.add(`(-\\infty, ${r1}) \\cup (${r2}, \\infty)`);
+                        } else if (qType === 2) {
+                            promptText = "Using the graph of f'(x), at what x-value does f(x) have an INFLECTION POINT?";
+                            correctAns = `x = ${h}`;
+                            distractors.add(`x = ${r1}, \\; ${r2}`);
+                            distractors.add(`x = ${r1}`);
+                            distractors.add(`\\text{None}`);
+                        } else {
+                            let askMax = Math.random() > 0.5;
+                            promptText = `Using the graph of f'(x), at what x-value does f(x) have a LOCAL ${askMax ? 'MAXIMUM' : 'MINIMUM'}?`;
+                            let maxX = s > 0 ? r1 : r2;
+                            let minX = s > 0 ? r2 : r1;
+                            correctAns = `x = ${askMax ? maxX : minX}`;
+                            distractors.add(`x = ${askMax ? minX : maxX}`);
+                            distractors.add(`x = ${h}`);
+                            distractors.add(`\\text{None}`);
+                        }
+                    } else if (sub === 5) { // Graph 5: Piecewise Linear y = f'(x) with Corners & Flat Segments!
+                        isRawHTML = true;
+                        let s = getRandomEl([-1, 1]);
+                        let h = getRandomEl([-1, 0, 1]);
+                        const fp = x => {
+                            let u = x - h;
+                            if (u <= -2) return -2 * s;
+                            if (u <= 0)  return s * (2 * u + 2);
+                            if (u <= 3)  return s * (2 - u);
+                            return -1 * s;
+                        };
+
+                        promptHTML = renderPlotSVG({
+                            fn: fp, xMin: -5, xMax: 5, yMin: -3.5, yMax: 3.5,
+                            curveColor: "#8e44ad",
+                            badge: "y = f'(x)", badgeBg: "#f5eef8", badgeColor: "#8e44ad", badgeW: 70
+                        }) + `<div class="sub-badge">Careful: This is the piecewise graph of f'(x)!</div>`;
+
+                        let qType = getRandomInt(1, 3);
+                        if (qType === 1) {
+                            let askUp = Math.random() > 0.5;
+                            promptText = `Using this piecewise graph of f'(x), where is f(x) CONCAVE ${askUp ? 'UP' : 'DOWN'}?`;
+                            forceFullWidth = true;
+                            let incInt = `(${h - 2}, ${h})`;
+                            let decInt = `(${h}, ${h + 3})`;
+                            let upInt = s > 0 ? incInt : decInt;
+                            let downInt = s > 0 ? decInt : incInt;
+                            correctAns = askUp ? upInt : downInt;
+                            distractors.add(askUp ? downInt : upInt);
+                            distractors.add(`(${h - 1}, ${h + 2})`); // Trap: where f' > 0
+                            distractors.add(`(-\\infty, ${h - 2})`); // Trap: flat segment where f'' = 0
+                        } else if (qType === 2) {
+                            promptText = "Using this graph of f'(x), at what x-value does f(x) have an INFLECTION POINT?";
+                            correctAns = `x = ${h}`;
+                            distractors.add(`x = ${h - 1}, \\; ${h + 2}`); // Zeros of f'
+                            distractors.add(`x = ${h - 2}, \\; ${h + 3}`); // Flat-to-sloped corners (no sign change in f'')
+                            distractors.add(`\\text{None}`);
+                        } else {
+                            let askMax = Math.random() > 0.5;
+                            promptText = `Using this graph of f'(x), at what x-value does f(x) have a LOCAL ${askMax ? 'MAXIMUM' : 'MINIMUM'}?`;
+                            let maxX = s > 0 ? h + 2 : h - 1;
+                            let minX = s > 0 ? h - 1 : h + 2;
+                            correctAns = `x = ${askMax ? maxX : minX}`;
+                            distractors.add(`x = ${askMax ? minX : maxX}`);
+                            distractors.add(`x = ${h}`); // Corner peak of f'
+                            distractors.add(`\\text{None}`);
+                        }
+                    } else { // Conceptual Text Bank
+                        isRawHTML = true;
+                        isTextOptions = true;
+                        forceFullWidth = true;
+
+                        const bank = [
+                            {
+                                q: "If \\(f'(x) < 0\\) and \\(f''(x) > 0\\) on an interval, what does the graph of \\(f(x)\\) look like?",
+                                ans: "Decreasing and concave up (falling at a slower rate)",
+                                dist: [
+                                    "Decreasing and concave down (falling at a faster rate)",
+                                    "Increasing and concave down (rising at a slower rate)",
+                                    "Increasing and concave up (rising at a faster rate)"
+                                ]
+                            },
+                            {
+                                q: "If \\(f'(x) > 0\\) and \\(f''(x) < 0\\) on an interval, what does the graph of \\(f(x)\\) look like?",
+                                ans: "Increasing and concave down (rising at a slower rate)",
+                                dist: [
+                                    "Increasing and concave up (rising at a faster rate)",
+                                    "Decreasing and concave up (falling at a slower rate)",
+                                    "Decreasing and concave down (falling at a faster rate)"
+                                ]
+                            },
+                            {
+                                q: "Suppose \\(f''(c) = 0\\). Must \\((c, f(c))\\) be an inflection point of \\(f\\)?",
+                                ans: "No — f''(x) must also change sign at x = c",
+                                dist: [
+                                    "Yes — every zero of f''(x) is guaranteed to be an inflection point",
+                                    "No — f'(c) must also equal 0 for an inflection point",
+                                    "Yes — as long as f(x) is a polynomial"
+                                ]
+                            },
+                            {
+                                q: "Suppose \\(f''(x)\\) changes sign at \\(x = c\\), where \\(f(x)\\) has a vertical asymptote. Is \\(x = c\\) an inflection point?",
+                                ans: "No — an inflection point must be in the domain of f(x)",
+                                dist: [
+                                    "Yes — any sign change in f''(x) creates an inflection point",
+                                    "Yes — because f''(c) is undefined",
+                                    "Only if f'(x) also changes sign at x = c"
+                                ]
+                            },
+                            {
+                                q: "What does the sign of the second derivative \\(f''(x)\\) tell us about the first derivative \\(f'(x)\\)?",
+                                ans: "Whether f'(x) is increasing (f'' > 0) or decreasing (f'' < 0)",
+                                dist: [
+                                    "Whether f'(x) is positive (f'' > 0) or negative (f'' < 0)",
+                                    "Whether f(x) is increasing (f'' > 0) or decreasing (f'' < 0)",
+                                    "The y-intercept of the tangent line to f(x)"
+                                ]
+                            },
+                            {
+                                q: "If \\(f'(c) = 0\\) and \\(f''(c) = 0\\), what does the Second Derivative Test tell us about \\(x = c\\)?",
+                                ans: "The test is inconclusive — use the First Derivative Test instead",
+                                dist: [
+                                    "x = c is guaranteed to be an inflection point (neither max nor min)",
+                                    "x = c is guaranteed to be a local minimum",
+                                    "x = c is not a critical number of f(x)"
+                                ]
+                            },
+                            {
+                                q: "Can an inflection point occur at an x-value where \\(f''(x)\\) is undefined?",
+                                ans: "Yes — if f is continuous there and f'' changes sign (e.g., x^(1/3))",
+                                dist: [
+                                    "No — inflection points only occur where f''(x) = 0",
+                                    "Yes — even at a vertical asymptote of f(x)",
+                                    "No — if f'' is undefined, the graph always has a corner or cusp"
+                                ]
+                            }
+                        ];
+                        let item = getRandomEl(bank);
+                        promptText = "Conceptual Check:";
+                        promptHTML = `<div class="concept-text">${item.q}</div>`;
+                        correctAns = item.ans;
+                        item.dist.forEach(d => distractors.add(d));
+                    }
+                }
+
+                // =========================================================
+                // MODE 4: Second Derivative Test (Algebraic — With Edge Cases)
+                // =========================================================
+                else if (currentMode === 4) {
+                    isTextOptions = true;
+                    fixedOptionsOrder = ["Local Maximum", "Local Minimum", "Test is Inconclusive", "Not a Critical Number"];
+                    let outcome = getRandomInt(1, 4);
+
+                    if (outcome === 1 || outcome === 2) {
+                        let useRational = Math.random() > 0.7;
+                        if (useRational) {
+                            let k = getRandomInt(2, 5);
+                            let targetX = outcome === 1 ? -k : k;
+                            promptText = `Use the Second Derivative Test to classify x = ${targetX}:`;
+                            promptHTML = `f(x) = x + \\frac{${k * k}}{x}`;
+                            correctAns = outcome === 1 ? "Local Maximum" : "Local Minimum";
+                        } else {
+                            let r1 = getRandomInt(-3, 0);
+                            let r2 = getRandomInt(1, 4);
+                            let a = getRandomEl([-1, 1]);
+                            let d = getRandomInt(-5, 5);
+                            promptHTML = `f(x) = ${formatPoly([
+                                { c: 2 * a, p: 3 },
+                                { c: -3 * a * (r1 + r2), p: 2 },
+                                { c: 6 * a * r1 * r2, p: 1 },
+                                { c: d, p: 0 }
+                            ])}`;
+                            let maxX = a > 0 ? r1 : r2;
+                            let minX = a > 0 ? r2 : r1;
+                            let targetX = outcome === 1 ? maxX : minX;
+                            promptText = `Use the Second Derivative Test to classify x = ${targetX}:`;
+                            correctAns = outcome === 1 ? "Local Maximum" : "Local Minimum";
+                        }
+                    } else if (outcome === 3) {
+                        let subtype = getRandomInt(1, 3);
+                        if (subtype === 1) {
+                            let a = getRandomNonZero(-3, 3);
+                            let h = getRandomInt(-2, 2);
+                            let k = getRandomInt(-5, 5);
+                            promptText = `Use the Second Derivative Test to classify x = ${h}:`;
+                            let aStr = a === 1 ? "" : (a === -1 ? "-" : a);
+                            promptHTML = `f(x) = ${aStr}${fmtLinearFactor(h, 4)}${fmtSignedConst(k)}`;
+                        } else if (subtype === 2) {
+                            let a = getRandomNonZero(-3, 3);
+                            let h = getRandomInt(-2, 2);
+                            let k = getRandomInt(-5, 5);
+                            promptText = `Use the Second Derivative Test to classify x = ${h}:`;
+                            promptHTML = `f(x) = ${formatPoly([
+                                { c: a, p: 3 },
+                                { c: -3 * a * h, p: 2 },
+                                { c: 3 * a * h * h, p: 1 },
+                                { c: k, p: 0 }
+                            ])}`;
+                        } else {
+                            let a = getRandomEl([-1, 1]);
+                            let r = getRandomNonZero(-3, 3);
+                            let k = getRandomInt(-4, 4);
+                            promptText = `Use the Second Derivative Test to classify x = 0:`;
+                            promptHTML = `f(x) = ${formatPoly([
+                                { c: 3 * a, p: 4 },
+                                { c: -4 * a * r, p: 3 },
+                                { c: k, p: 0 }
+                            ])}`;
+                        }
+                        correctAns = "Test is Inconclusive";
+                    } else {
+                        if (Math.random() > 0.45) {
+                            let p = getRandomInt(-2, 2);
+                            let k = getRandomEl([-1, 1]);
+                            let c = getRandomNonZero(-4, 4);
+                            let d = getRandomInt(-4, 4);
+                            promptText = `Use the Second Derivative Test to classify x = ${p}:`;
+                            promptHTML = `f(x) = ${formatPoly([
+                                { c: k, p: 3 },
+                                { c: -3 * k * p, p: 2 },
+                                { c: 3 * k * p * p + c, p: 1 },
+                                { c: d, p: 0 }
+                            ])}`;
+                        } else {
+                            let k = getRandomInt(2, 5);
+                            promptText = `Use the Second Derivative Test to classify x = 0:`;
+                            promptHTML = `f(x) = x + \\frac{${k * k}}{x}`;
+                        }
+                        correctAns = "Not a Critical Number";
+                    }
+                }
+
+                // =========================================================
+                // MODE 5: Concavity & IPs (Rationals & Radicals)
+                // =========================================================
+                else if (currentMode === 5) {
+                    let sub = getRandomInt(1, 5);
+
+                    if (sub === 1) {
+                        let k = getRandomInt(1, 3);
+                        let a = getRandomEl([-3, -2, -1, 1, 2, 3]);
+                        promptHTML = `f(x) = \\frac{${a}}{x^2 + ${3 * k * k}}`;
+
+                        if (Math.random() > 0.5) {
+                            promptText = "Find all inflection point x-values of f(x):";
+                            correctAns = `x = \\pm ${k}`;
+                            distractors.add(`x = 0`);
+                            distractors.add(`x = \\pm ${3 * k * k}`);
+                            distractors.add(`\\text{None}`);
+                        } else {
+                            let askUp = Math.random() > 0.5;
+                            promptText = `Find the interval(s) where f(x) is CONCAVE ${askUp ? 'UP' : 'DOWN'}:`;
+                            forceFullWidth = true;
+                            let outerInt = `(-\\infty, -${k}) \\cup (${k}, \\infty)`;
+                            let innerInt = `(-${k}, ${k})`;
+                            let upInt = a > 0 ? outerInt : innerInt;
+                            let downInt = a > 0 ? innerInt : outerInt;
+                            correctAns = askUp ? upInt : downInt;
+                            distractors.add(askUp ? downInt : upInt);
+                            distractors.add(`(0, \\infty)`);
+                            distractors.add(`(-\\infty, 0)`);
+                        }
+                    } else if (sub === 2) {
+                        let a = getRandomNonZero(-5, 5);
+                        let b = getRandomInt(-4, 4);
+                        let den = b === 0 ? "x" : (b > 0 ? `x - ${b}` : `x + ${Math.abs(b)}`);
+                        promptHTML = `f(x) = \\frac{${a}}{${den}}`;
+
+                        if (Math.random() > 0.45) {
+                            promptText = "Find all inflection point x-values of f(x):";
+                            correctAns = `\\text{None}`;
+                            distractors.add(`x = ${b}`);
+                            distractors.add(`x = ${-b === b ? 1 : -b}`);
+                            distractors.add(`x = 0, \\; ${b === 0 ? 1 : b}`);
+                        } else {
+                            let askUp = Math.random() > 0.5;
+                            promptText = `Find the interval where f(x) is CONCAVE ${askUp ? 'UP' : 'DOWN'}:`;
+                            let upInt = a > 0 ? `(${b}, \\infty)` : `(-\\infty, ${b})`;
+                            let downInt = a > 0 ? `(-\\infty, ${b})` : `(${b}, \\infty)`;
+                            correctAns = askUp ? upInt : downInt;
+                            distractors.add(askUp ? downInt : upInt);
+                            distractors.add(`(-\\infty, ${b}) \\cup (${b}, \\infty)`);
+                            distractors.add(`\\text{None}`);
+                        }
+                    } else if (sub === 3) {
+                        let isOneThird = Math.random() > 0.5;
+                        let b = getRandomNonZero(-4, 4);
+                        let a = getRandomEl([-2, -1, 1, 2]);
+                        let aStr = a === 1 ? "" : (a === -1 ? "-" : a);
+                        let inner = b > 0 ? `x - ${b}` : `x + ${Math.abs(b)}`;
+
+                        if (isOneThird) {
+                            promptHTML = `f(x) = ${aStr}(${inner})^{1/3}`;
+                            if (Math.random() > 0.5) {
+                                promptText = "Find all inflection point x-values of f(x):";
+                                correctAns = `x = ${b}`;
+                                distractors.add(`\\text{None}`);
+                                distractors.add(`x = ${-b}`);
+                                distractors.add(`x = 0, \\; ${b}`);
+                            } else {
+                                let askUp = Math.random() > 0.5;
+                                promptText = `Find the interval where f(x) is CONCAVE ${askUp ? 'UP' : 'DOWN'}:`;
+                                let upInt = a > 0 ? `(-\\infty, ${b})` : `(${b}, \\infty)`;
+                                let downInt = a > 0 ? `(${b}, \\infty)` : `(-\\infty, ${b})`;
+                                correctAns = askUp ? upInt : downInt;
+                                distractors.add(askUp ? downInt : upInt);
+                                distractors.add(`(-\\infty, ${-b})`);
+                                distractors.add(`\\text{None}`);
+                            }
+                        } else {
+                            promptHTML = `f(x) = ${aStr}(${inner})^{2/3}`;
+                            promptText = "Find all inflection point x-values of f(x):";
+                            correctAns = `\\text{None}`;
+                            distractors.add(`x = ${b}`);
+                            distractors.add(`x = ${-b}`);
+                            distractors.add(`x = 0`);
+                        }
+                    } else if (sub === 4) {
+                        let r1 = getRandomInt(-4, 4);
+                        let r2, v;
+                        do { r2 = getRandomInt(-4, 4); } while (r2 === r1);
+                        do { v = getRandomInt(-4, 4); } while (v === r1 || v === r2);
+                        let denPow = getRandomEl([2, 3]);
+
+                        promptText = `Given the domain of f is x ≠ ${v}, find all inflection point x-values:`;
+                        promptHTML = `f''(x) = \\frac{${fmtLinearFactor(r1, 1)}${fmtLinearFactor(r2, 2)}}{${fmtLinearFactor(v, denPow)}}`;
+                        correctAns = `x = ${r1}`;
+
+                        let pair12 = [r1, r2].sort((a, b) => a - b);
+                        let pair1v = [r1, v].sort((a, b) => a - b);
+                        let all3 = [r1, r2, v].sort((a, b) => a - b);
+                        distractors.add(`x = ${pair12.join(', \\; ')}`);
+                        distractors.add(`x = ${pair1v.join(', \\; ')}`);
+                        distractors.add(`x = ${all3.join(', \\; ')}`);
+                    } else {
+                        let b = getRandomInt(-3, 2);
+                        let a = b + getRandomInt(2, 5);
+                        let askUp = Math.random() > 0.5;
+                        let isNeg = Math.random() > 0.5;
+                        promptText = `Given domain x ≥ ${b}, where is f(x) CONCAVE ${askUp ? 'UP' : 'DOWN'}?`;
+                        forceFullWidth = true;
+
+                        let denInner = b === 0 ? "x" : (b > 0 ? `x - ${b}` : `x + ${Math.abs(b)}`);
+                        promptHTML = `f''(x) = ${isNeg ? '-' : ''}\\frac{${fmtLinearFactor(a, 1)}}{(${denInner})^{3/2}}`;
+
+                        let rightInt = `(${a}, \\infty)`;
+                        let midInt = `(${b}, ${a})`;
+                        let upInt = isNeg ? midInt : rightInt;
+                        let downInt = isNeg ? rightInt : midInt;
+                        correctAns = askUp ? upInt : downInt;
+
+                        distractors.add(askUp ? downInt : upInt);
+                        distractors.add(`(-\\infty, ${a})`);
+                        distractors.add(`(-\\infty, ${b}) \\cup (${a}, \\infty)`);
+                    }
+                }
+
+                // =========================================================
+                // MODE 6: Level 5 — Full Analysis Given f(x), f'(x), f''(x)
+                // =========================================================
+                else if (currentMode === 6) {
+                    isRawHTML = true;
+                    let family = getRandomInt(1, 5);
+                    let fStr, fpStr, fppStr, qList;
+
+                    if (family === 1) {
+                        let k = getRandomInt(2, 5);
+                        fStr = `f(x) = \\frac{x^2 + ${k * k}}{x}`;
+                        fpStr = `f'(x) = \\frac{(x - ${k})(x + ${k})}{x^2}`;
+                        fppStr = `f''(x) = \\frac{${2 * k * k}}{x^3}`;
+                        qList = [
+                            { text: "Find all inflection point x-values of f(x):", ans: `\\text{None}`, dist: [`x = 0`, `x = \\pm ${k}`, `x = 0, \\; \\pm ${k}`], fw: false },
+                            { text: "Find the interval(s) where f(x) is DECREASING:", ans: `(-${k}, 0) \\cup (0, ${k})`, dist: [`(-${k}, ${k})`, `(-\\infty, -${k}) \\cup (${k}, \\infty)`, `(0, ${k})`], fw: true },
+                            { text: "Find the coordinates of the local MINIMUM of f(x):", ans: `(${k}, ${2 * k})`, dist: [`(-${k}, -${2 * k})`, `(0, 0)`, `(${k}, ${k * k})`], fw: false },
+                            { text: "Find the interval where f(x) is CONCAVE UP:", ans: `(0, \\infty)`, dist: [`(-\\infty, 0)`, `(${k}, \\infty)`, `(-\\infty, -${k}) \\cup (${k}, \\infty)`], fw: true }
+                        ];
+                    } else if (family === 2) {
+                        let k = getRandomInt(2, 4);
+                        let s = getRandomEl([-1, 1]);
+                        let sStr = s < 0 ? "-" : "";
+                        let oppStr = s > 0 ? "-" : "";
+                        fStr = `f(x) = \\frac{${sStr}x^2}{x^2 - ${k * k}}`;
+                        fpStr = `f'(x) = \\frac{${oppStr}${2 * k * k}x}{(x^2 - ${k * k})^2}`;
+                        fppStr = `f''(x) = \\frac{${sStr}${2 * k * k}(3x^2 + ${k * k})}{(x^2 - ${k * k})^3}`;
+                        qList = [
+                            {
+                                text: "Identify all vertical and horizontal asymptotes of f(x):",
+                                ans: `\\text{VA: } x = \\pm ${k}, \\quad \\text{HA: } y = ${s}`,
+                                dist: [
+                                    `\\text{VA: } x = \\pm ${k}, \\quad \\text{HA: } y = 0`,
+                                    `\\text{VA: } x = ${k}, \\quad \\text{HA: } y = ${s}`,
+                                    `\\text{VA: } x = \\pm ${k * k}, \\quad \\text{HA: } y = ${s}`
+                                ],
+                                fw: true
+                            },
+                            { text: "Find all inflection point x-values of f(x):", ans: `\\text{None}`, dist: [`x = \\pm ${k}`, `x = 0`, `x = 0, \\; \\pm ${k}`], fw: false },
+                            { text: `Find the interval(s) where f(x) is CONCAVE ${s > 0 ? 'DOWN' : 'UP'}:`, ans: `(-${k}, ${k})`, dist: [`(-\\infty, -${k}) \\cup (${k}, \\infty)`, `(-${k}, 0) \\cup (0, ${k})`, `\\text{None}`], fw: true },
+                            { text: `Find the local ${s > 0 ? 'MAXIMUM' : 'MINIMUM'} point of f(x):`, ans: `(0, 0)`, dist: [`\\text{None}`, `(${k}, 0)`, `(0, ${s})`], fw: false }
+                        ];
+                    } else if (family === 3) {
+                        let k = getRandomInt(1, 3);
+                        let s = getRandomEl([-1, 1]);
+                        let a = s * 3 * k * k;
+                        fStr = `f(x) = \\frac{${a}}{x^2 + ${3 * k * k}}`;
+                        fpStr = `f'(x) = \\frac{${-2 * a}x}{(x^2 + ${3 * k * k})^2}`;
+                        fppStr = `f''(x) = \\frac{${6 * a}(x - ${k})(x + ${k})}{(x^2 + ${3 * k * k})^3}`;
+                        qList = [
+                            {
+                                text: "Identify the y-intercept and horizontal asymptote of f(x):",
+                                ans: `y\\text{-int: } (0, ${s}), \\quad \\text{HA: } y = 0`,
+                                dist: [
+                                    `y\\text{-int: } (0, 0), \\quad \\text{HA: } y = ${s}`,
+                                    `y\\text{-int: } (0, ${a}), \\quad \\text{HA: } y = 0`,
+                                    `y\\text{-int: } (0, ${s}), \\quad \\text{HA: } \\text{None}`
+                                ],
+                                fw: true
+                            },
+                            { text: "Find all inflection point x-values of f(x):", ans: `x = \\pm ${k}`, dist: [`x = 0`, `x = 0, \\; \\pm ${k}`, `\\text{None}`], fw: false },
+                            { text: `Find the interval(s) where f(x) is CONCAVE ${s > 0 ? 'UP' : 'DOWN'}:`, ans: `(-\\infty, -${k}) \\cup (${k}, \\infty)`, dist: [`(-${k}, ${k})`, `(-\\infty, 0)`, `(0, \\infty)`], fw: true }
+                        ];
+                    } else if (family === 4) {
+                        let a = getRandomEl([-2, -1, 1, 2]);
+                        let fFac = a > 0 ? `x - ${5 * a}` : `x + ${Math.abs(5 * a)}`;
+                        let fpFac = a > 0 ? `x - ${2 * a}` : `x + ${Math.abs(2 * a)}`;
+                        let fppFac = a > 0 ? `x + ${a}` : `x - ${Math.abs(a)}`;
+                        fStr = `f(x) = x^{2/3}(${fFac})`;
+                        fpStr = `f'(x) = \\frac{5(${fpFac})}{3x^{1/3}}`;
+                        fppStr = `f''(x) = \\frac{10(${fppFac})}{9x^{4/3}}`;
+
+                        let localMaxX = a > 0 ? 0 : 2 * a;
+                        let localMinX = a > 0 ? 2 * a : 0;
+                        let ipX = -a;
+                        let cuInt = a > 0 ? `(-${a}, 0) \\cup (0, \\infty)` : `(${Math.abs(a)}, \\infty)`;
+                        let cdInt = a > 0 ? `(-\\infty, -${a})` : `(-\\infty, 0) \\cup (0, ${Math.abs(a)})`;
+
+                        qList = [
+                            { text: "Find ALL inflection point x-values of f(x):", ans: `x = ${ipX}`, dist: [`x = 0, \\; ${ipX}`, `x = 0`, `\\text{None}`], fw: false },
+                            { text: "At what x-value does f(x) have a local MAXIMUM?", ans: `x = ${localMaxX}`, dist: [`x = ${localMinX}`, `x = ${ipX}`, `\\text{None}`], fw: false },
+                            { text: "Find the interval(s) where f(x) is CONCAVE UP:", ans: cuInt, dist: [cdInt, `(${ipX}, \\infty)`, `(0, \\infty)`], fw: true },
+                            {
+                                text: "Find the x-intercepts of f(x):",
+                                ans: `x = ${[0, 5 * a].sort((x, y) => x - y).join(', \\; ')}`,
+                                dist: [
+                                    `x = ${[0, 2 * a].sort((x, y) => x - y).join(', \\; ')}`,
+                                    `x = ${5 * a}`,
+                                    `x = ${[0, -a].sort((x, y) => x - y).join(', \\; ')}`
+                                ],
+                                fw: false
+                            }
+                        ];
+                    } else {
+                        let a = getRandomInt(1, 3);
+                        fStr = `f(x) = (x - ${3 * a})\\sqrt{x}`;
+                        fpStr = `f'(x) = \\frac{3(x - ${a})}{2\\sqrt{x}}`;
+                        fppStr = `f''(x) = \\frac{3(x + ${a})}{4x^{3/2}}`;
+                        qList = [
+                            {
+                                text: "Find the domain and inflection point(s) of f(x):",
+                                ans: `\\text{Domain: } [0, \\infty), \\quad \\text{IP: None}`,
+                                dist: [
+                                    `\\text{Domain: } [0, \\infty), \\quad \\text{IP: } x = -${a}`,
+                                    `\\text{Domain: } (-\\infty, \\infty), \\quad \\text{IP: } x = -${a}`,
+                                    `\\text{Domain: } (0, \\infty), \\quad \\text{IP: } x = ${a}`
+                                ],
+                                fw: true
+                            },
+                            { text: "Find the interval where f(x) is DECREASING:", ans: `(0, ${a})`, dist: [`(-\\infty, ${a})`, `(${a}, \\infty)`, `(0, ${3 * a})`], fw: true },
+                            { text: "Find the interval where f(x) is CONCAVE UP:", ans: `(0, \\infty)`, dist: [`(-${a}, \\infty)`, `(${a}, \\infty)`, `(-\\infty, \\infty)`], fw: true }
+                        ];
+                    }
+
+                    let chosen = getRandomEl(qList);
+                    promptText = chosen.text;
+                    forceFullWidth = chosen.fw;
+                    correctAns = chosen.ans;
+                    chosen.dist.forEach(d => distractors.add(d));
+
+                    promptHTML = `<div class="deriv-stack">
+                        <div class="deriv-row">\\( ${fStr} \\)</div>
+                        <div class="deriv-row d1">\\( ${fpStr} \\)</div>
+                        <div class="deriv-row d2">\\( ${fppStr} \\)</div>
+                    </div>`;
+                }
+
+                // =========================================================
+                // MODE 7: Level 5 — Graph Diagnosis (7 Templates / 8 Shapes)
+                // =========================================================
+                else if (currentMode === 7) {
+                    isRawHTML = true;
+                    isTextOptions = true;
+                    fixedOptionsOrder = ["Violates (A)", "Violates (B)", "Violates (C)", "Satisfies ALL conditions"];
+
+                    let targetOutcome = getRandomInt(0, 3); // 0=A, 1=B, 2=C, 3=ALL
+                    let template = getRandomInt(1, 7);
+                    let condA, condB, condC, plotCfg;
+
+                    if (template === 1) { // Rational Volcano or Hyperbola
+                        let isVolcano = Math.random() > 0.5;
+                        let v = getRandomEl([-2, -1, 0, 1, 2]);
+                        let h0 = getRandomEl([-1, 0, 1]);
+                        let s = getRandomEl([-1, 1]);
+
+                        const fn = isVolcano
+                            ? x => h0 + (1.6 * s) / Math.pow(x - v, 2)
+                            : x => h0 + (1.5 * s) / (x - v);
+
+                        plotCfg = { fn, xMin: -5, xMax: 5, yMin: -4, yMax: 4, vas: [v], has: [h0], badge: "y = f(x)", badgeW: 66 };
+
+                        let trueA = `Vertical asymptote at \\(x = ${v}\\) and horizontal asymptote at \\(y = ${h0}\\)`;
+                        let fakeA = `Vertical asymptote at \\(x = ${v}\\) and horizontal asymptote at \\(y = ${h0 === 0 ? 2 : -h0}\\)`;
+
+                        let trueB, fakeB, trueC, fakeC;
+                        if (isVolcano) {
+                            trueB = s > 0
+                                ? `\\(f'(x) > 0\\) on \\((-\\infty, ${v})\\) and \\(f'(x) < 0\\) on \\((${v}, \\infty)\\)`
+                                : `\\(f'(x) < 0\\) on \\((-\\infty, ${v})\\) and \\(f'(x) > 0\\) on \\((${v}, \\infty)\\)`;
+                            fakeB = s > 0
+                                ? `\\(f'(x) < 0\\) on \\((-\\infty, ${v})\\) and \\(f'(x) > 0\\) on \\((${v}, \\infty)\\)`
+                                : `\\(f'(x) > 0\\) on \\((-\\infty, ${v})\\) and \\(f'(x) < 0\\) on \\((${v}, \\infty)\\)`;
+                            trueC = `No inflection points; \\(f''(x) ${s > 0 ? '>' : '<'} 0\\) on \\((-\\infty, ${v}) \\cup (${v}, \\infty)\\)`;
+                            fakeC = `No inflection points; \\(f''(x) ${s > 0 ? '<' : '>'} 0\\) on \\((-\\infty, ${v}) \\cup (${v}, \\infty)\\)`;
+                        } else {
+                            trueB = `No local extrema; \\(f'(x) ${s > 0 ? '<' : '>'} 0\\) on \\((-\\infty, ${v}) \\cup (${v}, \\infty)\\)`;
+                            fakeB = `No local extrema; \\(f'(x) ${s > 0 ? '>' : '<'} 0\\) on \\((-\\infty, ${v}) \\cup (${v}, \\infty)\\)`;
+                            trueC = s > 0
+                                ? `No inflection points; \\(f''(x) < 0\\) on \\((-\\infty, ${v})\\) and \\(f''(x) > 0\\) on \\((${v}, \\infty)\\)`
+                                : `No inflection points; \\(f''(x) > 0\\) on \\((-\\infty, ${v})\\) and \\(f''(x) < 0\\) on \\((${v}, \\infty)\\)`;
+                            fakeC = `Inflection point at \\(x = ${v}\\) where concavity changes`;
+                        }
+
+                        condA = targetOutcome === 0 ? fakeA : trueA;
+                        condB = targetOutcome === 1 ? fakeB : trueB;
+                        condC = targetOutcome === 2 ? fakeC : trueC;
+                    } else if (template === 2) { // Cubic Polynomial
+                        let h = getRandomEl([-1, 0, 1]);
+                        let k = getRandomEl([-1, 0, 1]);
+                        let s = getRandomEl([-1, 1]);
+                        const fn = x => { let u = x - h; return s * (0.125 * u * u * u - 1.5 * u) + k; };
+
+                        let r1 = h - 2, r2 = h + 2;
+                        let maxX = s > 0 ? r1 : r2;
+                        let minX = s > 0 ? r2 : r1;
+
+                        plotCfg = {
+                            fn, xMin: -5, xMax: 5, yMin: -4, yMax: 4,
+                            points: [
+                                { x: r1, y: fn(r1), color: "#2980b9" },
+                                { x: h,  y: fn(h),  color: "#e67e22" },
+                                { x: r2, y: fn(r2), color: "#2980b9" }
+                            ],
+                            badge: "y = f(x)", badgeW: 66
+                        };
+
+                        let trueA = `Local maximum at \\(x = ${maxX}\\) and local minimum at \\(x = ${minX}\\)`;
+                        let fakeA = `Local maximum at \\(x = ${minX}\\) and local minimum at \\(x = ${maxX}\\)`;
+
+                        let trueB = s > 0
+                            ? `\\(f'(x) < 0\\) on \\((${r1}, ${r2})\\) and \\(f'(x) > 0\\) outside`
+                            : `\\(f'(x) > 0\\) on \\((${r1}, ${r2})\\) and \\(f'(x) < 0\\) outside`;
+                        let fakeB = s > 0
+                            ? `\\(f'(x) > 0\\) on \\((${r1}, ${r2})\\) and \\(f'(x) < 0\\) outside`
+                            : `\\(f'(x) < 0\\) on \\((${r1}, ${r2})\\) and \\(f'(x) > 0\\) outside`;
+
+                        let trueC = `Inflection point at \\(x = ${h}\\); concave ${s > 0 ? 'up' : 'down'} on \\((${h}, \\infty)\\)`;
+                        let fakeC = `Inflection point at \\(x = ${h}\\); concave ${s > 0 ? 'down' : 'up'} on \\((${h}, \\infty)\\)`;
+
+                        condA = targetOutcome === 0 ? fakeA : trueA;
+                        condB = targetOutcome === 1 ? fakeB : trueB;
+                        condC = targetOutcome === 2 ? fakeC : trueC;
+                    } else if (template === 3) { // Rational Bell Curve
+                        let h = getRandomEl([-1, 0, 1]);
+                        let s = getRandomEl([-1, 1]);
+                        let k = s > 0 ? -1 : 1;
+                        const fn = x => (12 * s) / ((x - h) * (x - h) + 3) + k;
+
+                        plotCfg = {
+                            fn, xMin: -5, xMax: 5, yMin: -4, yMax: 4,
+                            has: [k],
+                            points: [
+                                { x: h,     y: fn(h),     color: "#2980b9" },
+                                { x: h - 1, y: fn(h - 1), color: "#e67e22" },
+                                { x: h + 1, y: fn(h + 1), color: "#e67e22" }
+                            ],
+                            badge: "y = f(x)", badgeW: 66
+                        };
+
+                        let trueA = `Horizontal asymptote at \\(y = ${k}\\) and no vertical asymptotes`;
+                        let fakeA = `Horizontal asymptote at \\(y = ${-k}\\) and no vertical asymptotes`;
+
+                        let trueB = `Local ${s > 0 ? 'maximum' : 'minimum'} at \\(x = ${h}\\); no other local extrema`;
+                        let fakeB = `Local ${s > 0 ? 'minimum' : 'maximum'} at \\(x = ${h}\\); no other local extrema`;
+
+                        let trueC = `Inflection points at \\(x = ${h - 1}, \\; ${h + 1}\\); concave ${s > 0 ? 'down' : 'up'} on \\((${h - 1}, ${h + 1})\\)`;
+                        let fakeC = `Inflection points at \\(x = ${h - 1}, \\; ${h + 1}\\); concave ${s > 0 ? 'up' : 'down'} on \\((${h - 1}, ${h + 1})\\)`;
+
+                        condA = targetOutcome === 0 ? fakeA : trueA;
+                        condB = targetOutcome === 1 ? fakeB : trueB;
+                        condC = targetOutcome === 2 ? fakeC : trueC;
+                    } else if (template === 4) { // Cube Root Radical
+                        let h = getRandomEl([-1, 0, 1]);
+                        let k = getRandomEl([-1, 0, 1]);
+                        let s = getRandomEl([-1, 1]);
+                        const fn = x => 1.5 * s * Math.cbrt(x - h) + k;
+
+                        plotCfg = {
+                            fn, xMin: -5, xMax: 5, yMin: -4, yMax: 4,
+                            points: [{ x: h, y: k, color: "#e67e22" }],
+                            badge: "y = f(x)", badgeW: 66
+                        };
+
+                        let trueA = `No local maxima or local minima anywhere`;
+                        let fakeA = `Local ${s > 0 ? 'maximum' : 'minimum'} at \\(x = ${h}\\)`;
+
+                        let trueB = `\\(f'(x) ${s > 0 ? '>' : '<'} 0\\) for all \\(x \\neq ${h}\\)`;
+                        let fakeB = `\\(f'(x) ${s > 0 ? '<' : '>'} 0\\) for all \\(x \\neq ${h}\\)`;
+
+                        let trueC = s > 0
+                            ? `Inflection point at \\(x = ${h}\\); \\(f''(x) > 0\\) on \\((-\\infty, ${h})\\) and \\(f''(x) < 0\\) on \\((${h}, \\infty)\\)`
+                            : `Inflection point at \\(x = ${h}\\); \\(f''(x) < 0\\) on \\((-\\infty, ${h})\\) and \\(f''(x) > 0\\) on \\((${h}, \\infty)\\)`;
+                        let fakeC = s > 0
+                            ? `Inflection point at \\(x = ${h}\\); \\(f''(x) < 0\\) on \\((-\\infty, ${h})\\) and \\(f''(x) > 0\\) on \\((${h}, \\infty)\\)`
+                            : `Inflection point at \\(x = ${h}\\); \\(f''(x) > 0\\) on \\((-\\infty, ${h})\\) and \\(f''(x) < 0\\) on \\((${h}, \\infty)\\)`;
+
+                        condA = targetOutcome === 0 ? fakeA : trueA;
+                        condB = targetOutcome === 1 ? fakeB : trueB;
+                        condC = targetOutcome === 2 ? fakeC : trueC;
+                    } else if (template === 5) { // Quartic W / M Curve
+                        let h = getRandomEl([-1, 0, 1]);
+                        let k = getRandomEl([-1, 0, 1]);
+                        let s = getRandomEl([-1, 1]);
+                        const fn = x => { let u = x - h; return s * (0.125 * Math.pow(u, 4) - u * u + 1) + k; };
+
+                        let r1 = h - 2, r2 = h + 2;
+                        plotCfg = {
+                            fn, xMin: -5, xMax: 5, yMin: -4, yMax: 4,
+                            points: [
+                                { x: r1, y: fn(r1), color: "#2980b9" },
+                                { x: h,  y: fn(h),  color: "#2980b9" },
+                                { x: r2, y: fn(r2), color: "#2980b9" }
+                            ],
+                            badge: "y = f(x)", badgeW: 66
+                        };
+
+                        let trueA = s > 0
+                            ? `Local maximum at \\(x = ${h}\\) and local minima at \\(x = ${r1}, \\; ${r2}\\)`
+                            : `Local minimum at \\(x = ${h}\\) and local maxima at \\(x = ${r1}, \\; ${r2}\\)`;
+                        let fakeA = s > 0
+                            ? `Local minimum at \\(x = ${h}\\) and local maxima at \\(x = ${r1}, \\; ${r2}\\)`
+                            : `Local maximum at \\(x = ${h}\\) and local minima at \\(x = ${r1}, \\; ${r2}\\)`;
+
+                        let trueB = s > 0
+                            ? `\\(f'(x) > 0\\) on \\((${r1}, ${h}) \\cup (${r2}, \\infty)\\)`
+                            : `\\(f'(x) < 0\\) on \\((${r1}, ${h}) \\cup (${r2}, \\infty)\\)`;
+                        let fakeB = s > 0
+                            ? `\\(f'(x) < 0\\) on \\((${r1}, ${h}) \\cup (${r2}, \\infty)\\)`
+                            : `\\(f'(x) > 0\\) on \\((${r1}, ${h}) \\cup (${r2}, \\infty)\\)`;
+
+                        let trueC = `Exactly two inflection points, with \\(f''(${h}) ${s > 0 ? '<' : '>'} 0\\)`;
+                        let fakeC = `Exactly two inflection points, with \\(f''(${h}) ${s > 0 ? '>' : '<'} 0\\)`;
+
+                        condA = targetOutcome === 0 ? fakeA : trueA;
+                        condB = targetOutcome === 1 ? fakeB : trueB;
+                        condC = targetOutcome === 2 ? fakeC : trueC;
+                    } else if (template === 6) { // Cusp Graph: |x - h|^(2/3)
+                        let h = getRandomEl([-1, 0, 1]);
+                        let k = getRandomEl([-1, 0, 1]);
+                        let s = getRandomEl([-1, 1]);
+                        const fn = x => s * (1.4 * Math.pow(Math.abs(x - h), 2 / 3) - 1.5) + k;
+
+                        plotCfg = {
+                            fn, xMin: -5, xMax: 5, yMin: -4, yMax: 4,
+                            points: [{ x: h, y: fn(h), color: "#e74c3c" }],
+                            badge: "y = f(x)", badgeW: 66
+                        };
+
+                        let trueA = `Local ${s > 0 ? 'minimum' : 'maximum'} at \\(x = ${h}\\) where \\(f'(${h})\\) is undefined`;
+                        let fakeA = `Local ${s > 0 ? 'maximum' : 'minimum'} at \\(x = ${h}\\) where \\(f'(${h})\\) is undefined`;
+
+                        let trueB = s > 0
+                            ? `\\(f'(x) < 0\\) on \\((-\\infty, ${h})\\) and \\(f'(x) > 0\\) on \\((${h}, \\infty)\\)`
+                            : `\\(f'(x) > 0\\) on \\((-\\infty, ${h})\\) and \\(f'(x) < 0\\) on \\((${h}, \\infty)\\)`;
+                        let fakeB = s > 0
+                            ? `\\(f'(x) > 0\\) on \\((-\\infty, ${h})\\) and \\(f'(x) < 0\\) on \\((${h}, \\infty)\\)`
+                            : `\\(f'(x) < 0\\) on \\((-\\infty, ${h})\\) and \\(f'(x) > 0\\) on \\((${h}, \\infty)\\)`;
+
+                        let trueC = `No inflection points; \\(f''(x) ${s > 0 ? '<' : '>'} 0\\) for all \\(x \\neq ${h}\\)`;
+                        let fakeC = `Inflection point at \\(x = ${h}\\) where concavity changes`;
+
+                        condA = targetOutcome === 0 ? fakeA : trueA;
+                        condB = targetOutcome === 1 ? fakeB : trueB;
+                        condC = targetOutcome === 2 ? fakeC : trueC;
+                    } else { // Double Vertical Asymptote Rational: 2s * x^2 / (x^2 - 4)
+                        let s = getRandomEl([-1, 1]);
+                        const fn = x => (2 * s * x * x) / (x * x - 4);
+
+                        plotCfg = {
+                            fn, xMin: -5, xMax: 5, yMin: -4.5, yMax: 4.5,
+                            yTicks: [-4, -3, -2, -1, 1, 2, 3, 4],
+                            vas: [-2, 2], has: [2 * s],
+                            points: [{ x: 0, y: 0, color: "#2980b9" }],
+                            badge: "y = f(x)", badgeW: 66
+                        };
+
+                        let trueA = `Vertical asymptotes at \\(x = \\pm 2\\) and horizontal asymptote at \\(y = ${2 * s}\\)`;
+                        let fakeA = `Vertical asymptotes at \\(x = \\pm 2\\) and horizontal asymptote at \\(y = ${-2 * s}\\)`;
+
+                        let trueB = `Local ${s > 0 ? 'maximum' : 'minimum'} at \\((0, 0)\\) and no other local extrema`;
+                        let fakeB = `Local ${s > 0 ? 'minimum' : 'maximum'} at \\((0, 0)\\) and no other local extrema`;
+
+                        let trueC = `No inflection points; concave ${s > 0 ? 'down' : 'up'} on \\((-2, 2)\\)`;
+                        let fakeC = `Inflection points at \\(x = \\pm 2\\); concave ${s > 0 ? 'down' : 'up'} on \\((-2, 2)\\)`;
+
+                        condA = targetOutcome === 0 ? fakeA : trueA;
+                        condB = targetOutcome === 1 ? fakeB : trueB;
+                        condC = targetOutcome === 2 ? fakeC : trueC;
+                    }
+
+                    promptText = "Does the graph below satisfy ALL three conditions? If not, which condition is violated?";
+                    correctAns = fixedOptionsOrder[targetOutcome];
+                    promptHTML = `<div class="condition-box">
+                        <div class="condition-item"><span class="cond-tag">A</span>${condA}</div>
+                        <div class="condition-item"><span class="cond-tag">B</span>${condB}</div>
+                        <div class="condition-item"><span class="cond-tag">C</span>${condC}</div>
+                    </div>${renderPlotSVG(plotCfg)}`;
+                }
+
+                problemSignature = promptText + promptHTML + correctAns;
+            } while (problemSignature === lastPrompt && loopCount < 25);
+
+            lastPrompt = problemSignature;
+            document.getElementById('promptTitle').innerHTML = promptText;
+
+            if (isRawHTML) {
+                displayBox.innerHTML = promptHTML;
+            } else {
+                displayBox.innerHTML = `\\( ${promptHTML} \\)`;
+            }
+
+            let options;
+            if (fixedOptionsOrder) {
+                options = fixedOptionsOrder;
+            } else {
+                let finalOptions = new Set();
+                finalOptions.add(correctAns);
+                let distArray = shuffle(Array.from(distractors));
+                let i = 0;
+                while (finalOptions.size < 4 && i < distArray.length) {
+                    finalOptions.add(distArray[i]);
+                    i++;
+                }
+                let pad = 1;
+                while (finalOptions.size < 4) {
+                    if (correctAns.includes("y =")) finalOptions.add(`y = ${pad + 3}`);
+                    else if (correctAns.includes("x =")) finalOptions.add(`x = ${pad + 4}`);
+                    else if (correctAns.includes("\\infty")) finalOptions.add(`(${pad + 2}, \\infty)`);
+                    else finalOptions.add(`${pad + 5}`);
+                    pad++;
+                }
+                options = shuffle(Array.from(finalOptions));
+            }
+
+            const grid = document.getElementById('optionsGrid');
+            grid.innerHTML = '';
+
+            options.forEach(opt => {
+                let btn = document.createElement('button');
+                btn.className = 'option-btn';
+                if (forceFullWidth || opt.length > 26) btn.classList.add('full-width');
+                if (isTextOptions) {
+                    btn.classList.add('text-opt');
+                    btn.innerHTML = opt;
+                } else {
+                    btn.innerHTML = `\\(${opt}\\)`;
+                }
+                btn.onclick = (e) => handleGuess(btn, opt === correctAns, e);
+                grid.appendChild(btn);
+            });
+
+            if (window.renderMathInElement) {
+                renderMathInElement(document.getElementById('gameScreen'), {
+                    delimiters: [
+                        { left: "$$", right: "$$", display: true },
+                        { left: "\\(", right: "\\)", display: false }
+                    ]
+                });
+            }
+        } catch (err) {
+            console.error(err);
+            document.getElementById('errorAlert').innerText = "Engine Error: " + err.message;
+            document.getElementById('errorAlert').style.display = 'block';
+        }
+    }
+
+    function handleGuess(btn, isCorrect, event) {
+        if (isTransitioning || btn.classList.contains('wrong')) return;
+
+        if (isCorrect) {
+            isTransitioning = true;
+            btn.classList.add('correct');
+            playSuccess();
+            currentStreak++;
+            document.getElementById('streakDisplay').innerText = currentStreak;
+            if (currentStreak > highestStreak) {
+                highestStreak = currentStreak;
+                document.getElementById('highStreakDisplay').innerText = highestStreak;
+            }
+            createSparkle(event.clientX, event.clientY);
+            setTimeout(generateProblem, 1000);
+        } else {
+            btn.classList.add('wrong');
+            playWrong();
+            currentStreak = 0;
+            document.getElementById('streakDisplay').innerText = currentStreak;
+            let display = document.getElementById('problemDisplay');
+            display.classList.add('error');
+            setTimeout(() => display.classList.remove('error'), 400);
+        }
+    }
+
+    function createSparkle(x, y) {
+        const emojis = ['⭐', '🎯', '🚀', '✨', '🏆'];
+        const sparkle = document.createElement('div');
+        sparkle.innerText = emojis[getRandomInt(0, emojis.length - 1)];
+        sparkle.className = 'confetti';
+        sparkle.style.left = (x - 15) + 'px';
+        sparkle.style.top = (y - 15) + 'px';
+        document.body.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 1000);
+    }
+</script>
+</body>
+</html>
