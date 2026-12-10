@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AP Calculus BC — Unit 7 Interactive Quiz</title>
+
+<!-- KaTeX Synchronous Loading (NO defer, NO SRI) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --sgs-red: #C8102E;
+    --sgs-red-dark: #A30C24;
+    --sgs-red-light: #FDF2F4;
+    --sgs-red-border: #F3C2CB;
+    --sgs-black: #2C2A29;
+    --sgs-gray: #57534E;
+    --sgs-bg: #FAF9F8;
+    --card-bg: #FFFFFF;
+    --line: #E7E5E4;
+    --line-strong: #D6D3D1;
+    --ok: #15803D;
+    --ok-bg: #F0FDF4;
+    --ok-border: #86EFAC;
+    --bad: #B91C1C;
+    --bad-bg: #FEF2F2;
+    --bad-border: #FCA5A5;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--sgs-bg);
+    color: var(--sgs-black);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header */
+  header {
+    background: var(--sgs-black);
+    color: #FFFFFF;
+    border-bottom: 4px solid var(--sgs-red);
+  }
+  .header-inner {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 26px 20px;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #D6D3D1;
+    margin-bottom: 10px;
+  }
+  .badge-red {
+    background: var(--sgs-red);
+    color: #FFFFFF;
+    padding: 3px 9px;
+    border-radius: 5px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: clamp(1.45rem, 3vw, 1.95rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+  }
+  header p {
+    margin: 8px 0 0;
+    color: #D6D3D1;
+    font-size: 0.94rem;
+    max-width: 680px;
+  }
+
+  /* Sticky Control & Score Bar */
+  .sticky-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 2px 8px rgba(44, 42, 41, 0.05);
+  }
+  .sticky-inner {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .score-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .score-pill {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    background: var(--sgs-black);
+    color: #FFFFFF;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .score-pill strong {
+    color: #FFFFFF;
+    font-size: 1rem;
+  }
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--sgs-gray);
+  }
+  .progress-track {
+    width: 110px;
+    height: 8px;
+    background: var(--line);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--sgs-red);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ctrl-btn {
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    border: 1.5px solid transparent;
+  }
+  .ctrl-primary {
+    background: var(--sgs-red);
+    color: #FFFFFF;
+  }
+  .ctrl-primary:hover { background: var(--sgs-red-dark); }
+  .ctrl-secondary {
+    background: #FFFFFF;
+    color: var(--sgs-black);
+    border-color: var(--line-strong);
+  }
+  .ctrl-secondary:hover {
+    border-color: var(--sgs-black);
+    background: #F5F5F4;
+  }
+
+  /* Main Layout */
+  main {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 28px 20px 44px;
+  }
+
+  .tier-section {
+    margin-bottom: 42px;
+  }
+  .tier-header {
+    padding-left: 14px;
+    margin-bottom: 20px;
+  }
+  .tier-header-red { border-left: 4px solid var(--sgs-red); }
+  .tier-header-black { border-left: 4px solid var(--sgs-black); }
+  .tier-header h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--sgs-black);
+  }
+  .tier-header p {
+    margin: 4px 0 0;
+    font-size: 0.88rem;
+    color: var(--sgs-gray);
+  }
+
+  /* Question Cards */
+  .question-card {
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(44, 42, 41, 0.04);
+  }
+  .q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .q-num {
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--sgs-red);
+  }
+  .q-tag {
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #F5F5F4;
+    border: 1px solid var(--line);
+    color: var(--sgs-black);
+  }
+  .q-prompt {
+    margin: 0 0 16px;
+    font-size: 1.03rem;
+    color: var(--sgs-black);
+    line-height: 1.6;
+  }
+
+  /* Diagrams, Tables, Roman Numeral Boxes */
+  .diagram-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 14px 0 18px;
+  }
+  .sf-svg {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    margin: 12px 0 18px;
+  }
+  .data-table {
+    width: 100%;
+    max-width: 480px;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    background: #FFFFFF;
+  }
+  .data-table th, .data-table td {
+    border: 1px solid var(--line-strong);
+    padding: 8px 12px;
+    text-align: center;
+  }
+  .data-table th {
+    background: var(--sgs-black);
+    color: #FFFFFF;
+    font-weight: 700;
+  }
+  .data-table td:first-child, .data-table th:first-child {
+    background: #F5F5F4;
+    color: var(--sgs-black);
+    font-weight: 700;
+  }
+  .data-table th:first-child {
+    background: var(--sgs-black);
+    color: #FFFFFF;
+  }
+  .statements-box {
+    background: var(--sgs-bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 13px 16px;
+    margin: 0 0 18px;
+    font-size: 0.96rem;
+  }
+  .statements-box p {
+    margin: 6px 0;
+  }
+  .statements-box p:first-child { margin-top: 0; }
+  .statements-box p:last-child { margin-bottom: 0; }
+
+  /* Choices */
+  .choices-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 620px) {
+    .choices-grid { grid-template-columns: 1fr; }
+    .question-card { padding: 18px 16px; }
+  }
+  .choice-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line-strong);
+    background: #FFFFFF;
+    color: var(--sgs-black);
+    font-family: inherit;
+    font-size: 0.95rem;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.06s ease;
+  }
+  .choice-btn:hover:not(:disabled) {
+    border-color: var(--sgs-red);
+    background: var(--sgs-red-light);
+  }
+  .choice-btn:active:not(:disabled) {
+    transform: scale(0.99);
+  }
+  .choice-btn:disabled {
+    cursor: default;
+  }
+  .choice-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid #A8A29E;
+    background: #F5F5F4;
+    color: var(--sgs-black);
+    font-weight: 800;
+    font-size: 0.78rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .choice-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Instant Feedback States */
+  .choice-btn.is-correct {
+    border-color: var(--ok);
+    background: var(--ok-bg);
+    color: #14532D;
+  }
+  .choice-btn.is-correct .choice-badge {
+    border-color: var(--ok);
+    background: var(--ok);
+    color: #FFFFFF;
+  }
+  .choice-btn.is-wrong {
+    border-color: var(--bad);
+    background: var(--bad-bg);
+    color: #7F1D1D;
+  }
+  .choice-btn.is-wrong .choice-badge {
+    border-color: var(--bad);
+    background: var(--bad);
+    color: #FFFFFF;
+  }
+  .choice-btn.is-dim {
+    opacity: 0.58;
+  }
+
+  .feedback-line {
+    min-height: 20px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .feedback-line.ok { color: var(--ok); }
+  .feedback-line.bad { color: var(--bad); }
+
+  /* Explanations */
+  .q-actions {
+    margin-top: 4px;
+  }
+  .exp-toggle {
+    background: none;
+    border: none;
+    padding: 4px 0;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--sgs-red);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+  .exp-toggle:hover { color: var(--sgs-red-dark); }
+
+  .exp-panel {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: var(--sgs-red-light);
+    border-left: 4px solid var(--sgs-red);
+    font-size: 0.9rem;
+    color: var(--sgs-black);
+  }
+  .exp-panel p {
+    margin: 0 0 8px;
+  }
+  .exp-panel p:last-child { margin-bottom: 0; }
+  .exp-panel .distractor {
+    font-size: 0.82rem;
+    color: var(--sgs-gray);
+    margin-top: 8px;
+  }
+  .hidden { display: none !important; }
+
+  /* Footer */
+  footer {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 20px 20px 44px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--sgs-gray);
+    line-height: 1.55;
+  }
+  footer strong { color: var(--sgs-black); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="badges">
+      <span class="badge-red">AP Calculus BC</span>
+      <span>Unit 7: Differential Equations</span>
+      <span>•</span>
+      <span>Section I, Part A (No Calculator)</span>
+    </div>
+    <h1>Unit 7 Interactive Multiple-Choice Quiz</h1>
+    <p>20 exam-style questions across Slope Fields &amp; Verification, Separation of Variables, Euler's Method (BC), and Logistic Growth (BC). Exact algebraic values only.</p>
+  </div>
+</header>
+
+<div class="sticky-bar">
+  <div class="sticky-inner">
+    <div class="score-group">
+      <div class="score-pill">Score: <strong id="scoreText">0 / 20</strong></div>
+      <div class="progress-wrap">
+        <span id="answeredText">0 / 20 answered</span>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+    <div class="btn-group">
+      <button type="button" id="toggleAllBtn" class="ctrl-btn ctrl-primary" onclick="toggleAllExplanations()">Show All Explanations</button>
+      <button type="button" class="ctrl-btn ctrl-secondary" onclick="resetQuiz()">Reset Quiz</button>
+    </div>
+  </div>
+</div>
+
+<main>
+  
+    <section class="tier-section" aria-labelledby="tier-1">
+        <div class="tier-header tier-header-red">
+            <h2 id="tier-1">Part I: Direct Application (Questions 1–7)</h2>
+            <p>Straightforward execution of verification, slope fields, separation of variables, Euler's method, and logistic formulas.</p>
+        </div>
+        
+        <article class="question-card" id="q-1" data-q="1" data-answer="B">
+            <div class="q-meta">
+                <span class="q-num">Question 1</span>
+                <span class="q-tag">Verify Solutions</span>
+            </div>
+            <p class="q-prompt">Which of the following functions is a solution to the differential equation \( y'' + 9y = 0 \) satisfying the initial conditions \( y(0) = 2 \) and \( y'(0) = 6 \)?</p>
+            
+            <div class="choices-grid" role="group" aria-label="Answer choices for Question 1">
+                <button type="button" class="choice-btn" data-choice="A" onclick="handleChoice(this, 1)"><span class="choice-badge">A</span><span class="choice-text">\( y = 2\cos(3x) + 6\sin(3x) \)</span></button><button type="button" class="choice-btn" data-choice="B" onclick="handleChoice(this, 1)"><span class="choice-badge">B</span><span class="choice-text">\( y = 2\cos(3x) + 2\sin(3x) \)</span></button><button type="button" class="choice-btn" data-choice="C" onclick="handleChoice(this, 1)"><span class="choice-badge">C</span><span class="choice-text">\( y = 2\cos(9x) + \frac{2}{3}\sin(9x) \)</span></button><button type="button" class="choice-btn" data-choice="D" onclick="handleChoice(this, 1)"><span class="choice-badge">D</span><span class="choice-text">\( y = 2e^{3x} \)</span></button>
+            </div>
+            <div class="feedback-line" id="fb-1" aria-live="polite"></div>
+            <div class="q-actions">
+                <button type="button" class="exp-toggle" id="btn-exp-1" onclick="toggleExplanation(1)">Show Explanation</button>
+            </div>
+            <div class="exp-panel hidden" id="exp-1">
+                <p><strong>Correct Answer: B</strong></p><p>Test \( y = 2\cos(3x) + 2\sin(3x) \):</p><p>\[ y'(x) = -6\sin(3x) + 6\cos(3x), \qquad y''(x) = -18\cos(3x) - 18\sin(3x) \]</p><p>Check the differential equation: \( y'' + 9y = (-18\cos(3x) - 18\sin(3x)) + 9(2\cos(3x) + 2\sin(3x)) = 0 \).</p><p>Check the initial conditions: \( y(0) = 2(1) + 2(0) = 2 \) and \( y'(0) = -6(0) + 6(1) = 6 \).</p><p class='distractor'><em>Why other options fail:</em> A forgets the chain factor of \(3\) when differentiating \(\sin(3x)\), giving \(y'(0) = 18\); C uses \(9x\) instead of \(3x\), giving \(y'' = -81y\); D satisfies \(y'' - 9y = 0\) rather than \(y'' + 9y = 0\).</p>
+            </div>
+        </article>
+        <article class="question-card" id="q-2" data-q="2" data-answer="C">
+            <div class="q-meta">
+                <span class="q-num">Question 2</span>
+                <span class="q-tag">Slope Fields</span>
+            </div>
+            <p class="q-prompt">The slope field shown below represents a first-order differential equation. Which of the following differential equations corresponds to this slope field?</p>
+            <div class="diagram-wrap"><svg viewBox="0 0 260 220" class="sf-svg" role="img" aria-label="Slope field on coordinate grid from -2 to 2 on both axes">
+<rect x="0" y="0" width="260" height="220" rx="10" fill="#FAF9F8" stroke="#E7E5E4" stroke-width="1"/>
+<line x1="58.0" y1="18" x2="58.0" y2="192" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="98.0" y1="18" x2="98.0" y2="192" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="178.0" y1="18" x2="178.0" y2="192" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="218.0" y1="18" x2="218.0" y2="192" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="34" y1="171.9" x2="242" y2="171.9" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="34" y1="138.5" x2="242" y2="138.5" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="34" y1="71.5" x2="242" y2="71.5" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="34" y1="38.1" x2="242" y2="38.1" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="34" y1="105.0" x2="242" y2="105.0" stroke="#2C2A29" stroke-width="1.5"/>
+<line x1="138.0" y1="18" x2="138.0" y2="192" stroke="#2C2A29" stroke-width="1.5"/>
+<text x="240" y="118.0" font-size="11" font-style="italic" font-weight="700" fill="#2C2A29" text-anchor="end">x</text>
+<text x="144.0" y="27" font-size="11" font-style="italic" font-weight="700" fill="#2C2A29">y</text>
+<line x1="58.0" y1="102.0" x2="58.0" y2="108.0" stroke="#2C2A29" stroke-width="1.2"/>
+<text x="58.0" y="210" font-size="10" fill="#57534E" text-anchor="middle">-2</text>
+<line x1="98.0" y1="102.0" x2="98.0" y2="108.0" stroke="#2C2A29" stroke-width="1.2"/>
+<text x="98.0" y="210" font-size="10" fill="#57534E" text-anchor="middle">-1</text>
+<line x1="178.0" y1="102.0" x2="178.0" y2="108.0" stroke="#2C2A29" stroke-width="1.2"/>
+<text x="178.0" y="210" font-size="10" fill="#57534E" text-anchor="middle">1</text>
+<line x1="218.0" y1="102.0" x2="218.0" y2="108.0" stroke="#2C2A29" stroke-width="1.2"/>
+<text x="218.0" y="210" font-size="10" fill="#57534E" text-anchor="middle">2</text>
+<line x1="135.0" y1="171.9" x2="141.0" y2="171.9" stroke="#2C2A29" stroke-width="1.2"/>
+<text x="27" y="175.4" font-size="10" fill="#57534E" text-anchor="end">-2</text>
+<line x1="135.0" y1="138.5" x2="141.0" y2="138.5" stroke="#2C2A29" stroke-width="1.2"/>
+<text x="27" y="142.0" font-size="10" fill="#57534E" text-anchor="end">-1</text>
+<line x1="135.0" y1="71.5" x2="141.0" y2="71.5" stroke="#2C2A29" stroke-width="1.2"/>
+<text x="27" y="75.0" font-size="10" fill="#57534E" text-anchor="end">1</text>
+<line x1="135.0" y1="38.1" x2="141.0" y2="38.1" stroke="#2C2A29" stroke-width="1.2"/>
+<text x="27" y="41.6" font-size="10" fill="#57534E" text-anchor="end">2</text>
+<line x1="51.50" y1="171.92" x2="64.50" y2="171.92" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="53.01" y1="142.63" x2="62.99" y2="134.29" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="54.67" y1="110.58" x2="61.33" y2="99.42" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="55.59" y1="77.58" x2="60.41" y2="65.50" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="56.14" y1="44.30" x2="59.86" y2="31.85" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="93.01" y1="167.75" x2="102.99" y2="176.09" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="91.50" y1="138.46" x2="104.50" y2="138.46" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="93.01" y1="109.17" x2="102.99" y2="100.83" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="94.67" y1="77.12" x2="101.33" y2="65.96" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="95.59" y1="44.12" x2="100.41" y2="32.04" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="134.67" y1="166.34" x2="141.33" y2="177.50" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="133.01" y1="134.29" x2="142.99" y2="142.63" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="131.50" y1="105.00" x2="144.50" y2="105.00" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="133.01" y1="75.71" x2="142.99" y2="67.37" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="134.67" y1="43.66" x2="141.33" y2="32.50" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="175.59" y1="165.88" x2="180.41" y2="177.96" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="174.67" y1="132.88" x2="181.33" y2="144.04" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="173.01" y1="100.83" x2="182.99" y2="109.17" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="171.50" y1="71.54" x2="184.50" y2="71.54" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="173.01" y1="42.25" x2="182.99" y2="33.91" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="216.14" y1="165.70" x2="219.86" y2="178.15" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="215.59" y1="132.42" x2="220.41" y2="144.50" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="214.67" y1="99.42" x2="221.33" y2="110.58" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="213.01" y1="67.37" x2="222.99" y2="75.71" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="211.50" y1="38.08" x2="224.50" y2="38.08" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+</svg></div>
+            <div class="choices-grid" role="group" aria-label="Answer choices for Question 2">
+                <button type="button" class="choice-btn" data-choice="A" onclick="handleChoice(this, 2)"><span class="choice-badge">A</span><span class="choice-text">\( \dfrac{dy}{dx} = x + y \)</span></button><button type="button" class="choice-btn" data-choice="B" onclick="handleChoice(this, 2)"><span class="choice-badge">B</span><span class="choice-text">\( \dfrac{dy}{dx} = x - y \)</span></button><button type="button" class="choice-btn" data-choice="C" onclick="handleChoice(this, 2)"><span class="choice-badge">C</span><span class="choice-text">\( \dfrac{dy}{dx} = y - x \)</span></button><button type="button" class="choice-btn" data-choice="D" onclick="handleChoice(this, 2)"><span class="choice-badge">D</span><span class="choice-text">\( \dfrac{dy}{dx} = \dfrac{x}{y} \)</span></button>
+            </div>
+            <div class="feedback-line" id="fb-2" aria-live="polite"></div>
+            <div class="q-actions">
+                <button type="button" class="exp-toggle" id="btn-exp-2" onclick="toggleExplanation(2)">Show Explanation</button>
+            </div>
+            <div class="exp-panel hidden" id="exp-2">
+                <p><strong>Correct Answer: C</strong></p><p>Observe the zero-slope segments (horizontal ticks): they lie along the diagonal line \( y = x \), such as \((-2,-2), (-1,-1), (0,0), (1,1), (2,2)\). This eliminates A (horizontal along \(y = -x\)) and D (horizontal along \(x = 0\)).</p><p>Next, test a point not on \(y = x\), such as \((1, 0)\). The slope segment at \((1, 0)\) is negative (slope \(-1\)), and at \((0, 1)\) it is positive (slope \(+1\)).</p><p>For \( \frac{dy}{dx} = y - x \): at \((1,0)\), \(y - x = -1\); at \((0,1)\), \(y - x = +1\). This matches the slope field everywhere.</p>
+            </div>
+        </article>
+        <article class="question-card" id="q-3" data-q="3" data-answer="A">
+            <div class="q-meta">
+                <span class="q-num">Question 3</span>
+                <span class="q-tag">Separation of Variables</span>
+            </div>
+            <p class="q-prompt">If \( \dfrac{dy}{dx} = 2xy^2 \) and \( y(1) = -\dfrac{1}{2} \), what is \( y \) as a function of \( x \)?</p>
+            
+            <div class="choices-grid" role="group" aria-label="Answer choices for Question 3">
+                <button type="button" class="choice-btn" data-choice="A" onclick="handleChoice(this, 3)"><span class="choice-badge">A</span><span class="choice-text">\( y = -\dfrac{1}{x^2 + 1} \)</span></button><button type="button" class="choice-btn" data-choice="B" onclick="handleChoice(this, 3)"><span class="choice-badge">B</span><span class="choice-text">\( y = \dfrac{1}{x^2 + 1} \)</span></button><button type="button" class="choice-btn" data-choice="C" onclick="handleChoice(this, 3)"><span class="choice-badge">C</span><span class="choice-text">\( y = -\dfrac{1}{x^2 - 3} \)</span></button><button type="button" class="choice-btn" data-choice="D" onclick="handleChoice(this, 3)"><span class="choice-badge">D</span><span class="choice-text">\( y = -\dfrac{1}{2x^2} \)</span></button>
+            </div>
+            <div class="feedback-line" id="fb-3" aria-live="polite"></div>
+            <div class="q-actions">
+                <button type="button" class="exp-toggle" id="btn-exp-3" onclick="toggleExplanation(3)">Show Explanation</button>
+            </div>
+            <div class="exp-panel hidden" id="exp-3">
+                <p><strong>Correct Answer: A</strong></p><p>Separate variables and integrate both sides:</p><p>\[ y^{-2}\,dy = 2x\,dx \implies -\frac{1}{y} = x^2 + C \]</p><p>Apply the initial condition \( y(1) = -\frac{1}{2} \):</p><p>\[ -\frac{1}{-1/2} = 1^2 + C \implies 2 = 1 + C \implies C = 1 \]</p><p>Solve for \( y \): \( -\frac{1}{y} = x^2 + 1 \implies y = -\frac{1}{x^2 + 1} \).</p><p class='distractor'><em>Why other options fail:</em> B drops the negative sign from integrating \(y^{-2}\); C substitutes \(-\frac{1}{2}\) directly instead of \(-\frac{1}{-1/2} = 2\); D omits the constant of integration \(C\).</p>
+            </div>
+        </article>
+        <article class="question-card" id="q-4" data-q="4" data-answer="D">
+            <div class="q-meta">
+                <span class="q-num">Question 4</span>
+                <span class="q-tag">Separation of Variables</span>
+            </div>
+            <p class="q-prompt">Let \( y = f(x) \) be the particular solution to the differential equation \( \dfrac{dy}{dx} = \dfrac{y}{x^2} \) with initial condition \( f(1) = 3 \). What is \( f(2) \)?</p>
+            
+            <div class="choices-grid" role="group" aria-label="Answer choices for Question 4">
+                <button type="button" class="choice-btn" data-choice="A" onclick="handleChoice(this, 4)"><span class="choice-badge">A</span><span class="choice-text">\( 3e^{-1/2} \)</span></button><button type="button" class="choice-btn" data-choice="B" onclick="handleChoice(this, 4)"><span class="choice-badge">B</span><span class="choice-text">\( \dfrac{3}{2}e \)</span></button><button type="button" class="choice-btn" data-choice="C" onclick="handleChoice(this, 4)"><span class="choice-badge">C</span><span class="choice-text">\( 3e^{3/2} \)</span></button><button type="button" class="choice-btn" data-choice="D" onclick="handleChoice(this, 4)"><span class="choice-badge">D</span><span class="choice-text">\( 3e^{1/2} \)</span></button>
+            </div>
+            <div class="feedback-line" id="fb-4" aria-live="polite"></div>
+            <div class="q-actions">
+                <button type="button" class="exp-toggle" id="btn-exp-4" onclick="toggleExplanation(4)">Show Explanation</button>
+            </div>
+            <div class="exp-panel hidden" id="exp-4">
+                <p><strong>Correct Answer: D</strong></p><p>Separate variables and integrate:</p><p>\[ \frac{1}{y}\,dy = x^{-2}\,dx \implies \ln|y| = -\frac{1}{x} + C \]</p><p>Using \( f(1) = 3 \) (so \(y > 0\)): \( \ln 3 = -1 + C \implies C = 1 + \ln 3 \).</p><p>Thus \( \ln y = 1 - \frac{1}{x} + \ln 3 \implies y = 3e^{1 - 1/x} \).</p><p>Evaluate at \( x = 2 \): \( f(2) = 3e^{1 - 1/2} = 3e^{1/2} \).</p><p class='distractor'><em>Why other options fail:</em> A makes a sign error when integrating \(x^{-2}\) as \(+\frac{1}{x}\); C adds \(\frac{1}{2}\) instead of subtracting it.</p>
+            </div>
+        </article>
+        <article class="question-card" id="q-5" data-q="5" data-answer="B">
+            <div class="q-meta">
+                <span class="q-num">Question 5</span>
+                <span class="q-tag">Euler's Method (BC)</span>
+            </div>
+            <p class="q-prompt">Let \( y = f(x) \) be the solution to the differential equation \( \dfrac{dy}{dx} = 2x - y \) with initial condition \( f(0) = 1 \). What is the approximation for \( f(1) \) obtained using Euler's method starting at \( x = 0 \) with two steps of equal size?</p>
+            
+            <div class="choices-grid" role="group" aria-label="Answer choices for Question 5">
+                <button type="button" class="choice-btn" data-choice="A" onclick="handleChoice(this, 5)"><span class="choice-badge">A</span><span class="choice-text">\( 0 \)</span></button><button type="button" class="choice-btn" data-choice="B" onclick="handleChoice(this, 5)"><span class="choice-badge">B</span><span class="choice-text">\( \dfrac{3}{4} \)</span></button><button type="button" class="choice-btn" data-choice="C" onclick="handleChoice(this, 5)"><span class="choice-badge">C</span><span class="choice-text">\( \dfrac{1}{2} \)</span></button><button type="button" class="choice-btn" data-choice="D" onclick="handleChoice(this, 5)"><span class="choice-badge">D</span><span class="choice-text">\( 1 \)</span></button>
+            </div>
+            <div class="feedback-line" id="fb-5" aria-live="polite"></div>
+            <div class="q-actions">
+                <button type="button" class="exp-toggle" id="btn-exp-5" onclick="toggleExplanation(5)">Show Explanation</button>
+            </div>
+            <div class="exp-panel hidden" id="exp-5">
+                <p><strong>Correct Answer: B</strong></p><p>With two equal steps from \(x = 0\) to \(x = 1\), the step size is \( \Delta x = \frac{1 - 0}{2} = \frac{1}{2} \).</p><p><strong>Step 1:</strong> At \((0, 1)\), \( \frac{dy}{dx} = 2(0) - 1 = -1 \). Thus:</p><p>\[ f\!\left(\tfrac{1}{2}\right) \approx 1 + (-1)\!\left(\tfrac{1}{2}\right) = \tfrac{1}{2} \]</p><p><strong>Step 2:</strong> At \(\left(\frac{1}{2}, \frac{1}{2}\right)\), \( \frac{dy}{dx} = 2\!\left(\frac{1}{2}\right) - \frac{1}{2} = \frac{1}{2} \). Thus:</p><p>\[ f(1) \approx \tfrac{1}{2} + \left(\tfrac{1}{2}\right)\!\left(\tfrac{1}{2}\right) = \tfrac{3}{4} \]</p><p class='distractor'><em>Why other options fail:</em> A uses a single step of size \(\Delta x = 1\); C stops after the first step; D forgets to multiply the second slope by \(\Delta x = \frac{1}{2}\).</p>
+            </div>
+        </article>
+        <article class="question-card" id="q-6" data-q="6" data-answer="C">
+            <div class="q-meta">
+                <span class="q-num">Question 6</span>
+                <span class="q-tag">Logistic Growth (BC)</span>
+            </div>
+            <p class="q-prompt">A population \( P(t) \) is modeled by the logistic differential equation \( \dfrac{dP}{dt} = \dfrac{1}{4}P\!\left(1 - \dfrac{P}{600}\right) \) with initial population \( P(0) = 100 \). At what population \( P \) is the population growing most rapidly, and what is \( \lim\limits_{t \to \infty} P(t) \)?</p>
+            
+            <div class="choices-grid" role="group" aria-label="Answer choices for Question 6">
+                <button type="button" class="choice-btn" data-choice="A" onclick="handleChoice(this, 6)"><span class="choice-badge">A</span><span class="choice-text">Most rapid at \( P = 150 \); \( \lim\limits_{t \to \infty} P(t) = 600 \)</span></button><button type="button" class="choice-btn" data-choice="B" onclick="handleChoice(this, 6)"><span class="choice-badge">B</span><span class="choice-text">Most rapid at \( P = 300 \); \( \lim\limits_{t \to \infty} P(t) = 300 \)</span></button><button type="button" class="choice-btn" data-choice="C" onclick="handleChoice(this, 6)"><span class="choice-badge">C</span><span class="choice-text">Most rapid at \( P = 300 \); \( \lim\limits_{t \to \infty} P(t) = 600 \)</span></button><button type="button" class="choice-btn" data-choice="D" onclick="handleChoice(this, 6)"><span class="choice-badge">D</span><span class="choice-text">Most rapid at \( P = 600 \); \( \lim\limits_{t \to \infty} P(t) = 600 \)</span></button>
+            </div>
+            <div class="feedback-line" id="fb-6" aria-live="polite"></div>
+            <div class="q-actions">
+                <button type="button" class="exp-toggle" id="btn-exp-6" onclick="toggleExplanation(6)">Show Explanation</button>
+            </div>
+            <div class="exp-panel hidden" id="exp-6">
+                <p><strong>Correct Answer: C</strong></p><p>Comparing with the standard logistic form \( \frac{dP}{dt} = kP\left(1 - \frac{P}{L}\right) \), the carrying capacity is \( L = 600 \).</p><p>Because \( 0 < P(0) < L \), the population increases toward its carrying capacity, so \( \lim_{t \to \infty} P(t) = 600 \).</p><p>A logistic population grows most rapidly at half the carrying capacity: \( P = \frac{L}{2} = \frac{600}{2} = 300 \).</p>
+            </div>
+        </article>
+        <article class="question-card" id="q-7" data-q="7" data-answer="A">
+            <div class="q-meta">
+                <span class="q-num">Question 7</span>
+                <span class="q-tag">Logistic Growth (BC)</span>
+            </div>
+            <p class="q-prompt">The number of fish \( F(t) \) in a lake satisfies the differential equation \( \dfrac{dF}{dt} = \dfrac{1}{500}F(400 - F) \) for \( t \ge 0 \), where \( t \) is measured in years and \( F(0) = 50 \). What is the maximum rate of change of the fish population, in fish per year?</p>
+            
+            <div class="choices-grid" role="group" aria-label="Answer choices for Question 7">
+                <button type="button" class="choice-btn" data-choice="A" onclick="handleChoice(this, 7)"><span class="choice-badge">A</span><span class="choice-text">\( 80 \)</span></button><button type="button" class="choice-btn" data-choice="B" onclick="handleChoice(this, 7)"><span class="choice-badge">B</span><span class="choice-text">\( 200 \)</span></button><button type="button" class="choice-btn" data-choice="C" onclick="handleChoice(this, 7)"><span class="choice-badge">C</span><span class="choice-text">\( 160 \)</span></button><button type="button" class="choice-btn" data-choice="D" onclick="handleChoice(this, 7)"><span class="choice-badge">D</span><span class="choice-text">\( 40 \)</span></button>
+            </div>
+            <div class="feedback-line" id="fb-7" aria-live="polite"></div>
+            <div class="q-actions">
+                <button type="button" class="exp-toggle" id="btn-exp-7" onclick="toggleExplanation(7)">Show Explanation</button>
+            </div>
+            <div class="exp-panel hidden" id="exp-7">
+                <p><strong>Correct Answer: A</strong></p><p>The equilibrium values of \( \frac{dF}{dt} = \frac{1}{500}F(400 - F) \) are \( F = 0 \) and \( F = 400 \), so the carrying capacity is \( L = 400 \).</p><p>The maximum growth rate occurs at \( F = \frac{L}{2} = 200 \). Substitute \( F = 200 \) into \( \frac{dF}{dt} \):</p><p>\[ \left.\frac{dF}{dt}\right|_{F=200} = \frac{1}{500}(200)(400 - 200) = \frac{40{,}000}{500} = 80 \text{ fish per year} \]</p><p class='distractor'><em>Why other options fail:</em> B gives the population \(F = 200\) where the maximum rate occurs rather than the rate itself.</p>
+            </div>
+        </article>
+    </section>
+    <section class="tier-section" aria-labelledby="tier-2">
+        <div class="tier-header tier-header-black">
+            <h2 id="tier-2">Part II: Analytical & Contextual (Questions 8–14)</h2>
+            <p>Tables of values, contextual models, branch selection, slope-field behavior, and algebraic rewrites.</p>
+        </div>
+        
+        <article class="question-card" id="q-8" data-q="8" data-answer="D">
+            <div class="q-meta">
+                <span class="q-num">Question 8</span>
+                <span class="q-tag">Separation of Variables • Context</span>
+            </div>
+            <p class="q-prompt">The temperature \( H(t) \), in degrees Celsius, of a cup of tea decreases at a rate proportional to the difference between its temperature and the room temperature of \( 20^\circ\text{C} \). At \( t = 0 \) minutes, the tea is \( 80^\circ\text{C} \), and at \( t = 5 \) minutes, it is \( 50^\circ\text{C} \). What is the temperature of the tea at \( t = 10 \) minutes?</p>
+            
+            <div class="choices-grid" role="group" aria-label="Answer choices for Question 8">
+                <button type="button" class="choice-btn" data-choice="A" onclick="handleChoice(this, 8)"><span class="choice-badge">A</span><span class="choice-text">\( 20^\circ\text{C} \)</span></button><button type="button" class="choice-btn" data-choice="B" onclick="handleChoice(this, 8)"><span class="choice-badge">B</span><span class="choice-text">\( 25^\circ\text{C} \)</span></button><button type="button" class="choice-btn" data-choice="C" onclick="handleChoice(this, 8)"><span class="choice-badge">C</span><span class="choice-text">\( 40^\circ\text{C} \)</span></button><button type="button" class="choice-btn" data-choice="D" onclick="handleChoice(this, 8)"><span class="choice-badge">D</span><span class="choice-text">\( 35^\circ\text{C} \)</span></button>
+            </div>
+            <div class="feedback-line" id="fb-8" aria-live="polite"></div>
+            <div class="q-actions">
+                <button type="button" class="exp-toggle" id="btn-exp-8" onclick="toggleExplanation(8)">Show Explanation</button>
+            </div>
+            <div class="exp-panel hidden" id="exp-8">
+                <p><strong>Correct Answer: D</strong></p><p>The cooling model is \( \frac{dH}{dt} = -k(H - 20) \). Separating variables gives \( H(t) - 20 = Ce^{-kt} \).</p><p>At \( t = 0 \): \( 80 - 20 = C \implies C = 60 \), so \( H(t) = 20 + 60e^{-kt} \).</p><p>At \( t = 5 \): \( 50 = 20 + 60e^{-5k} \implies 30 = 60e^{-5k} \implies e^{-5k} = \frac{1}{2} \).</p><p>At \( t = 10 \): \( e^{-10k} = (e^{-5k})^2 = \left(\frac{1}{2}\right)^2 = \frac{1}{4} \), giving:</p><p>\[ H(10) = 20 + 60\!\left(\tfrac{1}{4}\right) = 20 + 15 = 35^\circ\text{C} \]</p><p class='distractor'><em>Why other options fail:</em> A assumes linear cooling (\(-30^\circ\) every 5 minutes); B halves \(50^\circ\text{C}\) directly instead of halving the temperature difference \(H - 20\).</p>
+            </div>
+        </article>
+        <article class="question-card" id="q-9" data-q="9" data-answer="B">
+            <div class="q-meta">
+                <span class="q-num">Question 9</span>
+                <span class="q-tag">Euler's Method • Tabular Data (BC)</span>
+            </div>
+            <p class="q-prompt">Let \( y = g(x) \) be a differentiable function with \( g(2) = 5 \). Selected values of \( g'(x) \) are given in the table below. What is the approximation for \( g(4) \) using Euler's method starting at \( x = 2 \) with two steps of equal size?</p>
+            <div class="table-wrap"><table class="data-table"><thead><tr><th>\( x \)</th><th>\( 2 \)</th><th>\( 2.5 \)</th><th>\( 3 \)</th><th>\( 3.5 \)</th><th>\( 4 \)</th></tr></thead><tbody><tr><td>\( g'(x) \)</td><td>\( -4 \)</td><td>\( 2 \)</td><td>\( 6 \)</td><td>\( -2 \)</td><td>\( 4 \)</td></tr></tbody></table></div>
+            <div class="choices-grid" role="group" aria-label="Answer choices for Question 9">
+                <button type="button" class="choice-btn" data-choice="A" onclick="handleChoice(this, 9)"><span class="choice-badge">A</span><span class="choice-text">\( 6 \)</span></button><button type="button" class="choice-btn" data-choice="B" onclick="handleChoice(this, 9)"><span class="choice-badge">B</span><span class="choice-text">\( 7 \)</span></button><button type="button" class="choice-btn" data-choice="C" onclick="handleChoice(this, 9)"><span class="choice-badge">C</span><span class="choice-text">\( 3 \)</span></button><button type="button" class="choice-btn" data-choice="D" onclick="handleChoice(this, 9)"><span class="choice-badge">D</span><span class="choice-text">\( 15 \)</span></button>
+            </div>
+            <div class="feedback-line" id="fb-9" aria-live="polite"></div>
+            <div class="q-actions">
+                <button type="button" class="exp-toggle" id="btn-exp-9" onclick="toggleExplanation(9)">Show Explanation</button>
+            </div>
+            <div class="exp-panel hidden" id="exp-9">
+                <p><strong>Correct Answer: B</strong></p><p>Using two equal steps from \( x = 2 \) to \( x = 4 \) requires step size \( \Delta x = \frac{4 - 2}{2} = 1 \), so only the derivatives at \( x = 2 \) and \( x = 3 \) are used.</p><p><strong>Step 1:</strong> \( g(3) \approx g(2) + g'(2)\cdot 1 = 5 + (-4)(1) = 1 \).</p><p><strong>Step 2:</strong> \( g(4) \approx 1 + g'(3)\cdot 1 = 1 + (6)(1) = 7 \).</p><p class='distractor'><em>Why other options fail:</em> A uses four steps of size \(0.5\) instead of two steps; C mistakenly reads \(g'(2.5) = 2\) for the second step; D uses right-endpoint slopes \(g'(3)\) and \(g'(4)\).</p>
+            </div>
+        </article>
+        <article class="question-card" id="q-10" data-q="10" data-answer="C">
+            <div class="q-meta">
+                <span class="q-num">Question 10</span>
+                <span class="q-tag">Separation of Variables • Domain Branch</span>
+            </div>
+            <p class="q-prompt">Let \( y = f(x) \) be the particular solution to the differential equation \( \dfrac{dy}{dx} = \dfrac{3x^2}{2y} \) with initial condition \( f(1) = -2 \). What is \( f(x) \)?</p>
+            
+            <div class="choices-grid" role="group" aria-label="Answer choices for Question 10">
+                <button type="button" class="choice-btn" data-choice="A" onclick="handleChoice(this, 10)"><span class="choice-badge">A</span><span class="choice-text">\( f(x) = \sqrt{x^3 + 3} \)</span></button><button type="button" class="choice-btn" data-choice="B" onclick="handleChoice(this, 10)"><span class="choice-badge">B</span><span class="choice-text">\( f(x) = -\sqrt{x^3 - 5} \)</span></button><button type="button" class="choice-btn" data-choice="C" onclick="handleChoice(this, 10)"><span class="choice-badge">C</span><span class="choice-text">\( f(x) = -\sqrt{x^3 + 3} \)</span></button><button type="button" class="choice-btn" data-choice="D" onclick="handleChoice(this, 10)"><span class="choice-badge">D</span><span class="choice-text">\( f(x) = \sqrt{x^3 - 5} \)</span></button>
+            </div>
+            <div class="feedback-line" id="fb-10" aria-live="polite"></div>
+            <div class="q-actions">
+                <button type="button" class="exp-toggle" id="btn-exp-10" onclick="toggleExplanation(10)">Show Explanation</button>
+            </div>
+            <div class="exp-panel hidden" id="exp-10">
+                <p><strong>Correct Answer: C</strong></p><p>Separate variables and integrate:</p><p>\[ 2y\,dy = 3x^2\,dx \implies y^2 = x^3 + C \]</p><p>Substitute \( x = 1 \) and \( y = -2 \): \( (-2)^2 = 1^3 + C \implies 4 = 1 + C \implies C = 3 \).</p><p>Thus \( y = \pm\sqrt{x^3 + 3} \). Since \( f(1) = -2 < 0 \), we must select the negative square root branch:</p><p>\[ f(x) = -\sqrt{x^3 + 3} \]</p><p class='distractor'><em>Why other options fail:</em> A chooses the positive root, which gives \(f(1) = +2\); B and D evaluate \((-2)^2\) as \(-4\).</p>
+            </div>
+        </article>
+        <article class="question-card" id="q-11" data-q="11" data-answer="A">
+            <div class="q-meta">
+                <span class="q-num">Question 11</span>
+                <span class="q-tag">Slope Fields • Particular Solution</span>
+            </div>
+            <p class="q-prompt">The slope field for a certain differential equation is shown below. Which of the following could be the particular solution \( y = f(x) \) passing through the point \( (0, 3) \)?</p>
+            <div class="diagram-wrap"><svg viewBox="0 0 260 220" class="sf-svg" role="img" aria-label="Slope field on coordinate grid with x from -2 to 2 and y from -1 to 3">
+<rect x="0" y="0" width="260" height="220" rx="10" fill="#FAF9F8" stroke="#E7E5E4" stroke-width="1"/>
+<line x1="58.0" y1="18" x2="58.0" y2="192" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="98.0" y1="18" x2="98.0" y2="192" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="178.0" y1="18" x2="178.0" y2="192" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="218.0" y1="18" x2="218.0" y2="192" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="34" y1="171.9" x2="242" y2="171.9" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="34" y1="105.0" x2="242" y2="105.0" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="34" y1="71.5" x2="242" y2="71.5" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="34" y1="38.1" x2="242" y2="38.1" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="34" y1="138.5" x2="242" y2="138.5" stroke="#2C2A29" stroke-width="1.5"/>
+<line x1="138.0" y1="18" x2="138.0" y2="192" stroke="#2C2A29" stroke-width="1.5"/>
+<text x="240" y="151.5" font-size="11" font-style="italic" font-weight="700" fill="#2C2A29" text-anchor="end">x</text>
+<text x="144.0" y="27" font-size="11" font-style="italic" font-weight="700" fill="#2C2A29">y</text>
+<line x1="58.0" y1="135.5" x2="58.0" y2="141.5" stroke="#2C2A29" stroke-width="1.2"/>
+<text x="58.0" y="210" font-size="10" fill="#57534E" text-anchor="middle">-2</text>
+<line x1="98.0" y1="135.5" x2="98.0" y2="141.5" stroke="#2C2A29" stroke-width="1.2"/>
+<text x="98.0" y="210" font-size="10" fill="#57534E" text-anchor="middle">-1</text>
+<line x1="178.0" y1="135.5" x2="178.0" y2="141.5" stroke="#2C2A29" stroke-width="1.2"/>
+<text x="178.0" y="210" font-size="10" fill="#57534E" text-anchor="middle">1</text>
+<line x1="218.0" y1="135.5" x2="218.0" y2="141.5" stroke="#2C2A29" stroke-width="1.2"/>
+<text x="218.0" y="210" font-size="10" fill="#57534E" text-anchor="middle">2</text>
+<line x1="135.0" y1="171.9" x2="141.0" y2="171.9" stroke="#2C2A29" stroke-width="1.2"/>
+<text x="27" y="175.4" font-size="10" fill="#57534E" text-anchor="end">-1</text>
+<line x1="135.0" y1="105.0" x2="141.0" y2="105.0" stroke="#2C2A29" stroke-width="1.2"/>
+<text x="27" y="108.5" font-size="10" fill="#57534E" text-anchor="end">1</text>
+<line x1="135.0" y1="71.5" x2="141.0" y2="71.5" stroke="#2C2A29" stroke-width="1.2"/>
+<text x="27" y="75.0" font-size="10" fill="#57534E" text-anchor="end">2</text>
+<line x1="135.0" y1="38.1" x2="141.0" y2="38.1" stroke="#2C2A29" stroke-width="1.2"/>
+<text x="27" y="41.6" font-size="10" fill="#57534E" text-anchor="end">3</text>
+<line x1="54.67" y1="177.50" x2="61.33" y2="166.34" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="53.01" y1="142.63" x2="62.99" y2="134.29" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="51.50" y1="105.00" x2="64.50" y2="105.00" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="53.01" y1="67.37" x2="62.99" y2="75.71" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="54.67" y1="32.50" x2="61.33" y2="43.66" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="94.67" y1="177.50" x2="101.33" y2="166.34" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="93.01" y1="142.63" x2="102.99" y2="134.29" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="91.50" y1="105.00" x2="104.50" y2="105.00" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="93.01" y1="67.37" x2="102.99" y2="75.71" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="94.67" y1="32.50" x2="101.33" y2="43.66" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="134.67" y1="177.50" x2="141.33" y2="166.34" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="133.01" y1="142.63" x2="142.99" y2="134.29" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="131.50" y1="105.00" x2="144.50" y2="105.00" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="133.01" y1="67.37" x2="142.99" y2="75.71" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="134.67" y1="32.50" x2="141.33" y2="43.66" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="174.67" y1="177.50" x2="181.33" y2="166.34" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="173.01" y1="142.63" x2="182.99" y2="134.29" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="171.50" y1="105.00" x2="184.50" y2="105.00" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="173.01" y1="67.37" x2="182.99" y2="75.71" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="174.67" y1="32.50" x2="181.33" y2="43.66" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="214.67" y1="177.50" x2="221.33" y2="166.34" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="213.01" y1="142.63" x2="222.99" y2="134.29" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="211.50" y1="105.00" x2="224.50" y2="105.00" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="213.01" y1="67.37" x2="222.99" y2="75.71" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="214.67" y1="32.50" x2="221.33" y2="43.66" stroke="#C8102E" stroke-width="1.9" stroke-linecap="round"/>
+</svg></div>
+            <div class="choices-grid" role="group" aria-label="Answer choices for Question 11">
+                <button type="button" class="choice-btn" data-choice="A" onclick="handleChoice(this, 11)"><span class="choice-badge">A</span><span class="choice-text">\( y = 1 + 2e^{-x} \)</span></button><button type="button" class="choice-btn" data-choice="B" onclick="handleChoice(this, 11)"><span class="choice-badge">B</span><span class="choice-text">\( y = 1 + 2e^{x} \)</span></button><button type="button" class="choice-btn" data-choice="C" onclick="handleChoice(this, 11)"><span class="choice-badge">C</span><span class="choice-text">\( y = 3 - 2e^{-x} \)</span></button><button type="button" class="choice-btn" data-choice="D" onclick="handleChoice(this, 11)"><span class="choice-badge">D</span><span class="choice-text">\( y = 3\cos(x) \)</span></button>
+            </div>
+            <div class="feedback-line" id="fb-11" aria-live="polite"></div>
+            <div class="q-actions">
+                <button type="button" class="exp-toggle" id="btn-exp-11" onclick="toggleExplanation(11)">Show Explanation</button>
+            </div>
+            <div class="exp-panel hidden" id="exp-11">
+                <p><strong>Correct Answer: A</strong></p><p>From the slope field, all segments along the horizontal line \( y = 1 \) have slope \( 0 \). Above \( y = 1 \), slopes are negative; below \( y = 1 \), slopes are positive. Moreover, slopes depend only on \( y \) (rows are identical).</p><p>A solution starting at \((0, 3)\) must therefore decrease monotonically and approach the horizontal asymptote \( y = 1 \) as \( x \to \infty \).</p><p>Check \( y = 1 + 2e^{-x} \): it satisfies \( y(0) = 1 + 2 = 3 \), decreases for all \( x \), and satisfies \( \lim_{x \to \infty} y = 1 \) (in fact, \( \frac{dy}{dx} = -2e^{-x} = 1 - y \)).</p><p class='distractor'><em>Why other options fail:</em> B increases away from \(y = 1\); C passes through \((0, 1)\) instead of \((0, 3)\); D oscillates across the equilibrium line \(y = 1\).</p>
+            </div>
+        </article>
+        <article class="question-card" id="q-12" data-q="12" data-answer="D">
+            <div class="q-meta">
+                <span class="q-num">Question 12</span>
+                <span class="q-tag">Euler's Method • Context (BC)</span>
+            </div>
+            <p class="q-prompt">The weight \( W(t) \), in kilograms, of a growing organism satisfies the differential equation \( \dfrac{dW}{dt} = \dfrac{1}{4}(20 - W) \) for \( t \ge 0 \), with initial weight \( W(0) = 4 \). What is the Euler's method approximation for \( W(4) \) starting at \( t = 0 \) with two steps of equal size?</p>
+            
+            <div class="choices-grid" role="group" aria-label="Answer choices for Question 12">
+                <button type="button" class="choice-btn" data-choice="A" onclick="handleChoice(this, 12)"><span class="choice-badge">A</span><span class="choice-text">\( 11 \)</span></button><button type="button" class="choice-btn" data-choice="B" onclick="handleChoice(this, 12)"><span class="choice-badge">B</span><span class="choice-text">\( 14 \)</span></button><button type="button" class="choice-btn" data-choice="C" onclick="handleChoice(this, 12)"><span class="choice-badge">C</span><span class="choice-text">\( 20 \)</span></button><button type="button" class="choice-btn" data-choice="D" onclick="handleChoice(this, 12)"><span class="choice-badge">D</span><span class="choice-text">\( 16 \)</span></button>
+            </div>
+            <div class="feedback-line" id="fb-12" aria-live="polite"></div>
+            <div class="q-actions">
+                <button type="button" class="exp-toggle" id="btn-exp-12" onclick="toggleExplanation(12)">Show Explanation</button>
+            </div>
+            <div class="exp-panel hidden" id="exp-12">
+                <p><strong>Correct Answer: D</strong></p><p>Two equal steps from \( t = 0 \) to \( t = 4 \) give step size \( \Delta t = \frac{4 - 0}{2} = 2 \).</p><p><strong>Step 1:</strong> At \( (0, 4) \), \( \frac{dW}{dt} = \frac{1}{4}(20 - 4) = 4 \). Thus:</p><p>\[ W(2) \approx 4 + 4(2) = 12 \]</p><p><strong>Step 2:</strong> At \( (2, 12) \), \( \frac{dW}{dt} = \frac{1}{4}(20 - 12) = 2 \). Thus:</p><p>\[ W(4) \approx 12 + 2(2) = 16 \]</p><p class='distractor'><em>Why other options fail:</em> A uses \(\Delta t = 1\) instead of \(\Delta t = 2\); B forgets to multiply the second slope by \(\Delta t = 2\); C uses a single tangent-line step of size \(\Delta t = 4\).</p>
+            </div>
+        </article>
+        <article class="question-card" id="q-13" data-q="13" data-answer="A">
+            <div class="q-meta">
+                <span class="q-num">Question 13</span>
+                <span class="q-tag">Logistic Growth • Above Carrying Capacity (BC)</span>
+            </div>
+            <p class="q-prompt">A wildlife reserve introduces a herd of elk whose population \( P(t) \) is modeled by \( \dfrac{dP}{dt} = 0.002P(150 - P) \) for \( t \ge 0 \). If the initial population is \( P(0) = 200 \), which of the following best describes the graph of \( P(t) \) for \( t > 0 \)?</p>
+            
+            <div class="choices-grid" role="group" aria-label="Answer choices for Question 13">
+                <button type="button" class="choice-btn" data-choice="A" onclick="handleChoice(this, 13)"><span class="choice-badge">A</span><span class="choice-text">\( P(t) \) is decreasing and concave up, with \( \lim\limits_{t \to \infty} P(t) = 150 \).</span></button><button type="button" class="choice-btn" data-choice="B" onclick="handleChoice(this, 13)"><span class="choice-badge">B</span><span class="choice-text">\( P(t) \) is decreasing and concave down, with \( \lim\limits_{t \to \infty} P(t) = 150 \).</span></button><button type="button" class="choice-btn" data-choice="C" onclick="handleChoice(this, 13)"><span class="choice-badge">C</span><span class="choice-text">\( P(t) \) is decreasing toward \( 0 \), with an inflection point at \( P = 75 \).</span></button><button type="button" class="choice-btn" data-choice="D" onclick="handleChoice(this, 13)"><span class="choice-badge">D</span><span class="choice-text">\( P(t) \) is increasing and concave down, with \( \lim\limits_{t \to \infty} P(t) = 200 \).</span></button>
+            </div>
+            <div class="feedback-line" id="fb-13" aria-live="polite"></div>
+            <div class="q-actions">
+                <button type="button" class="exp-toggle" id="btn-exp-13" onclick="toggleExplanation(13)">Show Explanation</button>
+            </div>
+            <div class="exp-panel hidden" id="exp-13">
+                <p><strong>Correct Answer: A</strong></p><p>Since \( P(0) = 200 > 150 \), we have \( 150 - P < 0 \) and \( P > 0 \), so \( \frac{dP}{dt} < 0 \). Thus \( P(t) \) strictly decreases toward the carrying capacity \( L = 150 \) without crossing it.</p><p>Differentiating with respect to \( t \):</p><p>\[ \frac{d^2P}{dt^2} = 0.002(150 - 2P)\frac{dP}{dt} \]</p><p>For \( P > 150 \), both \( (150 - 2P) < 0 \) and \( \frac{dP}{dt} < 0 \), so their product is positive: \( \frac{d^2P}{dt^2} > 0 \). Hence \( P(t) \) is decreasing and concave up, approaching \( 150 \).</p>
+            </div>
+        </article>
+        <article class="question-card" id="q-14" data-q="14" data-answer="B">
+            <div class="q-meta">
+                <span class="q-num">Question 14</span>
+                <span class="q-tag">Separation of Variables • Algebraic Rewrite</span>
+            </div>
+            <p class="q-prompt">Let \( y = f(x) \) be the particular solution to the differential equation \( \dfrac{dy}{dx} = e^{x - y} \) with initial condition \( f(0) = \ln 2 \). What is \( f(\ln 3) \)?</p>
+            
+            <div class="choices-grid" role="group" aria-label="Answer choices for Question 14">
+                <button type="button" class="choice-btn" data-choice="A" onclick="handleChoice(this, 14)"><span class="choice-badge">A</span><span class="choice-text">\( \ln 3 \)</span></button><button type="button" class="choice-btn" data-choice="B" onclick="handleChoice(this, 14)"><span class="choice-badge">B</span><span class="choice-text">\( \ln 4 \)</span></button><button type="button" class="choice-btn" data-choice="C" onclick="handleChoice(this, 14)"><span class="choice-badge">C</span><span class="choice-text">\( \ln 5 \)</span></button><button type="button" class="choice-btn" data-choice="D" onclick="handleChoice(this, 14)"><span class="choice-badge">D</span><span class="choice-text">\( 4 \)</span></button>
+            </div>
+            <div class="feedback-line" id="fb-14" aria-live="polite"></div>
+            <div class="q-actions">
+                <button type="button" class="exp-toggle" id="btn-exp-14" onclick="toggleExplanation(14)">Show Explanation</button>
+            </div>
+            <div class="exp-panel hidden" id="exp-14">
+                <p><strong>Correct Answer: B</strong></p><p>Rewrite \( e^{x - y} = \frac{e^x}{e^y} \) before separating variables:</p><p>\[ e^y\,dy = e^x\,dx \implies e^y = e^x + C \]</p><p>Apply \( f(0) = \ln 2 \): \( e^{\ln 2} = e^0 + C \implies 2 = 1 + C \implies C = 1 \).</p><p>Thus \( e^y = e^x + 1 \implies y = \ln(e^x + 1) \). Evaluating at \( x = \ln 3 \):</p><p>\[ f(\ln 3) = \ln(e^{\ln 3} + 1) = \ln(3 + 1) = \ln 4 \]</p><p class='distractor'><em>Why other options fail:</em> A sets \(C = 0\); C treats \(e^0\) as \(0\), yielding \(C = 2\); D forgets to take the natural logarithm when solving for \(y\).</p>
+            </div>
+        </article>
+    </section>
+    <section class="tier-section" aria-labelledby="tier-3">
+        <div class="tier-header tier-header-red">
+            <h2 id="tier-3">Part III: Abstract, Reverse & Conceptual (Questions 15–20)</h2>
+            <p>Roman numeral logic, concavity/error analysis, and reverse parameter solving.</p>
+        </div>
+        
+        <article class="question-card" id="q-15" data-q="15" data-answer="C">
+            <div class="q-meta">
+                <span class="q-num">Question 15</span>
+                <span class="q-tag">Roman Numeral • ODE Analysis</span>
+            </div>
+            <p class="q-prompt">Let \( y = f(x) \) be the particular solution to the differential equation \( \dfrac{dy}{dx} = (x - 1)y \) with initial condition \( f(0) = 2 \). Which of the following statements are true?</p>
+            <div class="statements-box"><p><strong>I.</strong> \( f \) has a relative minimum at \( x = 1 \).</p><p><strong>II.</strong> The graph of \( f \) is concave up at the point \( (0, 2) \).</p><p><strong>III.</strong> \( \lim\limits_{x \to \infty} f(x) = 0 \).</p></div>
+            <div class="choices-grid" role="group" aria-label="Answer choices for Question 15">
+                <button type="button" class="choice-btn" data-choice="A" onclick="handleChoice(this, 15)"><span class="choice-badge">A</span><span class="choice-text">I only</span></button><button type="button" class="choice-btn" data-choice="B" onclick="handleChoice(this, 15)"><span class="choice-badge">B</span><span class="choice-text">II only</span></button><button type="button" class="choice-btn" data-choice="C" onclick="handleChoice(this, 15)"><span class="choice-badge">C</span><span class="choice-text">I and II only</span></button><button type="button" class="choice-btn" data-choice="D" onclick="handleChoice(this, 15)"><span class="choice-badge">D</span><span class="choice-text">I, II, and III</span></button>
+            </div>
+            <div class="feedback-line" id="fb-15" aria-live="polite"></div>
+            <div class="q-actions">
+                <button type="button" class="exp-toggle" id="btn-exp-15" onclick="toggleExplanation(15)">Show Explanation</button>
+            </div>
+            <div class="exp-panel hidden" id="exp-15">
+                <p><strong>Correct Answer: C</strong></p><p>Separating variables gives \( \frac{1}{y}\,dy = (x - 1)\,dx \implies y = 2e^{\frac{x^2}{2} - x} \), which is strictly positive for all real \( x \).</p><p><strong>I is true:</strong> Since \( y > 0 \), \( \frac{dy}{dx} = (x - 1)y \) equals \( 0 \) at \( x = 1 \) and changes sign from negative (\(x < 1\)) to positive (\(x > 1\)), so \( f \) has a relative minimum at \( x = 1 \).</p><p><strong>II is true:</strong> By the Product Rule, \( \frac{d^2y}{dx^2} = 1\cdot y + (x - 1)\frac{dy}{dx} = y\bigl(1 + (x - 1)^2\bigr) \). At \( (0, 2) \), \( \frac{d^2y}{dx^2} = 2(1 + 1) = 4 > 0 \), so \( f \) is concave up.</p><p><strong>III is false:</strong> As \( x \to \infty \), \( \frac{x^2}{2} - x \to \infty \), so \( \lim_{x \to \infty} f(x) = \infty \).</p>
+            </div>
+        </article>
+        <article class="question-card" id="q-16" data-q="16" data-answer="D">
+            <div class="q-meta">
+                <span class="q-num">Question 16</span>
+                <span class="q-tag">Parameter Solving • Euler's Method (BC)</span>
+            </div>
+            <p class="q-prompt">Let \( y = f(x) \) be the solution to the differential equation \( \dfrac{dy}{dx} = 2x + ky \), where \( k > 0 \) is a constant, with initial condition \( f(0) = 2 \). Using Euler's method starting at \( x = 0 \) with two steps of size \( \Delta x = \dfrac{1}{2} \), the resulting approximation for \( f(1) \) is \( 5 \). What is the value of \( k \)?</p>
+            
+            <div class="choices-grid" role="group" aria-label="Answer choices for Question 16">
+                <button type="button" class="choice-btn" data-choice="A" onclick="handleChoice(this, 16)"><span class="choice-badge">A</span><span class="choice-text">\( \dfrac{3}{2} \)</span></button><button type="button" class="choice-btn" data-choice="B" onclick="handleChoice(this, 16)"><span class="choice-badge">B</span><span class="choice-text">\( 2 \)</span></button><button type="button" class="choice-btn" data-choice="C" onclick="handleChoice(this, 16)"><span class="choice-badge">C</span><span class="choice-text">\( 5 \)</span></button><button type="button" class="choice-btn" data-choice="D" onclick="handleChoice(this, 16)"><span class="choice-badge">D</span><span class="choice-text">\( 1 \)</span></button>
+            </div>
+            <div class="feedback-line" id="fb-16" aria-live="polite"></div>
+            <div class="q-actions">
+                <button type="button" class="exp-toggle" id="btn-exp-16" onclick="toggleExplanation(16)">Show Explanation</button>
+            </div>
+            <div class="exp-panel hidden" id="exp-16">
+                <p><strong>Correct Answer: D</strong></p><p>Execute Euler's method symbolically in terms of \( k \) with \( \Delta x = \frac{1}{2} \):</p><p><strong>Step 1:</strong> At \( (0, 2) \), \( m_0 = 2(0) + k(2) = 2k \), so \( y_1 = 2 + (2k)\!\left(\frac{1}{2}\right) = 2 + k \) at \( x_1 = \frac{1}{2} \).</p><p><strong>Step 2:</strong> At \( \left(\frac{1}{2}, 2 + k\right) \), \( m_1 = 2\!\left(\frac{1}{2}\right) + k(2 + k) = k^2 + 2k + 1 \). Thus:</p><p>\[ y_2 = (2 + k) + \frac{1}{2}(k^2 + 2k + 1) = \frac{1}{2}k^2 + 2k + \frac{5}{2} \]</p><p>Set \( y_2 = 5 \) and multiply by \( 2 \):</p><p>\[ k^2 + 4k + 5 = 10 \implies k^2 + 4k - 5 = 0 \implies (k + 5)(k - 1) = 0 \]</p><p>Because \( k > 0 \), the unique solution is \( k = 1 \).</p>
+            </div>
+        </article>
+        <article class="question-card" id="q-17" data-q="17" data-answer="A">
+            <div class="q-meta">
+                <span class="q-num">Question 17</span>
+                <span class="q-tag">Conceptual • Euler's Method Error (BC)</span>
+            </div>
+            <p class="q-prompt">Let \( y = f(x) \) be the particular solution to the differential equation \( \dfrac{dy}{dx} = x^2 + y \) with initial condition \( f(0) = 1 \). Euler's method starting at \( x = 0 \) with step size \( \Delta x = \dfrac{1}{2} \) is used to approximate \( f(1) \). Which of the following statements about this approximation is true?</p>
+            
+            <div class="choices-grid" role="group" aria-label="Answer choices for Question 17">
+                <button type="button" class="choice-btn" data-choice="A" onclick="handleChoice(this, 17)"><span class="choice-badge">A</span><span class="choice-text">It is an underestimate of \( f(1) \) because the graph of \( f \) is concave up on \( [0, 1] \).</span></button><button type="button" class="choice-btn" data-choice="B" onclick="handleChoice(this, 17)"><span class="choice-badge">B</span><span class="choice-text">It is an overestimate of \( f(1) \) because the graph of \( f \) is concave down on \( [0, 1] \).</span></button><button type="button" class="choice-btn" data-choice="C" onclick="handleChoice(this, 17)"><span class="choice-badge">C</span><span class="choice-text">It is an underestimate of \( f(1) \) because \( f \) is increasing on \( [0, 1] \).</span></button><button type="button" class="choice-btn" data-choice="D" onclick="handleChoice(this, 17)"><span class="choice-badge">D</span><span class="choice-text">It is an overestimate of \( f(1) \) because \( f \) is increasing on \( [0, 1] \).</span></button>
+            </div>
+            <div class="feedback-line" id="fb-17" aria-live="polite"></div>
+            <div class="q-actions">
+                <button type="button" class="exp-toggle" id="btn-exp-17" onclick="toggleExplanation(17)">Show Explanation</button>
+            </div>
+            <div class="exp-panel hidden" id="exp-17">
+                <p><strong>Correct Answer: A</strong></p><p>Starting from \( f(0) = 1 > 0 \), \( \frac{dy}{dx} = x^2 + y > 0 \) whenever \( y > 0 \), so \( y = f(x) \ge 1 > 0 \) for all \( x \in [0, 1] \).</p><p>Differentiate implicitly to determine concavity:</p><p>\[ \frac{d^2y}{dx^2} = 2x + \frac{dy}{dx} = 2x + x^2 + y \]</p><p>On \( [0, 1] \), \( 2x \ge 0 \), \( x^2 \ge 0 \), and \( y \ge 1 \), so \( \frac{d^2y}{dx^2} > 0 \) throughout \( [0, 1] \). Because \( f \) is concave up, every tangent-line step lies below the true solution curve, making the Euler approximation an <strong>underestimate</strong>.</p><p class='distractor'><em>Why other options fail:</em> C and D cite monotonicity (increasing), which does not determine whether tangent-line/Euler approximations overestimate or underestimate.</p>
+            </div>
+        </article>
+        <article class="question-card" id="q-18" data-q="18" data-answer="C">
+            <div class="q-meta">
+                <span class="q-num">Question 18</span>
+                <span class="q-tag">Parameter Solving • Logistic Growth (BC)</span>
+            </div>
+            <p class="q-prompt">A population \( P(t) \) satisfies the logistic differential equation \( \dfrac{dP}{dt} = kP(M - P) \), where \( k \) and \( M \) are positive constants. The population is growing most rapidly when \( P = 40 \), and at that instant \( \dfrac{dP}{dt} = 8 \). What is the value of \( k \)?</p>
+            
+            <div class="choices-grid" role="group" aria-label="Answer choices for Question 18">
+                <button type="button" class="choice-btn" data-choice="A" onclick="handleChoice(this, 18)"><span class="choice-badge">A</span><span class="choice-text">\( \dfrac{1}{100} \)</span></button><button type="button" class="choice-btn" data-choice="B" onclick="handleChoice(this, 18)"><span class="choice-badge">B</span><span class="choice-text">\( \dfrac{1}{400} \)</span></button><button type="button" class="choice-btn" data-choice="C" onclick="handleChoice(this, 18)"><span class="choice-badge">C</span><span class="choice-text">\( \dfrac{1}{200} \)</span></button><button type="button" class="choice-btn" data-choice="D" onclick="handleChoice(this, 18)"><span class="choice-badge">D</span><span class="choice-text">\( \dfrac{1}{5} \)</span></button>
+            </div>
+            <div class="feedback-line" id="fb-18" aria-live="polite"></div>
+            <div class="q-actions">
+                <button type="button" class="exp-toggle" id="btn-exp-18" onclick="toggleExplanation(18)">Show Explanation</button>
+            </div>
+            <div class="exp-panel hidden" id="exp-18">
+                <p><strong>Correct Answer: C</strong></p><p>In the logistic equation \( \frac{dP}{dt} = kP(M - P) \), the carrying capacity is \( M \), and maximum growth occurs at \( P = \frac{M}{2} \).</p><p>Since maximum growth occurs at \( P = 40 \), we have \( \frac{M}{2} = 40 \implies M = 80 \).</p><p>Substitute \( P = 40 \), \( M = 80 \), and \( \frac{dP}{dt} = 8 \) into the differential equation:</p><p>\[ 8 = k(40)(80 - 40) = 1600k \implies k = \frac{8}{1600} = \frac{1}{200} \]</p><p class='distractor'><em>Why other options fail:</em> A makes a factor-of-2 error in \(M\); D computes \(8/40\) without the \((M - P)\) factor.</p>
+            </div>
+        </article>
+        <article class="question-card" id="q-19" data-q="19" data-answer="B">
+            <div class="q-meta">
+                <span class="q-num">Question 19</span>
+                <span class="q-tag">Roman Numeral • Logistic Growth (BC)</span>
+            </div>
+            <p class="q-prompt">Let \( P(t) \) be the solution to the logistic differential equation \( \dfrac{dP}{dt} = 3P - \dfrac{P^2}{100} \) with initial condition \( P(0) = 50 \). Which of the following statements are true?</p>
+            <div class="statements-box"><p><strong>I.</strong> \( \lim\limits_{t \to \infty} P(t) = 300 \).</p><p><strong>II.</strong> \( \dfrac{d^2P}{dt^2} > 0 \) at the instant when \( P = 100 \).</p><p><strong>III.</strong> The growth rate \( \dfrac{dP}{dt} \) is increasing for all \( t > 0 \).</p></div>
+            <div class="choices-grid" role="group" aria-label="Answer choices for Question 19">
+                <button type="button" class="choice-btn" data-choice="A" onclick="handleChoice(this, 19)"><span class="choice-badge">A</span><span class="choice-text">I only</span></button><button type="button" class="choice-btn" data-choice="B" onclick="handleChoice(this, 19)"><span class="choice-badge">B</span><span class="choice-text">I and II only</span></button><button type="button" class="choice-btn" data-choice="C" onclick="handleChoice(this, 19)"><span class="choice-badge">C</span><span class="choice-text">II and III only</span></button><button type="button" class="choice-btn" data-choice="D" onclick="handleChoice(this, 19)"><span class="choice-badge">D</span><span class="choice-text">I, II, and III</span></button>
+            </div>
+            <div class="feedback-line" id="fb-19" aria-live="polite"></div>
+            <div class="q-actions">
+                <button type="button" class="exp-toggle" id="btn-exp-19" onclick="toggleExplanation(19)">Show Explanation</button>
+            </div>
+            <div class="exp-panel hidden" id="exp-19">
+                <p><strong>Correct Answer: B</strong></p><p>Factor the differential equation into standard logistic form:</p><p>\[ \frac{dP}{dt} = 3P\!\left(1 - \frac{P}{300}\right) \]</p><p>The carrying capacity is \( L = 300 \), and the inflection point occurs at \( P = \frac{L}{2} = 150 \).</p><p><strong>I is true:</strong> Because \( 0 < P(0) < 300 \), \( \lim_{t \to \infty} P(t) = 300 \).</p><p><strong>II is true:</strong> For \( 0 < P < 150 \), the logistic curve is concave up, so \( \frac{d^2P}{dt^2} > 0 \) when \( P = 100 \).</p><p><strong>III is false:</strong> Once \( P \) passes \( 150 \), \( \frac{d^2P}{dt^2} < 0 \), meaning the growth rate \( \frac{dP}{dt} \) decreases toward \( 0 \).</p>
+            </div>
+        </article>
+        <article class="question-card" id="q-20" data-q="20" data-answer="D">
+            <div class="q-meta">
+                <span class="q-num">Question 20</span>
+                <span class="q-tag">Parameter Solving • Verify Solutions</span>
+            </div>
+            <p class="q-prompt">For what value of the constant \( a \) is the function \( y = x^2 + ax + 1 \) a solution to the differential equation \( x\dfrac{dy}{dx} - 2y = 3x - 2 \)?</p>
+            
+            <div class="choices-grid" role="group" aria-label="Answer choices for Question 20">
+                <button type="button" class="choice-btn" data-choice="A" onclick="handleChoice(this, 20)"><span class="choice-badge">A</span><span class="choice-text">\( 3 \)</span></button><button type="button" class="choice-btn" data-choice="B" onclick="handleChoice(this, 20)"><span class="choice-badge">B</span><span class="choice-text">\( -1 \)</span></button><button type="button" class="choice-btn" data-choice="C" onclick="handleChoice(this, 20)"><span class="choice-badge">C</span><span class="choice-text">\( 1 \)</span></button><button type="button" class="choice-btn" data-choice="D" onclick="handleChoice(this, 20)"><span class="choice-badge">D</span><span class="choice-text">\( -3 \)</span></button>
+            </div>
+            <div class="feedback-line" id="fb-20" aria-live="polite"></div>
+            <div class="q-actions">
+                <button type="button" class="exp-toggle" id="btn-exp-20" onclick="toggleExplanation(20)">Show Explanation</button>
+            </div>
+            <div class="exp-panel hidden" id="exp-20">
+                <p><strong>Correct Answer: D</strong></p><p>Differentiate \( y = x^2 + ax + 1 \) to obtain \( \frac{dy}{dx} = 2x + a \), and substitute both into the left-hand side of the differential equation:</p><p>\[ x(2x + a) - 2(x^2 + ax + 1) = 2x^2 + ax - 2x^2 - 2ax - 2 = -ax - 2 \]</p><p>Equate this expression to the right-hand side \( 3x - 2 \) for all \( x \):</p><p>\[ -ax - 2 = 3x - 2 \implies -a = 3 \implies a = -3 \]</p><p class='distractor'><em>Why other options fail:</em> A drops the negative sign in \(-ax\); B forgets to distribute the factor of \(2\) to \(ax\) in \(-2y\).</p>
+            </div>
+        </article>
+    </section>
+</main>
+
+<footer>
+  <p><strong>AP Calculus BC — Unit 7 Interactive Quiz (No Calculator)</strong></p>
+  <p>These practice questions are AI-generated for study and classroom review. Students and teachers are encouraged to verify algebraic steps independently and flag any errors.</p>
+</footer>
+
+<script>
+  const TOTAL_QUESTIONS = 20;
+  const userAnswers = {};
+
+  // Render KaTeX strictly after full window load
+  window.addEventListener('load', function () {
+    if (typeof renderMathInElement === 'function') {
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false },
+          { left: "\\(", right: "\\)", display: false },
+          { left: "\\[", right: "\\]", display: true }
+        ],
+        throwOnError: false
+      });
+    }
+  });
+
+  function updateScoreboard() {
+    let answered = 0;
+    let correct = 0;
+    for (let i = 1; i <= TOTAL_QUESTIONS; i++) {
+      if (userAnswers[i]) {
+        answered++;
+        if (userAnswers[i].isCorrect) correct++;
+      }
+    }
+    document.getElementById('scoreText').textContent = correct + ' / ' + TOTAL_QUESTIONS;
+    document.getElementById('answeredText').textContent = answered + ' / ' + TOTAL_QUESTIONS + ' answered';
+    document.getElementById('progressFill').style.width = ((answered / TOTAL_QUESTIONS) * 100) + '%';
+  }
+
+  function handleChoice(btn, qNum) {
+    if (userAnswers[qNum]) return; // Lock question after selection
+
+    const card = document.getElementById('q-' + qNum);
+    const correctLetter = card.dataset.answer;
+    const pickedLetter = btn.dataset.choice;
+    const isCorrect = pickedLetter === correctLetter;
+
+    userAnswers[qNum] = { picked: pickedLetter, isCorrect: isCorrect };
+
+    const buttons = card.querySelectorAll('.choice-btn');
+    buttons.forEach(b => {
+      b.disabled = true;
+      const letter = b.dataset.choice;
+      if (letter === correctLetter) {
+        b.classList.add('is-correct');
+      } else if (letter === pickedLetter && !isCorrect) {
+        b.classList.add('is-wrong');
+      } else {
+        b.classList.add('is-dim');
+      }
+    });
+
+    const fb = document.getElementById('fb-' + qNum);
+    if (isCorrect) {
+      fb.textContent = '✓ Correct!';
+      fb.className = 'feedback-line ok';
+    } else {
+      fb.textContent = '✗ Incorrect — the correct answer is ' + correctLetter + '.';
+      fb.className = 'feedback-line bad';
+    }
+
+    updateScoreboard();
+  }
+
+  function toggleExplanation(qNum) {
+    const panel = document.getElementById('exp-' + qNum);
+    const btn = document.getElementById('btn-exp-' + qNum);
+    const isHidden = panel.classList.contains('hidden');
+    panel.classList.toggle('hidden', !isHidden);
+    btn.textContent = isHidden ? 'Hide Explanation' : 'Show Explanation';
+    syncGlobalToggleLabel();
+  }
+
+  function syncGlobalToggleLabel() {
+    const panels = document.querySelectorAll('.exp-panel');
+    const anyHidden = Array.from(panels).some(p => p.classList.contains('hidden'));
+    document.getElementById('toggleAllBtn').textContent = anyHidden ? 'Show All Explanations' : 'Hide All Explanations';
+  }
+
+  function toggleAllExplanations() {
+    const panels = document.querySelectorAll('.exp-panel');
+    const anyHidden = Array.from(panels).some(p => p.classList.contains('hidden'));
+    panels.forEach((panel, idx) => {
+      const qNum = idx + 1;
+      panel.classList.toggle('hidden', !anyHidden);
+      const btn = document.getElementById('btn-exp-' + qNum);
+      if (btn) btn.textContent = anyHidden ? 'Hide Explanation' : 'Show Explanation';
+    });
+    syncGlobalToggleLabel();
+  }
+
+  function resetQuiz() {
+    for (let i = 1; i <= TOTAL_QUESTIONS; i++) {
+      delete userAnswers[i];
+      const card = document.getElementById('q-' + i);
+      card.querySelectorAll('.choice-btn').forEach(b => {
+        b.disabled = false;
+        b.classList.remove('is-correct', 'is-wrong', 'is-dim');
+      });
+      const fb = document.getElementById('fb-' + i);
+      fb.textContent = '';
+      fb.className = 'feedback-line';
+
+      const panel = document.getElementById('exp-' + i);
+      panel.classList.add('hidden');
+      const btn = document.getElementById('btn-exp-' + i);
+      if (btn) btn.textContent = 'Show Explanation';
+    }
+    updateScoreboard();
+    syncGlobalToggleLabel();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AP Calculus AB — Unit 5 Open-Response Worksheet</title>
+
+<!-- KaTeX Synchronous Loading (NO defer, NO SRI) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --sgs-red: #C8102E;
+    --sgs-red-dark: #A30C24;
+    --sgs-red-light: #FDF2F4;
+    --sgs-red-border: #F3C2CB;
+    --sgs-black: #2C2A29;
+    --sgs-gray: #57534E;
+    --sgs-bg: #FAF9F8;
+    --card-bg: #FFFFFF;
+    --line: #E7E5E4;
+    --line-strong: #D6D3D1;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--sgs-bg);
+    color: var(--sgs-black);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header */
+  header {
+    background: var(--sgs-black);
+    color: #FFFFFF;
+    border-bottom: 4px solid var(--sgs-red);
+  }
+  .header-inner {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 26px 20px;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #D6D3D1;
+    margin-bottom: 10px;
+  }
+  .badge-red {
+    background: var(--sgs-red);
+    color: #FFFFFF;
+    padding: 3px 9px;
+    border-radius: 5px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: clamp(1.45rem, 3vw, 1.95rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+  }
+  header p {
+    margin: 8px 0 0;
+    color: #D6D3D1;
+    font-size: 0.94rem;
+    max-width: 700px;
+  }
+
+  /* Name / Date Line (visible in print) */
+  .student-info {
+    display: none;
+  }
+
+  /* Sticky Control Bar */
+  .sticky-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 2px 8px rgba(44, 42, 41, 0.05);
+  }
+  .sticky-inner {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ctrl-btn {
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.83rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    border: 1.5px solid transparent;
+  }
+  .ctrl-red {
+    background: var(--sgs-red);
+    color: #FFFFFF;
+  }
+  .ctrl-red:hover { background: var(--sgs-red-dark); }
+  .ctrl-dark {
+    background: var(--sgs-black);
+    color: #FFFFFF;
+  }
+  .ctrl-dark:hover { background: #44403C; }
+  .ctrl-outline {
+    background: #FFFFFF;
+    color: var(--sgs-red);
+    border-color: var(--sgs-red);
+  }
+  .ctrl-outline:hover {
+    background: var(--sgs-red-light);
+  }
+
+  /* Main Layout */
+  main {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 28px 20px 44px;
+  }
+  .tier-section {
+    margin-bottom: 42px;
+  }
+  .tier-header {
+    padding-left: 14px;
+    margin-bottom: 20px;
+  }
+  .tier-red { border-left: 4px solid var(--sgs-red); }
+  .tier-black { border-left: 4px solid var(--sgs-black); }
+  .tier-header h2 {
+    margin: 0;
+    font-size: 1.24rem;
+    font-weight: 800;
+    color: var(--sgs-black);
+  }
+  .tier-header p {
+    margin: 4px 0 0;
+    font-size: 0.88rem;
+    color: var(--sgs-gray);
+  }
+
+  /* Question Cards */
+  .question-card {
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(44, 42, 41, 0.04);
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  @media (max-width: 600px) {
+    .question-card { padding: 18px 16px; }
+  }
+  .q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .q-num {
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--sgs-red);
+  }
+  .q-tag {
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #F5F5F4;
+    border: 1px solid var(--line);
+    color: var(--sgs-black);
+  }
+  .q-prompt {
+    margin: 0 0 14px;
+    font-size: 1.02rem;
+    color: var(--sgs-black);
+    line-height: 1.62;
+  }
+
+  /* Diagrams, Tables, Statements */
+  .diagram-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 12px 0 16px;
+  }
+  .graph-svg {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    margin: 10px 0 16px;
+  }
+  .data-table {
+    width: 100%;
+    max-width: 460px;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    background: #FFFFFF;
+  }
+  .data-table th, .data-table td {
+    border: 1px solid var(--line-strong);
+    padding: 8px 12px;
+    text-align: center;
+  }
+  .data-table th {
+    background: var(--sgs-black);
+    color: #FFFFFF;
+    font-weight: 700;
+  }
+  .data-table td:first-child {
+    background: #F5F5F4;
+    font-weight: 700;
+  }
+  .statements-box {
+    background: var(--sgs-bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 0 0 16px;
+    font-size: 0.96rem;
+  }
+  .statements-box p { margin: 6px 0; }
+  .statements-box p:first-child { margin-top: 0; }
+  .statements-box p:last-child { margin-bottom: 0; }
+
+  /* Print-Friendly Written Workspace */
+  .workspace {
+    border: 1.5px dashed #D6D3D1;
+    border-radius: 10px;
+    background: #FFFEFE;
+    padding: 10px 14px;
+    margin: 10px 0 12px;
+    position: relative;
+  }
+  .ws-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #A8A29E;
+  }
+
+  /* Solution Toggle & Panel */
+  .q-actions {
+    margin-top: 6px;
+  }
+  .sol-toggle {
+    background: none;
+    border: none;
+    padding: 4px 0;
+    font-family: inherit;
+    font-size: 0.87rem;
+    font-weight: 700;
+    color: var(--sgs-red);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+  .sol-toggle:hover { color: var(--sgs-red-dark); }
+
+  .solution-panel {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: var(--sgs-red-light);
+    border-left: 4px solid var(--sgs-red);
+    font-size: 0.91rem;
+    color: var(--sgs-black);
+  }
+  .solution-panel p { margin: 0 0 8px; }
+  .solution-panel p:last-child { margin-bottom: 0; }
+  .solution-panel ul { margin: 4px 0 10px; padding-left: 20px; }
+  .solution-panel li { margin-bottom: 3px; }
+  .final-ans {
+    margin-top: 10px !important;
+    padding: 8px 12px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--sgs-red);
+    border-radius: 8px;
+    font-weight: 700;
+    color: var(--sgs-black);
+  }
+  .hidden { display: none !important; }
+
+  /* Footer */
+  footer {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 20px 20px 44px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--sgs-gray);
+    line-height: 1.55;
+  }
+  footer strong { color: var(--sgs-black); }
+
+  /* Print Styles */
+  @media print {
+    @page { margin: 0.55in; }
+
+    body {
+      background: #FFFFFF !important;
+      color: #2C2A29 !important;
+      font-size: 10.5pt;
+    }
+    .no-print { display: none !important; }
+    header {
+      background: #2C2A29 !important;
+      color: #FFFFFF !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .student-info {
+      display: flex !important;
+      justify-content: space-between;
+      gap: 24px;
+      max-width: 880px;
+      margin: 14px auto 4px;
+      padding: 0 20px;
+      font-size: 10pt;
+      font-weight: 600;
+      color: #2C2A29;
+    }
+    .student-info span {
+      flex: 1;
+      border-bottom: 1px solid #57534E;
+      padding-bottom: 3px;
+    }
+    .question-card {
+      box-shadow: none !important;
+      border: 1px solid #D6D3D1 !important;
+      margin-bottom: 14px !important;
+      padding: 14px 16px !important;
+    }
+
+    /* Print Worksheet Mode: hide solutions, preserve generous workspace */
+    body.print-worksheet .solution-panel {
+      display: none !important;
+    }
+    body.print-worksheet .workspace {
+      display: block !important;
+      border: 1px solid #D6D3D1 !important;
+      background: #FFFFFF !important;
+    }
+
+    /* Print Solutions Mode: show all solutions, hide blank workspace boxes */
+    body.print-solutions .solution-panel {
+      display: block !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    body.print-solutions .workspace {
+      display: none !important;
+    }
+  }
+</style>
+</head>
+<body class="print-worksheet">
+
+<header>
+  <div class="header-inner">
+    <div class="badges">
+      <span class="badge-red">AP Calculus AB</span>
+      <span>Unit 5: Analytical Applications of Differentiation</span>
+      <span>•</span>
+      <span>Section I, Part A (No Calculator)</span>
+    </div>
+    <h1>Unit 5 Open-Response Practice Worksheet</h1>
+    <p>20 written-response questions covering MVT, EVT, First &amp; Second Derivative Tests, connecting \( f \) with graphs of \( f' \) and \( f'' \), and optimization. Show all steps and exact algebraic values.</p>
+  </div>
+</header>
+
+<div class="student-info">
+  <span>Name:</span>
+  <span>Date:</span>
+  <span>Period:</span>
+</div>
+
+<div class="sticky-bar no-print">
+  <div class="sticky-inner">
+    <div class="btn-group">
+      <button type="button" id="toggleAllBtn" class="ctrl-btn ctrl-red" onclick="toggleAllSolutions()">Show All Solutions</button>
+    </div>
+    <div class="btn-group">
+      <button type="button" class="ctrl-btn ctrl-dark" onclick="printWorksheet()">Print Worksheet</button>
+      <button type="button" class="ctrl-btn ctrl-outline" onclick="printSolutions()">Print Solutions</button>
+    </div>
+  </div>
+</div>
+
+<main>
+  
+    <section class="tier-section" aria-labelledby="tier-1">
+        <div class="tier-header tier-red">
+            <h2 id="tier-1">Part I: Direct Application (Questions 1–7)</h2>
+            <p>Direct execution of MVT, EVT, First and Second Derivative Tests, derivative graph reading, and foundational optimization.</p>
+        </div>
+        
+        <article class="question-card" id="q-1">
+            <div class="q-meta">
+                <span class="q-num">Question 1</span>
+                <span class="q-tag">Mean Value Theorem (MVT)</span>
+            </div>
+            <p class="q-prompt">Consider the function \( f(x) = x^3 - 3x + 2 \) on the closed interval \( [0, 3] \). Verify that the Mean Value Theorem applies, and find all exact values of \( c \in (0, 3) \) guaranteed by the theorem.</p>
+            
+            <div class="workspace" style="min-height:120px;" aria-label="Workspace for Question 1">
+                <span class="ws-label">Work &amp; Final Answer</span>
+            </div>
+            <div class="q-actions no-print">
+                <button type="button" class="sol-toggle" id="btn-sol-1" onclick="toggleSolution(1)">Show Solution</button>
+            </div>
+            <div class="solution-panel hidden" id="sol-1">
+                <p>Because \( f \) is a polynomial, it is continuous on \( [0, 3] \) and differentiable on \( (0, 3) \), so the Mean Value Theorem applies.</p><p>Compute the average rate of change on \( [0, 3] \):</p><p>\[ \frac{f(3) - f(0)}{3 - 0} = \frac{(27 - 9 + 2) - 2}{3} = \frac{18}{3} = 6 \]</p><p>Set \( f'(c) = 6 \), where \( f'(x) = 3x^2 - 3 \):</p><p>\[ 3c^2 - 3 = 6 \implies 3c^2 = 9 \implies c^2 = 3 \implies c = \pm\sqrt{3} \]</p><p>Since only \( \sqrt{3} \) lies in \( (0, 3) \), the guaranteed value is:</p><p class='final-ans'>Final Answer: \( c = \sqrt{3} \)</p>
+            </div>
+        </article>
+        <article class="question-card" id="q-2">
+            <div class="q-meta">
+                <span class="q-num">Question 2</span>
+                <span class="q-tag">Extreme Value Theorem (EVT)</span>
+            </div>
+            <p class="q-prompt">Find the absolute maximum and absolute minimum values of \( f(x) = x^3 - 6x^2 + 9x + 1 \) on the closed interval \( [0, 5] \), and state the \( x \)-value(s) at which each occurs.</p>
+            
+            <div class="workspace" style="min-height:135px;" aria-label="Workspace for Question 2">
+                <span class="ws-label">Work &amp; Final Answer</span>
+            </div>
+            <div class="q-actions no-print">
+                <button type="button" class="sol-toggle" id="btn-sol-2" onclick="toggleSolution(2)">Show Solution</button>
+            </div>
+            <div class="solution-panel hidden" id="sol-2">
+                <p>Since \( f \) is continuous on \( [0, 5] \), the Extreme Value Theorem guarantees an absolute maximum and minimum at critical points or endpoints.</p><p>Find critical numbers: \( f'(x) = 3x^2 - 12x + 9 = 3(x - 1)(x - 3) = 0 \implies x = 1,\, 3 \) (both in \( [0, 5] \)).</p><p>Evaluate \( f \) at all candidates:</p><p>\[ f(0) = 1, \quad f(1) = 5, \quad f(3) = 1, \quad f(5) = 125 - 150 + 45 + 1 = 21 \]</p><p class='final-ans'>Final Answer: Absolute maximum value is \( 21 \) (at \( x = 5 \)); absolute minimum value is \( 1 \) (at \( x = 0 \) and \( x = 3 \)).</p>
+            </div>
+        </article>
+        <article class="question-card" id="q-3">
+            <div class="q-meta">
+                <span class="q-num">Question 3</span>
+                <span class="q-tag">First Derivative Test</span>
+            </div>
+            <p class="q-prompt">Let \( f(x) = x^4 - 4x^3 + 5 \). Find the open intervals on which \( f \) is increasing and decreasing, and identify the \( x \)-coordinate(s) of all relative extrema. Explain why any remaining critical number is not a relative extremum.</p>
+            
+            <div class="workspace" style="min-height:140px;" aria-label="Workspace for Question 3">
+                <span class="ws-label">Work &amp; Final Answer</span>
+            </div>
+            <div class="q-actions no-print">
+                <button type="button" class="sol-toggle" id="btn-sol-3" onclick="toggleSolution(3)">Show Solution</button>
+            </div>
+            <div class="solution-panel hidden" id="sol-3">
+                <p>Differentiate and factor:</p><p>\[ f'(x) = 4x^3 - 12x^2 = 4x^2(x - 3) \]</p><p>The critical numbers are \( x = 0 \) and \( x = 3 \). Testing the sign of \( f'(x) \):</p><ul><li>On \( (-\infty, 0) \): \( 4x^2 > 0 \) and \( x - 3 < 0 \implies f'(x) < 0 \).</li><li>On \( (0, 3) \): \( 4x^2 > 0 \) and \( x - 3 < 0 \implies f'(x) < 0 \).</li><li>On \( (3, \infty) \): \( 4x^2 > 0 \) and \( x - 3 > 0 \implies f'(x) > 0 \).</li></ul><p>At \( x = 3 \), \( f' \) changes from negative to positive (relative minimum). At \( x = 0 \), \( f' \) does not change sign (negative on both sides), so \( x = 0 \) is neither a relative maximum nor a relative minimum.</p><p class='final-ans'>Final Answer: Decreasing on \( (-\infty, 3) \) (or \( (-\infty, 0) \) and \( (0, 3) \)); increasing on \( (3, \infty) \); relative minimum at \( x = 3 \); no relative maximum.</p>
+            </div>
+        </article>
+        <article class="question-card" id="q-4">
+            <div class="q-meta">
+                <span class="q-num">Question 4</span>
+                <span class="q-tag">Concavity & Inflection Points</span>
+            </div>
+            <p class="q-prompt">Let \( f(x) = x^4 - 6x^2 + 2x - 1 \). Determine the open intervals on which the graph of \( f \) is concave up and concave down, and state the \( x \)-coordinates of all points of inflection.</p>
+            
+            <div class="workspace" style="min-height:130px;" aria-label="Workspace for Question 4">
+                <span class="ws-label">Work &amp; Final Answer</span>
+            </div>
+            <div class="q-actions no-print">
+                <button type="button" class="sol-toggle" id="btn-sol-4" onclick="toggleSolution(4)">Show Solution</button>
+            </div>
+            <div class="solution-panel hidden" id="sol-4">
+                <p>Compute the first and second derivatives:</p><p>\[ f'(x) = 4x^3 - 12x + 2, \qquad f''(x) = 12x^2 - 12 = 12(x - 1)(x + 1) \]</p><p>The zeros of \( f'' \) are \( x = -1 \) and \( x = 1 \). Checking signs:</p><p>\( f''(x) > 0 \) on \( (-\infty, -1) \cup (1, \infty) \), and \( f''(x) < 0 \) on \( (-1, 1) \).</p><p>Because \( f'' \) changes sign at both \( x = -1 \) and \( x = 1 \), both are points of inflection.</p><p class='final-ans'>Final Answer: Concave up on \( (-\infty, -1) \) and \( (1, \infty) \); concave down on \( (-1, 1) \); points of inflection at \( x = -1 \) and \( x = 1 \).</p>
+            </div>
+        </article>
+        <article class="question-card" id="q-5">
+            <div class="q-meta">
+                <span class="q-num">Question 5</span>
+                <span class="q-tag">Second Derivative Test</span>
+            </div>
+            <p class="q-prompt">Let \( g(x) = 2x^3 - 3x^2 - 12x + 7 \). Find all critical numbers of \( g \), and use the Second Derivative Test to classify each as a relative maximum or relative minimum.</p>
+            
+            <div class="workspace" style="min-height:130px;" aria-label="Workspace for Question 5">
+                <span class="ws-label">Work &amp; Final Answer</span>
+            </div>
+            <div class="q-actions no-print">
+                <button type="button" class="sol-toggle" id="btn-sol-5" onclick="toggleSolution(5)">Show Solution</button>
+            </div>
+            <div class="solution-panel hidden" id="sol-5">
+                <p>Find the critical numbers:</p><p>\[ g'(x) = 6x^2 - 6x - 12 = 6(x - 2)(x + 1) = 0 \implies x = -1,\; x = 2 \]</p><p>Compute \( g''(x) = 12x - 6 \) and evaluate at each critical number:</p><p>\[ g''(-1) = 12(-1) - 6 = -18 < 0, \qquad g''(2) = 12(2) - 6 = 18 > 0 \]</p><p class='final-ans'>Final Answer: Relative maximum at \( x = -1 \); relative minimum at \( x = 2 \).</p>
+            </div>
+        </article>
+        <article class="question-card" id="q-6">
+            <div class="q-meta">
+                <span class="q-num">Question 6</span>
+                <span class="q-tag">Connecting f with Graph of f'</span>
+            </div>
+            <p class="q-prompt">The graph of \( f' \), the derivative of a twice-differentiable function \( f \), is shown below on the interval \( (-1.6, 3.4) \).<br>(a) Identify the \( x \)-coordinate(s) of all relative extrema of \( f \) and classify each.<br>(b) Identify the \( x \)-coordinate(s) of all points of inflection of the graph of \( f \). Justify your answers.</p>
+            <div class="diagram-wrap"><svg viewBox="0 0 320 210" class="graph-svg" role="img" aria-label="Graph of f prime passing through (-1,0), local maximum at (0,1), tangent touch at (2,0), and passing through (3,1)">
+<rect x="0" y="0" width="320" height="210" rx="10" fill="#FAF9F8" stroke="#E7E5E4" stroke-width="1"/>
+<line x1="42.6" y1="20" x2="42.6" y2="182" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="85.9" y1="20" x2="85.9" y2="182" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="172.3" y1="20" x2="172.3" y2="182" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="215.5" y1="20" x2="215.5" y2="182" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="258.8" y1="20" x2="258.8" y2="182" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="302.0" y1="20" x2="302.0" y2="182" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="34" y1="163.3" x2="302" y2="163.3" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="34" y1="132.2" x2="302" y2="132.2" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="34" y1="69.8" x2="302" y2="69.8" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="34" y1="38.7" x2="302" y2="38.7" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="34" y1="101.0" x2="302" y2="101.0" stroke="#2C2A29" stroke-width="1.5"/>
+<line x1="129.1" y1="20" x2="129.1" y2="182" stroke="#2C2A29" stroke-width="1.5"/>
+<text x="300" y="114.0" font-size="11" font-style="italic" font-weight="700" fill="#2C2A29" text-anchor="end">x</text>
+<text x="135.1" y="29" font-size="11" font-weight="700" fill="#C8102E">y = f '(x)</text>
+<line x1="42.6" y1="98.0" x2="42.6" y2="104.0" stroke="#2C2A29" stroke-width="1.1"/>
+<text x="42.6" y="201" font-size="10" fill="#57534E" text-anchor="middle">-2</text>
+<line x1="85.9" y1="98.0" x2="85.9" y2="104.0" stroke="#2C2A29" stroke-width="1.1"/>
+<text x="85.9" y="201" font-size="10" fill="#57534E" text-anchor="middle">-1</text>
+<line x1="172.3" y1="98.0" x2="172.3" y2="104.0" stroke="#2C2A29" stroke-width="1.1"/>
+<text x="172.3" y="201" font-size="10" fill="#57534E" text-anchor="middle">1</text>
+<line x1="215.5" y1="98.0" x2="215.5" y2="104.0" stroke="#2C2A29" stroke-width="1.1"/>
+<text x="215.5" y="201" font-size="10" fill="#57534E" text-anchor="middle">2</text>
+<line x1="258.8" y1="98.0" x2="258.8" y2="104.0" stroke="#2C2A29" stroke-width="1.1"/>
+<text x="258.8" y="201" font-size="10" fill="#57534E" text-anchor="middle">3</text>
+<line x1="302.0" y1="98.0" x2="302.0" y2="104.0" stroke="#2C2A29" stroke-width="1.1"/>
+<text x="302.0" y="201" font-size="10" fill="#57534E" text-anchor="middle">4</text>
+<line x1="126.1" y1="163.3" x2="132.1" y2="163.3" stroke="#2C2A29" stroke-width="1.1"/>
+<text x="27" y="166.8" font-size="10" fill="#57534E" text-anchor="end">-2</text>
+<line x1="126.1" y1="132.2" x2="132.1" y2="132.2" stroke="#2C2A29" stroke-width="1.1"/>
+<text x="27" y="135.7" font-size="10" fill="#57534E" text-anchor="end">-1</text>
+<line x1="126.1" y1="69.8" x2="132.1" y2="69.8" stroke="#2C2A29" stroke-width="1.1"/>
+<text x="27" y="73.3" font-size="10" fill="#57534E" text-anchor="end">1</text>
+<line x1="126.1" y1="38.7" x2="132.1" y2="38.7" stroke="#2C2A29" stroke-width="1.1"/>
+<text x="27" y="42.2" font-size="10" fill="#57534E" text-anchor="end">2</text>
+<path d="M 57.77 168.45 L 59.98 161.43 L 62.18 154.73 L 64.39 148.34 L 66.59 142.25 L 68.80 136.46 L 71.00 130.96 L 73.21 125.75 L 75.41 120.81 L 77.61 116.15 L 79.82 111.75 L 82.02 107.61 L 84.23 103.73 L 86.43 100.10 L 88.64 96.70 L 90.84 93.55 L 93.05 90.62 L 95.25 87.91 L 97.46 85.42 L 99.66 83.14 L 101.86 81.07 L 104.07 79.19 L 106.27 77.51 L 108.48 76.01 L 110.68 74.69 L 112.89 73.54 L 115.09 72.56 L 117.30 71.75 L 119.50 71.08 L 121.71 70.57 L 123.91 70.20 L 126.11 69.96 L 128.32 69.85 L 130.52 69.87 L 132.73 70.01 L 134.93 70.25 L 137.14 70.60 L 139.34 71.05 L 141.55 71.60 L 143.75 72.23 L 145.95 72.94 L 148.16 73.72 L 150.36 74.57 L 152.57 75.49 L 154.77 76.46 L 156.98 77.48 L 159.18 78.54 L 161.39 79.64 L 163.59 80.77 L 165.80 81.92 L 168.00 83.09 L 170.20 84.28 L 172.41 85.47 L 174.61 86.66 L 176.82 87.84 L 179.02 89.02 L 181.23 90.17 L 183.43 91.30 L 185.64 92.39 L 187.84 93.45 L 190.05 94.47 L 192.25 95.43 L 194.45 96.34 L 196.66 97.19 L 198.86 97.97 L 201.07 98.67 L 203.27 99.29 L 205.48 99.83 L 207.68 100.27 L 209.89 100.62 L 212.09 100.85 L 214.29 100.98 L 216.50 100.99 L 218.70 100.87 L 220.91 100.63 L 223.11 100.24 L 225.32 99.72 L 227.52 99.04 L 229.73 98.21 L 231.93 97.22 L 234.14 96.06 L 236.34 94.73 L 238.54 93.21 L 240.75 91.52 L 242.95 89.62 L 245.16 87.53 L 247.36 85.24 L 249.57 82.73 L 251.77 80.01 L 253.98 77.06 L 256.18 73.89 L 258.39 70.47 L 260.59 66.82 L 262.79 62.92 L 265.00 58.76 L 267.20 54.34 L 269.41 49.66 L 271.61 44.70 L 273.82 39.47 L 276.02 33.94 L 278.23 28.13" fill="none" stroke="#C8102E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="85.9" cy="101.0" r="3.4" fill="#2C2A29" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="129.1" cy="69.8" r="3.4" fill="#2C2A29" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="215.5" cy="101.0" r="3.4" fill="#2C2A29" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="258.8" cy="69.8" r="3.4" fill="#2C2A29" stroke="#FFFFFF" stroke-width="1"/>
+</svg></div>
+            <div class="workspace" style="min-height:135px;" aria-label="Workspace for Question 6">
+                <span class="ws-label">Work &amp; Final Answer</span>
+            </div>
+            <div class="q-actions no-print">
+                <button type="button" class="sol-toggle" id="btn-sol-6" onclick="toggleSolution(6)">Show Solution</button>
+            </div>
+            <div class="solution-panel hidden" id="sol-6">
+                <p><strong>(a) Relative extrema:</strong> \( f' \) equals \( 0 \) at \( x = -1 \) and \( x = 2 \). At \( x = -1 \), \( f' \) changes from negative to positive, so \( f \) has a relative minimum at \( x = -1 \). At \( x = 2 \), \( f' \) touches the \( x \)-axis and remains nonnegative on both sides (no sign change), so there is no relative extremum at \( x = 2 \).</p><p><strong>(b) Points of inflection:</strong> Points of inflection of \( f \) occur where \( f' \) changes from increasing to decreasing or decreasing to increasing (i.e., where \( f'' \) changes sign). From the graph, \( f' \) has a local maximum at \( x = 0 \) and a local minimum at \( x = 2 \).</p><p class='final-ans'>Final Answer: (a) Relative minimum at \( x = -1 \) (no relative maximum); (b) Points of inflection at \( x = 0 \) and \( x = 2 \).</p>
+            </div>
+        </article>
+        <article class="question-card" id="q-7">
+            <div class="q-meta">
+                <span class="q-num">Question 7</span>
+                <span class="q-tag">Optimization</span>
+            </div>
+            <p class="q-prompt">Find two positive real numbers \( x \) and \( y \) whose sum is \( 18 \) such that the product \( P = x^2 y \) is maximized. State both numbers, justify that your value gives a maximum, and state the maximum product.</p>
+            
+            <div class="workspace" style="min-height:140px;" aria-label="Workspace for Question 7">
+                <span class="ws-label">Work &amp; Final Answer</span>
+            </div>
+            <div class="q-actions no-print">
+                <button type="button" class="sol-toggle" id="btn-sol-7" onclick="toggleSolution(7)">Show Solution</button>
+            </div>
+            <div class="solution-panel hidden" id="sol-7">
+                <p>Since \( x + y = 18 \), write \( y = 18 - x \) for \( 0 < x < 18 \). Substitute into \( P \):</p><p>\[ P(x) = x^2(18 - x) = 18x^2 - x^3 \]</p><p>Differentiate and find the critical point in \( (0, 18) \):</p><p>\[ P'(x) = 36x - 3x^2 = 3x(12 - x) = 0 \implies x = 12 \]</p><p>Since \( P''(x) = 36 - 6x \), we have \( P''(12) = -36 < 0 \) (or \( P' \) changes from positive to negative at \( x = 12 \)), confirming an absolute maximum on \( (0, 18) \).</p><p>Then \( y = 18 - 12 = 6 \), and \( P = 12^2(6) = 864 \).</p><p class='final-ans'>Final Answer: \( x = 12 \), \( y = 6 \), and maximum product \( P = 864 \).</p>
+            </div>
+        </article>
+    </section>
+    <section class="tier-section" aria-labelledby="tier-2">
+        <div class="tier-header tier-black">
+            <h2 id="tier-2">Part II: Analytical & Contextual (Questions 8–14)</h2>
+            <p>Tabular theorem verification, transcendental functions, second-derivative graphs, and applied optimization.</p>
+        </div>
+        
+        <article class="question-card" id="q-8">
+            <div class="q-meta">
+                <span class="q-num">Question 8</span>
+                <span class="q-tag">MVT • Tabular Data</span>
+            </div>
+            <p class="q-prompt">The function \( f \) is twice-differentiable for all real numbers, with selected values given in the table below.<br>(a) Use the Mean Value Theorem to show there must be a value \( c \in (2, 5) \) such that \( f'(c) = 3 \).<br>(b) Explain why there must be at least one value \( r \in (0, 9) \) such that \( f'(r) = 0 \).</p>
+            <div class="table-wrap"><table class="data-table"><thead><tr><th>\( x \)</th><th>\( 0 \)</th><th>\( 2 \)</th><th>\( 5 \)</th><th>\( 9 \)</th></tr></thead><tbody><tr><td>\( f(x) \)</td><td>\( 2 \)</td><td>\( 1 \)</td><td>\( 10 \)</td><td>\( 2 \)</td></tr></tbody></table></div>
+            <div class="workspace" style="min-height:140px;" aria-label="Workspace for Question 8">
+                <span class="ws-label">Work &amp; Final Answer</span>
+            </div>
+            <div class="q-actions no-print">
+                <button type="button" class="sol-toggle" id="btn-sol-8" onclick="toggleSolution(8)">Show Solution</button>
+            </div>
+            <div class="solution-panel hidden" id="sol-8">
+                <p>Because \( f \) is differentiable everywhere, it is continuous on every closed interval and differentiable on every open interval.</p><p><strong>(a)</strong> On \( [2, 5] \), the average rate of change is \( \frac{f(5) - f(2)}{5 - 2} = \frac{10 - 1}{3} = 3 \). By the Mean Value Theorem, there exists \( c \in (2, 5) \) such that \( f'(c) = 3 \).</p><p><strong>(b)</strong> On \( [0, 9] \), \( \frac{f(9) - f(0)}{9 - 0} = \frac{2 - 2}{9} = 0 \). By the Mean Value Theorem (or Rolle's Theorem), there exists at least one \( r \in (0, 9) \) such that \( f'(r) = 0 \).</p><p class='final-ans'>Final Answer: Both follow directly from MVT using the average rates of change \( 3 \) on \( [2, 5] \) and \( 0 \) on \( [0, 9] \).</p>
+            </div>
+        </article>
+        <article class="question-card" id="q-9">
+            <div class="q-meta">
+                <span class="q-num">Question 9</span>
+                <span class="q-tag">EVT • Trigonometric Function</span>
+            </div>
+            <p class="q-prompt">Find the exact absolute maximum and absolute minimum values of \( f(x) = x - 2\sin x \) on the closed interval \( [0, \pi] \). Show all candidate evaluations.</p>
+            
+            <div class="workspace" style="min-height:140px;" aria-label="Workspace for Question 9">
+                <span class="ws-label">Work &amp; Final Answer</span>
+            </div>
+            <div class="q-actions no-print">
+                <button type="button" class="sol-toggle" id="btn-sol-9" onclick="toggleSolution(9)">Show Solution</button>
+            </div>
+            <div class="solution-panel hidden" id="sol-9">
+                <p>Differentiate: \( f'(x) = 1 - 2\cos x \). Set \( f'(x) = 0 \):</p><p>\[ \cos x = \frac{1}{2} \implies x = \frac{\pi}{3} \text{ on } [0, \pi] \]</p><p>Evaluate \( f \) at endpoints and the critical number:</p><p>\[ f(0) = 0, \qquad f\!\left(\frac{\pi}{3}\right) = \frac{\pi}{3} - 2\left(\frac{\sqrt{3}}{2}\right) = \frac{\pi}{3} - \sqrt{3}, \qquad f(\pi) = \pi - 0 = \pi \]</p><p>Since \( \frac{\pi}{3} \approx 1.05 < 1.73 \approx \sqrt{3} \), we have \( \frac{\pi}{3} - \sqrt{3} < 0 < \pi \).</p><p class='final-ans'>Final Answer: Absolute maximum value is \( \pi \) (at \( x = \pi \)); absolute minimum value is \( \frac{\pi}{3} - \sqrt{3} \) (at \( x = \frac{\pi}{3} \)).</p>
+            </div>
+        </article>
+        <article class="question-card" id="q-10">
+            <div class="q-meta">
+                <span class="q-num">Question 10</span>
+                <span class="q-tag">First Derivative Test • Exponential</span>
+            </div>
+            <p class="q-prompt">Let \( g(x) = x^2 e^{-x} \) for all real numbers \( x \). Determine the open intervals on which \( g \) is increasing and decreasing, and find the exact coordinates \( (x, y) \) of all relative extrema.</p>
+            
+            <div class="workspace" style="min-height:145px;" aria-label="Workspace for Question 10">
+                <span class="ws-label">Work &amp; Final Answer</span>
+            </div>
+            <div class="q-actions no-print">
+                <button type="button" class="sol-toggle" id="btn-sol-10" onclick="toggleSolution(10)">Show Solution</button>
+            </div>
+            <div class="solution-panel hidden" id="sol-10">
+                <p>Apply the Product Rule and Chain Rule:</p><p>\[ g'(x) = 2x e^{-x} + x^2(-e^{-x}) = x(2 - x)e^{-x} \]</p><p>Since \( e^{-x} > 0 \) for all \( x \), the sign of \( g'(x) \) matches the sign of \( x(2 - x) \), with critical numbers \( x = 0 \) and \( x = 2 \):</p><ul><li>\( g'(x) < 0 \) on \( (-\infty, 0) \) and \( (2, \infty) \) (decreasing).</li><li>\( g'(x) > 0 \) on \( (0, 2) \) (increasing).</li></ul><p>Evaluate \( g \) at each extremum: \( g(0) = 0 \) and \( g(2) = 4e^{-2} = \frac{4}{e^2} \).</p><p class='final-ans'>Final Answer: Increasing on \( (0, 2) \); decreasing on \( (-\infty, 0) \) and \( (2, \infty) \); relative minimum at \( (0, 0) \); relative maximum at \( \left(2, \frac{4}{e^2}\right) \).</p>
+            </div>
+        </article>
+        <article class="question-card" id="q-11">
+            <div class="q-meta">
+                <span class="q-num">Question 11</span>
+                <span class="q-tag">Concavity & Inflection • Logarithmic</span>
+            </div>
+            <p class="q-prompt">Let \( h(x) = \dfrac{\ln x}{x} \) for \( x > 0 \). Find the exact \( x \)-coordinate of the point of inflection of the graph of \( h \), and determine the open interval on which \( h \) is concave up.</p>
+            
+            <div class="workspace" style="min-height:145px;" aria-label="Workspace for Question 11">
+                <span class="ws-label">Work &amp; Final Answer</span>
+            </div>
+            <div class="q-actions no-print">
+                <button type="button" class="sol-toggle" id="btn-sol-11" onclick="toggleSolution(11)">Show Solution</button>
+            </div>
+            <div class="solution-panel hidden" id="sol-11">
+                <p>Apply the Quotient Rule to find \( h'(x) \) and \( h''(x) \):</p><p>\[ h'(x) = \frac{x\left(\frac{1}{x}\right) - (\ln x)(1)}{x^2} = \frac{1 - \ln x}{x^2} \]</p><p>\[ h''(x) = \frac{x^2\left(-\frac{1}{x}\right) - (1 - \ln x)(2x)}{x^4} = \frac{-x - 2x + 2x\ln x}{x^4} = \frac{2\ln x - 3}{x^3} \]</p><p>Since \( x^3 > 0 \) for \( x > 0 \), \( h''(x) = 0 \iff 2\ln x - 3 = 0 \iff \ln x = \frac{3}{2} \iff x = e^{3/2} \).</p><p>For \( 0 < x < e^{3/2} \), \( h''(x) < 0 \); for \( x > e^{3/2} \), \( h''(x) > 0 \).</p><p class='final-ans'>Final Answer: Point of inflection at \( x = e^{3/2} \); concave up on \( (e^{3/2}, \infty) \).</p>
+            </div>
+        </article>
+        <article class="question-card" id="q-12">
+            <div class="q-meta">
+                <span class="q-num">Question 12</span>
+                <span class="q-tag">Optimization • Contextual Geometry</span>
+            </div>
+            <p class="q-prompt">A farmer has \( 120\text{ meters} \) of fencing to enclose a rectangular pasture bordering a straight river (no fencing is needed along the river) and to divide the pasture into two equal rectangular pens using one internal fence parallel to the two side fences. Find the outer dimensions of the pasture that maximize total area, and state the maximum area with units.</p>
+            
+            <div class="workspace" style="min-height:150px;" aria-label="Workspace for Question 12">
+                <span class="ws-label">Work &amp; Final Answer</span>
+            </div>
+            <div class="q-actions no-print">
+                <button type="button" class="sol-toggle" id="btn-sol-12" onclick="toggleSolution(12)">Show Solution</button>
+            </div>
+            <div class="solution-panel hidden" id="sol-12">
+                <p>Let \( x \) be the length of each of the \( 3 \) fences perpendicular to the river, and \( y \) be the length parallel to the river. The fencing constraint is:</p><p>\[ 3x + y = 120 \implies y = 120 - 3x \quad (0 < x < 40) \]</p><p>Maximize the total area \( A(x) = xy = x(120 - 3x) = 120x - 3x^2 \):</p><p>\[ A'(x) = 120 - 6x = 0 \implies x = 20\text{ m} \]</p><p>Because \( A''(x) = -6 < 0 \) everywhere, \( x = 20 \) yields the absolute maximum. Then \( y = 120 - 3(20) = 60\text{ m} \), and \( A = 20 \cdot 60 = 1200\text{ m}^2 \).</p><p class='final-ans'>Final Answer: Dimensions \( 20\text{ m} \times 60\text{ m} \); maximum area \( 1200\text{ m}^2 \).</p>
+            </div>
+        </article>
+        <article class="question-card" id="q-13">
+            <div class="q-meta">
+                <span class="q-num">Question 13</span>
+                <span class="q-tag">Connecting f with Graph of f''</span>
+            </div>
+            <p class="q-prompt">The piecewise-linear graph of \( f'' \), the second derivative of a twice-differentiable function \( f \), is shown below on \( [-3, 4] \). Suppose it is also known that \( f'(-1) = 0 \) and \( f'(2) = 0 \).<br>(a) On what open interval(s) in \( (-3, 4) \) is the graph of \( f \) concave down?<br>(b) At what \( x \)-value(s) in \( (-3, 4) \) does \( f \) have a point of inflection?<br>(c) Classify the critical points \( x = 2 \) and \( x = -1 \) as a relative maximum, relative minimum, or neither, and justify each.</p>
+            <div class="diagram-wrap"><svg viewBox="0 0 320 210" class="graph-svg" role="img" aria-label="Piecewise linear graph of f double prime through (-3,2), (-1,0), (1,-2), (3,0), and (4,2)">
+<rect x="0" y="0" width="320" height="210" rx="10" fill="#FAF9F8" stroke="#E7E5E4" stroke-width="1"/>
+<line x1="50.8" y1="20" x2="50.8" y2="182" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="84.2" y1="20" x2="84.2" y2="182" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="117.8" y1="20" x2="117.8" y2="182" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="184.8" y1="20" x2="184.8" y2="182" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="218.2" y1="20" x2="218.2" y2="182" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="251.8" y1="20" x2="251.8" y2="182" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="285.2" y1="20" x2="285.2" y2="182" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="34" y1="163.3" x2="302" y2="163.3" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="34" y1="132.2" x2="302" y2="132.2" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="34" y1="69.8" x2="302" y2="69.8" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="34" y1="38.7" x2="302" y2="38.7" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="34" y1="101.0" x2="302" y2="101.0" stroke="#2C2A29" stroke-width="1.5"/>
+<line x1="151.2" y1="20" x2="151.2" y2="182" stroke="#2C2A29" stroke-width="1.5"/>
+<text x="300" y="114.0" font-size="11" font-style="italic" font-weight="700" fill="#2C2A29" text-anchor="end">x</text>
+<text x="157.2" y="29" font-size="11" font-weight="700" fill="#C8102E">y = f ''(x)</text>
+<line x1="50.8" y1="98.0" x2="50.8" y2="104.0" stroke="#2C2A29" stroke-width="1.1"/>
+<text x="50.8" y="201" font-size="10" fill="#57534E" text-anchor="middle">-3</text>
+<line x1="84.2" y1="98.0" x2="84.2" y2="104.0" stroke="#2C2A29" stroke-width="1.1"/>
+<text x="84.2" y="201" font-size="10" fill="#57534E" text-anchor="middle">-2</text>
+<line x1="117.8" y1="98.0" x2="117.8" y2="104.0" stroke="#2C2A29" stroke-width="1.1"/>
+<text x="117.8" y="201" font-size="10" fill="#57534E" text-anchor="middle">-1</text>
+<line x1="184.8" y1="98.0" x2="184.8" y2="104.0" stroke="#2C2A29" stroke-width="1.1"/>
+<text x="184.8" y="201" font-size="10" fill="#57534E" text-anchor="middle">1</text>
+<line x1="218.2" y1="98.0" x2="218.2" y2="104.0" stroke="#2C2A29" stroke-width="1.1"/>
+<text x="218.2" y="201" font-size="10" fill="#57534E" text-anchor="middle">2</text>
+<line x1="251.8" y1="98.0" x2="251.8" y2="104.0" stroke="#2C2A29" stroke-width="1.1"/>
+<text x="251.8" y="201" font-size="10" fill="#57534E" text-anchor="middle">3</text>
+<line x1="285.2" y1="98.0" x2="285.2" y2="104.0" stroke="#2C2A29" stroke-width="1.1"/>
+<text x="285.2" y="201" font-size="10" fill="#57534E" text-anchor="middle">4</text>
+<line x1="148.2" y1="163.3" x2="154.2" y2="163.3" stroke="#2C2A29" stroke-width="1.1"/>
+<text x="27" y="166.8" font-size="10" fill="#57534E" text-anchor="end">-2</text>
+<line x1="148.2" y1="132.2" x2="154.2" y2="132.2" stroke="#2C2A29" stroke-width="1.1"/>
+<text x="27" y="135.7" font-size="10" fill="#57534E" text-anchor="end">-1</text>
+<line x1="148.2" y1="69.8" x2="154.2" y2="69.8" stroke="#2C2A29" stroke-width="1.1"/>
+<text x="27" y="73.3" font-size="10" fill="#57534E" text-anchor="end">1</text>
+<line x1="148.2" y1="38.7" x2="154.2" y2="38.7" stroke="#2C2A29" stroke-width="1.1"/>
+<text x="27" y="42.2" font-size="10" fill="#57534E" text-anchor="end">2</text>
+<path d="M 50.75 38.69 L 117.75 101.00 L 184.75 163.31 L 251.75 101.00 L 285.25 38.69" fill="none" stroke="#C8102E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="50.8" cy="38.7" r="3.4" fill="#2C2A29" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="117.8" cy="101.0" r="3.4" fill="#2C2A29" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="184.8" cy="163.3" r="3.4" fill="#2C2A29" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="251.8" cy="101.0" r="3.4" fill="#2C2A29" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="285.2" cy="38.7" r="3.4" fill="#2C2A29" stroke="#FFFFFF" stroke-width="1"/>
+</svg></div>
+            <div class="workspace" style="min-height:150px;" aria-label="Workspace for Question 13">
+                <span class="ws-label">Work &amp; Final Answer</span>
+            </div>
+            <div class="q-actions no-print">
+                <button type="button" class="sol-toggle" id="btn-sol-13" onclick="toggleSolution(13)">Show Solution</button>
+            </div>
+            <div class="solution-panel hidden" id="sol-13">
+                <p><strong>(a)</strong> \( f \) is concave down where \( f''(x) < 0 \), which occurs on the open interval \( (-1, 3) \).</p><p><strong>(b)</strong> Points of inflection occur where \( f'' \) changes sign: at \( x = -1 \) (positive to negative) and \( x = 3 \) (negative to positive).</p><p><strong>(c)</strong> At \( x = 2 \), \( f'(2) = 0 \) and \( f''(2) = -1 < 0 \), so by the Second Derivative Test, \( f \) has a <strong>relative maximum</strong> at \( x = 2 \). At \( x = -1 \), \( f''(-1) = 0 \), so the Second Derivative Test is inconclusive; however, because \( f'' \) changes from positive to negative at \( x = -1 \), \( f' \) has a local maximum value of \( f'(-1) = 0 \) there, meaning \( f'(x) \le 0 \) on both sides of \( x = -1 \). Thus \( f \) has <strong>neither</strong> a relative maximum nor a relative minimum at \( x = -1 \).</p><p class='final-ans'>Final Answer: (a) \( (-1, 3) \); (b) \( x = -1 \) and \( x = 3 \); (c) Relative maximum at \( x = 2 \); neither at \( x = -1 \).</p>
+            </div>
+        </article>
+        <article class="question-card" id="q-14">
+            <div class="q-meta">
+                <span class="q-num">Question 14</span>
+                <span class="q-tag">Optimization • Inscribed Region</span>
+            </div>
+            <p class="q-prompt">A rectangle lies in the \( xy \)-plane with its base on the \( x \)-axis and its upper two vertices on the parabola \( y = 12 - x^2 \) (for \( y > 0 \)). Find the width, height, and maximum possible area of such a rectangle.</p>
+            
+            <div class="workspace" style="min-height:145px;" aria-label="Workspace for Question 14">
+                <span class="ws-label">Work &amp; Final Answer</span>
+            </div>
+            <div class="q-actions no-print">
+                <button type="button" class="sol-toggle" id="btn-sol-14" onclick="toggleSolution(14)">Show Solution</button>
+            </div>
+            <div class="solution-panel hidden" id="sol-14">
+                <p>By symmetry, let the upper-right vertex be \( (x, 12 - x^2) \) with \( 0 < x < 2\sqrt{3} \). The width is \( 2x \) and the height is \( 12 - x^2 \), so:</p><p>\[ A(x) = 2x(12 - x^2) = 24x - 2x^3 \]</p><p>Differentiate and set \( A'(x) = 0 \):</p><p>\[ A'(x) = 24 - 6x^2 = 0 \implies x^2 = 4 \implies x = 2 \]</p><p>Since \( A''(x) = -12x < 0 \) for \( x > 0 \), \( x = 2 \) gives the absolute maximum. Width \( = 2(2) = 4 \), height \( = 12 - 2^2 = 8 \), and area \( = 4 \cdot 8 = 32 \).</p><p class='final-ans'>Final Answer: Width \( = 4 \), height \( = 8 \), maximum area \( = 32 \).</p>
+            </div>
+        </article>
+    </section>
+    <section class="tier-section" aria-labelledby="tier-3">
+        <div class="tier-header tier-red">
+            <h2 id="tier-3">Part III: Abstract, Reverse & Conceptual (Questions 15–20)</h2>
+            <p>True/False statement justifications, abstract graph analysis, and reverse parameter solving.</p>
+        </div>
+        
+        <article class="question-card" id="q-15">
+            <div class="q-meta">
+                <span class="q-num">Question 15</span>
+                <span class="q-tag">True/False Logic • Graph of f'</span>
+            </div>
+            <p class="q-prompt">The piecewise-linear graph of \( f' \), the derivative of a differentiable function \( f \), is shown below on \( [-2, 5] \). Determine whether each statement below is <strong>True</strong> or <strong>False</strong>, and briefly justify each answer.</p>
+            <div class="diagram-wrap"><svg viewBox="0 0 320 210" class="graph-svg" role="img" aria-label="Piecewise linear graph of f prime through (-2,-2), (0,2), (2,2), (4,-2), and (5,0)">
+<rect x="0" y="0" width="320" height="210" rx="10" fill="#FAF9F8" stroke="#E7E5E4" stroke-width="1"/>
+<line x1="50.8" y1="20" x2="50.8" y2="182" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="84.2" y1="20" x2="84.2" y2="182" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="151.2" y1="20" x2="151.2" y2="182" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="184.8" y1="20" x2="184.8" y2="182" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="218.2" y1="20" x2="218.2" y2="182" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="251.8" y1="20" x2="251.8" y2="182" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="285.2" y1="20" x2="285.2" y2="182" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="34" y1="163.3" x2="302" y2="163.3" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="34" y1="132.2" x2="302" y2="132.2" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="34" y1="69.8" x2="302" y2="69.8" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="34" y1="38.7" x2="302" y2="38.7" stroke="#E7E5E4" stroke-width="0.9"/>
+<line x1="34" y1="101.0" x2="302" y2="101.0" stroke="#2C2A29" stroke-width="1.5"/>
+<line x1="117.8" y1="20" x2="117.8" y2="182" stroke="#2C2A29" stroke-width="1.5"/>
+<text x="300" y="114.0" font-size="11" font-style="italic" font-weight="700" fill="#2C2A29" text-anchor="end">x</text>
+<text x="123.8" y="29" font-size="11" font-weight="700" fill="#C8102E">y = f '(x)</text>
+<line x1="50.8" y1="98.0" x2="50.8" y2="104.0" stroke="#2C2A29" stroke-width="1.1"/>
+<text x="50.8" y="201" font-size="10" fill="#57534E" text-anchor="middle">-2</text>
+<line x1="84.2" y1="98.0" x2="84.2" y2="104.0" stroke="#2C2A29" stroke-width="1.1"/>
+<text x="84.2" y="201" font-size="10" fill="#57534E" text-anchor="middle">-1</text>
+<line x1="151.2" y1="98.0" x2="151.2" y2="104.0" stroke="#2C2A29" stroke-width="1.1"/>
+<text x="151.2" y="201" font-size="10" fill="#57534E" text-anchor="middle">1</text>
+<line x1="184.8" y1="98.0" x2="184.8" y2="104.0" stroke="#2C2A29" stroke-width="1.1"/>
+<text x="184.8" y="201" font-size="10" fill="#57534E" text-anchor="middle">2</text>
+<line x1="218.2" y1="98.0" x2="218.2" y2="104.0" stroke="#2C2A29" stroke-width="1.1"/>
+<text x="218.2" y="201" font-size="10" fill="#57534E" text-anchor="middle">3</text>
+<line x1="251.8" y1="98.0" x2="251.8" y2="104.0" stroke="#2C2A29" stroke-width="1.1"/>
+<text x="251.8" y="201" font-size="10" fill="#57534E" text-anchor="middle">4</text>
+<line x1="285.2" y1="98.0" x2="285.2" y2="104.0" stroke="#2C2A29" stroke-width="1.1"/>
+<text x="285.2" y="201" font-size="10" fill="#57534E" text-anchor="middle">5</text>
+<line x1="114.8" y1="163.3" x2="120.8" y2="163.3" stroke="#2C2A29" stroke-width="1.1"/>
+<text x="27" y="166.8" font-size="10" fill="#57534E" text-anchor="end">-2</text>
+<line x1="114.8" y1="132.2" x2="120.8" y2="132.2" stroke="#2C2A29" stroke-width="1.1"/>
+<text x="27" y="135.7" font-size="10" fill="#57534E" text-anchor="end">-1</text>
+<line x1="114.8" y1="69.8" x2="120.8" y2="69.8" stroke="#2C2A29" stroke-width="1.1"/>
+<text x="27" y="73.3" font-size="10" fill="#57534E" text-anchor="end">1</text>
+<line x1="114.8" y1="38.7" x2="120.8" y2="38.7" stroke="#2C2A29" stroke-width="1.1"/>
+<text x="27" y="42.2" font-size="10" fill="#57534E" text-anchor="end">2</text>
+<path d="M 50.75 163.31 L 117.75 38.69 L 184.75 38.69 L 251.75 163.31 L 285.25 101.00" fill="none" stroke="#C8102E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="50.8" cy="163.3" r="3.4" fill="#2C2A29" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="117.8" cy="38.7" r="3.4" fill="#2C2A29" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="184.8" cy="38.7" r="3.4" fill="#2C2A29" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="251.8" cy="163.3" r="3.4" fill="#2C2A29" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="285.2" cy="101.0" r="3.4" fill="#2C2A29" stroke="#FFFFFF" stroke-width="1"/>
+</svg></div><div class="statements-box"><p><strong>I.</strong> \( f \) has a relative maximum at \( x = 3 \).</p><p><strong>II.</strong> The graph of \( f \) is concave up on the interval \( (0, 2) \).</p><p><strong>III.</strong> Let \( h(x) = f(3 - x^2) \). Then \( h \) is decreasing at \( x = -1 \).</p></div>
+            <div class="workspace" style="min-height:155px;" aria-label="Workspace for Question 15">
+                <span class="ws-label">Work &amp; Final Answer</span>
+            </div>
+            <div class="q-actions no-print">
+                <button type="button" class="sol-toggle" id="btn-sol-15" onclick="toggleSolution(15)">Show Solution</button>
+            </div>
+            <div class="solution-panel hidden" id="sol-15">
+                <p><strong>I. True:</strong> On \( [2, 4] \), \( f' \) is linear from \( (2, 2) \) to \( (4, -2) \), crossing \( 0 \) at \( x = 3 \) from positive to negative. Therefore \( f \) has a relative maximum at \( x = 3 \).</p><p><strong>II. False:</strong> On \( (0, 2) \), \( f'(x) = 2 \) is constant, so \( f''(x) = 0 \) (neither concave up nor concave down).</p><p><strong>III. False:</strong> By the Chain Rule, \( h'(x) = f'(3 - x^2)\cdot(-2x) \). At \( x = -1 \), \( h'(-1) = f'(2)\cdot 2 = 2(2) = 4 > 0 \), so \( h \) is increasing at \( x = -1 \).</p><p class='final-ans'>Final Answer: I. True; II. False; III. False.</p>
+            </div>
+        </article>
+        <article class="question-card" id="q-16">
+            <div class="q-meta">
+                <span class="q-num">Question 16</span>
+                <span class="q-tag">Reverse Parameter Solving • Extrema & Inflection</span>
+            </div>
+            <p class="q-prompt">Let \( f(x) = x^3 + ax^2 + bx + 4 \), where \( a \) and \( b \) are real constants. The graph of \( f \) has a point of inflection at \( x = 2 \) and a relative extremum at \( x = 1 \). Find the exact values of \( a \) and \( b \), and determine whether \( x = 1 \) is a relative maximum or a relative minimum.</p>
+            
+            <div class="workspace" style="min-height:145px;" aria-label="Workspace for Question 16">
+                <span class="ws-label">Work &amp; Final Answer</span>
+            </div>
+            <div class="q-actions no-print">
+                <button type="button" class="sol-toggle" id="btn-sol-16" onclick="toggleSolution(16)">Show Solution</button>
+            </div>
+            <div class="solution-panel hidden" id="sol-16">
+                <p>Compute the first two derivatives:</p><p>\[ f'(x) = 3x^2 + 2ax + b, \qquad f''(x) = 6x + 2a \]</p><p>Use the point of inflection at \( x = 2 \) (\( f''(2) = 0 \)):</p><p>\[ 6(2) + 2a = 0 \implies 2a = -12 \implies a = -6 \]</p><p>Use the relative extremum at \( x = 1 \) (\( f'(1) = 0 \)):</p><p>\[ 3(1)^2 + 2(-6)(1) + b = 0 \implies 3 - 12 + b = 0 \implies b = 9 \]</p><p>Classify \( x = 1 \) using \( f''(x) = 6x - 12 \): \( f''(1) = -6 < 0 \), so \( x = 1 \) is a relative maximum.</p><p class='final-ans'>Final Answer: \( a = -6 \), \( b = 9 \); relative maximum at \( x = 1 \).</p>
+            </div>
+        </article>
+        <article class="question-card" id="q-17">
+            <div class="q-meta">
+                <span class="q-num">Question 17</span>
+                <span class="q-tag">True/False Logic • MVT & EVT Hypotheses</span>
+            </div>
+            <p class="q-prompt">Consider the function \( f(x) = |x - 2| + 1 \) on the closed interval \( [0, 4] \). Determine whether each statement below is <strong>True</strong> or <strong>False</strong>, and briefly justify each answer.</p>
+            <div class="statements-box"><p><strong>I.</strong> \( f \) satisfies the hypotheses of the Extreme Value Theorem on \( [0, 4] \).</p><p><strong>II.</strong> \( f \) satisfies the hypotheses of the Mean Value Theorem on \( [0, 4] \).</p><p><strong>III.</strong> There exists a value \( c \in (0, 4) \) such that \( f'(c) = \dfrac{f(4) - f(0)}{4 - 0} \).</p></div>
+            <div class="workspace" style="min-height:155px;" aria-label="Workspace for Question 17">
+                <span class="ws-label">Work &amp; Final Answer</span>
+            </div>
+            <div class="q-actions no-print">
+                <button type="button" class="sol-toggle" id="btn-sol-17" onclick="toggleSolution(17)">Show Solution</button>
+            </div>
+            <div class="solution-panel hidden" id="sol-17">
+                <p><strong>I. True:</strong> \( f(x) = |x - 2| + 1 \) is continuous on the closed interval \( [0, 4] \), which is the only hypothesis required by EVT.</p><p><strong>II. False:</strong> MVT requires differentiability on \( (0, 4) \), but \( f \) has a sharp corner at \( x = 2 \) and is not differentiable there.</p><p><strong>III. False:</strong> Here \( \frac{f(4) - f(0)}{4 - 0} = \frac{3 - 3}{4} = 0 \). However, \( f'(x) = -1 \) on \( (0, 2) \), \( f'(x) = 1 \) on \( (2, 4) \), and \( f'(2) \) does not exist, so \( f'(c) \) is never equal to \( 0 \).</p><p class='final-ans'>Final Answer: I. True; II. False; III. False.</p>
+            </div>
+        </article>
+        <article class="question-card" id="q-18">
+            <div class="q-meta">
+                <span class="q-num">Question 18</span>
+                <span class="q-tag">Reverse Parameter Solving • MVT</span>
+            </div>
+            <p class="q-prompt">Let \( f(x) = x^3 + kx^2 \) on the interval \( [0, 3] \), where \( k \) is a real constant. If \( c = 2 \) is a value in \( (0, 3) \) guaranteed by the Mean Value Theorem on \( [0, 3] \), find the exact value of \( k \).</p>
+            
+            <div class="workspace" style="min-height:135px;" aria-label="Workspace for Question 18">
+                <span class="ws-label">Work &amp; Final Answer</span>
+            </div>
+            <div class="q-actions no-print">
+                <button type="button" class="sol-toggle" id="btn-sol-18" onclick="toggleSolution(18)">Show Solution</button>
+            </div>
+            <div class="solution-panel hidden" id="sol-18">
+                <p>Compute the average rate of change of \( f \) on \( [0, 3] \):</p><p>\[ \frac{f(3) - f(0)}{3 - 0} = \frac{(27 + 9k) - 0}{3} = 9 + 3k \]</p><p>Differentiate \( f'(x) = 3x^2 + 2kx \) and evaluate at \( c = 2 \):</p><p>\[ f'(2) = 3(2)^2 + 2k(2) = 12 + 4k \]</p><p>Set \( f'(2) \) equal to the average rate of change:</p><p>\[ 12 + 4k = 9 + 3k \implies k = -3 \]</p><p class='final-ans'>Final Answer: \( k = -3 \)</p>
+            </div>
+        </article>
+        <article class="question-card" id="q-19">
+            <div class="q-meta">
+                <span class="q-num">Question 19</span>
+                <span class="q-tag">True/False Logic • Derivative Analysis</span>
+            </div>
+            <p class="q-prompt">Suppose \( f \) is a twice-differentiable function on \( (-\infty, \infty) \) whose first derivative is given by \( f'(x) = (x + 1)^2(x - 2) \). Determine whether each statement below is <strong>True</strong> or <strong>False</strong>, and briefly justify each answer.</p>
+            <div class="statements-box"><p><strong>I.</strong> \( f \) has a relative extremum at \( x = -1 \).</p><p><strong>II.</strong> \( f \) has a relative minimum at \( x = 2 \).</p><p><strong>III.</strong> The graph of \( f \) has points of inflection at \( x = -1 \) and \( x = 1 \).</p></div>
+            <div class="workspace" style="min-height:160px;" aria-label="Workspace for Question 19">
+                <span class="ws-label">Work &amp; Final Answer</span>
+            </div>
+            <div class="q-actions no-print">
+                <button type="button" class="sol-toggle" id="btn-sol-19" onclick="toggleSolution(19)">Show Solution</button>
+            </div>
+            <div class="solution-panel hidden" id="sol-19">
+                <p><strong>I. False:</strong> Although \( f'(-1) = 0 \), \( (x + 1)^2 \ge 0 \) and \( x - 2 < 0 \) on both sides of \( x = -1 \), so \( f' \) does not change sign at \( x = -1 \).</p><p><strong>II. True:</strong> At \( x = 2 \), \( f'(x) \) changes from negative (for \( x < 2 \)) to positive (for \( x > 2 \)), so \( f \) has a relative minimum at \( x = 2 \).</p><p><strong>III. True:</strong> Differentiate using the Product Rule:</p><p>\[ f''(x) = 2(x + 1)(x - 2) + (x + 1)^2 = (x + 1)\bigl(2x - 4 + x + 1\bigr) = 3(x + 1)(x - 1) \]</p><p>Since \( f'' \) changes sign at both \( x = -1 \) and \( x = 1 \), both are points of inflection.</p><p class='final-ans'>Final Answer: I. False; II. True; III. True.</p>
+            </div>
+        </article>
+        <article class="question-card" id="q-20">
+            <div class="q-meta">
+                <span class="q-num">Question 20</span>
+                <span class="q-tag">Reverse Parameter Solving • Optimization</span>
+            </div>
+            <p class="q-prompt">Let \( f(x) = x^2 + \dfrac{k}{x} \) for \( x > 0 \), where \( k > 0 \) is a constant. If the absolute minimum value of \( f \) on \( (0, \infty) \) is \( 12 \), find the exact value of \( k \).</p>
+            
+            <div class="workspace" style="min-height:150px;" aria-label="Workspace for Question 20">
+                <span class="ws-label">Work &amp; Final Answer</span>
+            </div>
+            <div class="q-actions no-print">
+                <button type="button" class="sol-toggle" id="btn-sol-20" onclick="toggleSolution(20)">Show Solution</button>
+            </div>
+            <div class="solution-panel hidden" id="sol-20">
+                <p>Differentiate \( f \) and find the critical number on \( (0, \infty) \):</p><p>\[ f'(x) = 2x - \frac{k}{x^2} = 0 \implies 2x^3 = k \implies x = \left(\frac{k}{2}\right)^{1/3} \]</p><p>Since \( f''(x) = 2 + \frac{2k}{x^3} > 0 \) for all \( x > 0 \), this unique critical point gives the absolute minimum value on \( (0, \infty) \).</p><p>Substitute \( k = 2x^3 \) into the minimum value condition \( f(x) = 12 \):</p><p>\[ x^2 + \frac{2x^3}{x} = 12 \implies 3x^2 = 12 \implies x^2 = 4 \implies x = 2 \quad (x > 0) \]</p><p>Finally, \( k = 2x^3 = 2(2)^3 = 16 \).</p><p class='final-ans'>Final Answer: \( k = 16 \)</p>
+            </div>
+        </article>
+    </section>
+</main>
+
+<footer>
+  <p><strong>AP Calculus AB — Unit 5 Open-Response Practice Worksheet (No Calculator)</strong></p>
+  <p>These practice questions are AI-generated for study and classroom review. Students and teachers are encouraged to verify steps independently and flag any errors.</p>
+</footer>
+
+<script>
+  // Render KaTeX strictly after full window load
+  window.addEventListener('load', function () {
+    if (typeof renderMathInElement === 'function') {
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false },
+          { left: "\\(", right: "\\)", display: false },
+          { left: "\\[", right: "\\]", display: true }
+        ],
+        throwOnError: false
+      });
+    }
+  });
+
+  function syncGlobalToggleLabel() {
+    const panels = document.querySelectorAll('.solution-panel');
+    const anyHidden = Array.from(panels).some(p => p.classList.contains('hidden'));
+    document.getElementById('toggleAllBtn').textContent = anyHidden ? 'Show All Solutions' : 'Hide All Solutions';
+  }
+
+  function toggleSolution(qNum) {
+    const panel = document.getElementById('sol-' + qNum);
+    const btn = document.getElementById('btn-sol-' + qNum);
+    const isHidden = panel.classList.contains('hidden');
+    panel.classList.toggle('hidden', !isHidden);
+    btn.textContent = isHidden ? 'Hide Solution' : 'Show Solution';
+    syncGlobalToggleLabel();
+  }
+
+  function toggleAllSolutions() {
+    const panels = document.querySelectorAll('.solution-panel');
+    const anyHidden = Array.from(panels).some(p => p.classList.contains('hidden'));
+    panels.forEach((panel, idx) => {
+      const qNum = idx + 1;
+      panel.classList.toggle('hidden', !anyHidden);
+      const btn = document.getElementById('btn-sol-' + qNum);
+      if (btn) btn.textContent = anyHidden ? 'Hide Solution' : 'Show Solution';
+    });
+    syncGlobalToggleLabel();
+  }
+
+  function printWorksheet() {
+    document.querySelectorAll('.solution-panel').forEach((panel, idx) => {
+      panel.classList.add('hidden');
+      const btn = document.getElementById('btn-sol-' + (idx + 1));
+      if (btn) btn.textContent = 'Show Solution';
+    });
+    syncGlobalToggleLabel();
+    document.body.classList.remove('print-solutions');
+    document.body.classList.add('print-worksheet');
+    window.print();
+  }
+
+  function printSolutions() {
+    document.querySelectorAll('.solution-panel').forEach((panel, idx) => {
+      panel.classList.remove('hidden');
+      const btn = document.getElementById('btn-sol-' + (idx + 1));
+      if (btn) btn.textContent = 'Hide Solution';
+    });
+    syncGlobalToggleLabel();
+    document.body.classList.remove('print-worksheet');
+    document.body.classList.add('print-solutions');
+    window.print();
+  }
+</script>
+</body>
+</html>

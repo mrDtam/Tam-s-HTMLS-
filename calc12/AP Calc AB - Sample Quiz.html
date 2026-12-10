@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AP Calculus AB — Unit 5 Quiz</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" />
+
+<style>
+  :root {
+    --sgs-red: #C8102E;
+    --sgs-red-rgb: 200, 16, 46;
+    --sgs-black: #2C2A29;
+    --warm-bg: #FAF9F8;
+    --card-bg: #FFFFFF;
+    --border: #E4DED8;
+    --correct: #1E7B45;
+    --incorrect: #B00020;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--warm-bg);
+    color: var(--sgs-black);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+  }
+
+  .page {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 18px 16px 40px;
+  }
+
+  header.quiz-header {
+    border-top: 7px solid var(--sgs-red);
+    background: var(--card-bg);
+    border-radius: 0 0 14px 14px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 16px rgba(44, 42, 41, 0.08);
+  }
+
+  header.quiz-header h1 {
+    margin: 0 0 6px;
+    color: var(--sgs-red);
+    font-size: clamp(1.35rem, 3.5vw, 2rem);
+    letter-spacing: -0.02em;
+  }
+
+  header.quiz-header p {
+    margin: 0;
+    color: var(--sgs-black);
+    font-size: 0.95rem;
+  }
+
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    background: rgba(250, 249, 248, 0.96);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 16px;
+    backdrop-filter: blur(4px);
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .controls button,
+  .explain-toggle {
+    border: 1px solid var(--sgs-red);
+    background: #fff;
+    color: var(--sgs-red);
+    border-radius: 9px;
+    padding: 8px 11px;
+    font-weight: 700;
+    font-size: 0.86rem;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.05s ease;
+  }
+
+  .controls button:hover,
+  .explain-toggle:hover {
+    background: var(--sgs-red);
+    color: #fff;
+  }
+
+  .controls button:active,
+  .explain-toggle:active {
+    transform: scale(0.98);
+  }
+
+  #score {
+    margin-left: auto;
+    font-weight: 800;
+    color: var(--sgs-black);
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    border-radius: 9px;
+    white-space: nowrap;
+  }
+
+  .question-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-left: 6px solid var(--sgs-red);
+    border-radius: 12px;
+    padding: 16px 16px 14px;
+    margin-bottom: 16px;
+    box-shadow: 0 3px 12px rgba(44, 42, 41, 0.06);
+  }
+
+  .q-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 7px;
+  }
+
+  .q-number {
+    color: var(--sgs-red);
+    font-weight: 900;
+    font-size: 1.02rem;
+  }
+
+  .tier {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--sgs-black);
+    background: #F1ECE7;
+    border-radius: 999px;
+    padding: 2px 8px;
+  }
+
+  .q-text {
+    font-size: 1rem;
+    margin-bottom: 12px;
+  }
+
+  .options {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .option-btn {
+    width: 100%;
+    text-align: left;
+    border: 1.5px solid #D8D0C9;
+    background: #fff;
+    color: var(--sgs-black);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 0.96rem;
+    line-height: 1.35;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--sgs-red);
+    background: #FFF7F8;
+  }
+
+  .option-btn:disabled {
+    cursor: default;
+    opacity: 1;
+  }
+
+  .option-btn.correct {
+    border-color: var(--correct);
+    background: #EAF7EF;
+    font-weight: 800;
+  }
+
+  .option-btn.incorrect {
+    border-color: var(--incorrect);
+    background: #FDECEF;
+    font-weight: 800;
+  }
+
+  .feedback {
+    min-height: 1.35rem;
+    font-size: 0.9rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .feedback.correct-feedback { color: var(--correct); }
+  .feedback.incorrect-feedback { color: var(--incorrect); }
+
+  .explanation {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #F7F3EF;
+    border: 1px dashed #CFC4BB;
+    font-size: 0.94rem;
+  }
+
+  .explanation.show { display: block; }
+
+  .diagram {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 10px auto 14px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 4px;
+  }
+
+  .data-table {
+    border-collapse: collapse;
+    margin: 10px 0 12px;
+    font-size: 0.95rem;
+    min-width: 220px;
+  }
+
+  .data-table th,
+  .data-table td {
+    border: 1px solid #CFC4BB;
+    padding: 6px 12px;
+    text-align: center;
+  }
+
+  .data-table th {
+    background: #F7F3EF;
+    color: var(--sgs-black);
+  }
+
+  .note {
+    font-size: 0.8rem;
+    color: #6E6863;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    margin-top: 22px;
+    font-style: italic;
+  }
+
+  .print-answer-key {
+    display: none;
+  }
+
+  @media (max-width: 560px) {
+    .controls {
+      position: static;
+    }
+
+    #score {
+      margin-left: 0;
+      width: 100%;
+      text-align: center;
+    }
+
+    .controls button {
+      flex: 1 1 auto;
+    }
+  }
+
+  @media print {
+    @page { margin: 0.6in; }
+
+    body {
+      background: #fff;
+      color: #000;
+      font-size: 11pt;
+    }
+
+    .page {
+      max-width: none;
+      padding: 0;
+    }
+
+    header.quiz-header {
+      border-top: 4px solid #000;
+      box-shadow: none;
+      padding: 0 0 10px;
+      margin-bottom: 14px;
+    }
+
+    header.quiz-header h1 { color: #000; }
+
+    .no-print,
+    .controls,
+    .feedback,
+    .explanation,
+    .explain-toggle {
+      display: none !important;
+    }
+
+    .question-card {
+      border: none;
+      border-bottom: 1px solid #999;
+      border-left: none;
+      box-shadow: none;
+      border-radius: 0;
+      padding: 10px 0;
+      margin: 0 0 8px;
+      break-inside: avoid;
+    }
+
+    .tier {
+      background: transparent;
+      border: 1px solid #777;
+      padding: 0 5px;
+    }
+
+    .options {
+      gap: 2px;
+    }
+
+    .option-btn {
+      border: none;
+      background: transparent;
+      color: #000;
+      padding: 2px 0;
+      font-size: 11pt;
+    }
+
+    .option-btn.correct,
+    .option-btn.incorrect {
+      background: transparent;
+      color: #000;
+      font-weight: normal;
+    }
+
+    .diagram {
+      border: 1px solid #777;
+    }
+
+    .print-answer-key {
+      display: block;
+      break-before: page;
+      margin-top: 20px;
+    }
+
+    .print-answer-key h2 {
+      color: #000;
+      border-bottom: 2px solid #000;
+      padding-bottom: 4px;
+    }
+
+    .print-answer-key li {
+      margin-bottom: 3px;
+    }
+
+    .note {
+      color: #333;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="quiz-header">
+    <h1>AP Calculus AB — Unit 5 Quiz</h1>
+    <p><strong>Analytical Applications of Differentiation</strong> · Section I, Part A — No Calculator · 20 Multiple-Choice Questions</p>
+  </header>
+
+  <div class="controls no-print">
+    <button id="toggleAllBtn" onclick="toggleAllExplanations()">Toggle All Explanations</button>
+    <button onclick="resetQuiz()">Reset Quiz</button>
+    <button onclick="window.print()">Print Quiz</button>
+    <span id="score">Score: 0 / 20</span>
+  </div>
+
+  <main id="quiz">
+
+    <!-- Q1 -->
+    <section class="question-card" id="q1" data-answer="B">
+      <div class="q-header"><span class="q-number">1.</span><span class="tier">Direct Application</span></div>
+      <div class="q-text">If \(f(x)=x^2-4x+3\), what value of \(c\) is guaranteed by the Mean Value Theorem on the interval \([0,3]\)?</div>
+      <div class="options">
+        <button class="option-btn" data-letter="A" onclick="selectOption(1,'A')">A. \(1\)</button>
+        <button class="option-btn" data-letter="B" onclick="selectOption(1,'B')">B. \(\frac{3}{2}\)</button>
+        <button class="option-btn" data-letter="C" onclick="selectOption(1,'C')">C. \(2\)</button>
+        <button class="option-btn" data-letter="D" onclick="selectOption(1,'D')">D. \(\frac{5}{2}\)</button>
+      </div>
+      <div class="feedback" id="feedback-1"></div>
+      <button class="explain-toggle no-print" id="toggle-1" onclick="toggleExplanation(1)">Show Explanation</button>
+      <div class="explanation" id="explanation-1">
+        <strong>Correct answer: B.</strong><br />
+        \(f(0)=3\) and \(f(3)=0\), so the average rate of change is
+        \[
+        \frac{f(3)-f(0)}{3-0}=\frac{0-3}{3}=-1.
+        \]
+        Since \(f'(x)=2x-4\), MVT requires \(2c-4=-1\), so \(2c=3\) and \(c=\frac{3}{2}\).
+      </div>
+    </section>
+
+    <!-- Q2 -->
+    <section class="question-card" id="q2" data-answer="C">
+      <div class="q-header"><span class="q-number">2.</span><span class="tier">Direct Application</span></div>
+      <div class="q-text">What is the absolute maximum value of \(f(x)=x^3-3x^2+1\) on the interval \([-1,2]\)?</div>
+      <div class="options">
+        <button class="option-btn" data-letter="A" onclick="selectOption(2,'A')">A. \(-3\)</button>
+        <button class="option-btn" data-letter="B" onclick="selectOption(2,'B')">B. \(0\)</button>
+        <button class="option-btn" data-letter="C" onclick="selectOption(2,'C')">C. \(1\)</button>
+        <button class="option-btn" data-letter="D" onclick="selectOption(2,'D')">D. \(2\)</button>
+      </div>
+      <div class="feedback" id="feedback-2"></div>
+      <button class="explain-toggle no-print" id="toggle-2" onclick="toggleExplanation(2)">Show Explanation</button>
+      <div class="explanation" id="explanation-2">
+        <strong>Correct answer: C.</strong><br />
+        \(f'(x)=3x^2-6x=3x(x-2)\), so the critical numbers are \(x=0\) and \(x=2\). Checking endpoints and critical numbers:
+        \[
+        f(-1)=-3,\quad f(0)=1,\quad f(2)=-3.
+        \]
+        The absolute maximum value is \(1\).
+      </div>
+    </section>
+
+    <!-- Q3 -->
+    <section class="question-card" id="q3" data-answer="A">
+      <div class="q-header"><span class="q-number">3.</span><span class="tier">Direct Application</span></div>
+      <div class="q-text">For \(f(x)=x^3-3x\), on which intervals is \(f\) increasing?</div>
+      <div class="options">
+        <button class="option-btn" data-letter="A" onclick="selectOption(3,'A')">A. \((-\infty,-1)\cup(1,\infty)\)</button>
+        <button class="option-btn" data-letter="B" onclick="selectOption(3,'B')">B. \((-1,1)\)</button>
+        <button class="option-btn" data-letter="C" onclick="selectOption(3,'C')">C. \((-\infty,1)\)</button>
+        <button class="option-btn" data-letter="D" onclick="selectOption(3,'D')">D. \((0,\infty)\)</button>
+      </div>
+      <div class="feedback" id="feedback-3"></div>
+      <button class="explain-toggle no-print" id="toggle-3" onclick="toggleExplanation(3)">Show Explanation</button>
+      <div class="explanation" id="explanation-3">
+        <strong>Correct answer: A.</strong><br />
+        \(f'(x)=3x^2-3=3(x-1)(x+1)\). The sign chart for \(f'\) is positive on \((-\infty,-1)\), negative on \((-1,1)\), and positive on \((1,\infty)\). Therefore \(f\) is increasing on \((-\infty,-1)\cup(1,\infty)\).
+      </div>
+    </section>
+
+    <!-- Q4 -->
+    <section class="question-card" id="q4" data-answer="D">
+      <div class="q-header"><span class="q-number">4.</span><span class="tier">Direct Application</span></div>
+      <div class="q-text">For \(f(x)=x^3-6x^2+9x+1\), the point \(x=1\) is a:</div>
+      <div class="options">
+        <button class="option-btn" data-letter="A" onclick="selectOption(4,'A')">A. local minimum</button>
+        <button class="option-btn" data-letter="B" onclick="selectOption(4,'B')">B. point of inflection</button>
+        <button class="option-btn" data-letter="C" onclick="selectOption(4,'C')">C. neither a local extremum nor an inflection point</button>
+        <button class="option-btn" data-letter="D" onclick="selectOption(4,'D')">D. local maximum</button>
+      </div>
+      <div class="feedback" id="feedback-4"></div>
+      <button class="explain-toggle no-print" id="toggle-4" onclick="toggleExplanation(4)">Show Explanation</button>
+      <div class="explanation" id="explanation-4">
+        <strong>Correct answer: D.</strong><br />
+        \(f'(x)=3x^2-12x+9=3(x-1)(x-3)\), so \(f'(1)=0\). Also,
+        \[
+        f''(x)=6x-12,\qquad f''(1)=-6<0.
+        \]
+        By the Second Derivative Test, \(f\) has a local maximum at \(x=1\).
+      </div>
+    </section>
+
+    <!-- Q5 -->
+    <section class="question-card" id="q5" data-answer="C">
+      <div class="q-header"><span class="q-number">5.</span><span class="tier">Direct Application</span></div>
+      <div class="q-text">The graph of \(f'\) is shown. At which value of \(x\) does \(f\) have a local minimum?</div>
+
+      <svg class="diagram" viewBox="0 0 260 160" role="img" aria-label="Graph of f prime with zeros at x equals 1 and x equals 3">
+        <line x1="20" y1="80" x2="250" y2="80" stroke="#2C2A29" stroke-width="1.5" />
+        <line x1="40" y1="15" x2="40" y2="145" stroke="#2C2A29" stroke-width="1.5" />
+        <path d="M 20 45 Q 60 45 90 80 Q 120 120 190 80 Q 220 45 250 45" fill="none" stroke="#C8102E" stroke-width="2.5" />
+        <line x1="90" y1="80" x2="90" y2="86" stroke="#2C2A29" stroke-width="1" />
+        <line x1="190" y1="80" x2="190" y2="86" stroke="#2C2A29" stroke-width="1" />
+        <text x="86" y="100" font-size="12" fill="#2C2A29">1</text>
+        <text x="186" y="100" font-size="12" fill="#2C2A29">3</text>
+        <text x="215" y="40" font-size="12" fill="#C8102E">f′</text>
+      </svg>
+
+      <div class="options">
+        <button class="option-btn" data-letter="A" onclick="selectOption(5,'A')">A. \(0\)</button>
+        <button class="option-btn" data-letter="B" onclick="selectOption(5,'B')">B. \(1\)</button>
+        <button class="option-btn" data-letter="C" onclick="selectOption(5,'C')">C. \(3\)</button>
+        <button class="option-btn" data-letter="D" onclick="selectOption(5,'D')">D. \(4\)</button>
+      </div>
+      <div class="feedback" id="feedback-5"></div>
+      <button class="explain-toggle no-print" id="toggle-5" onclick="toggleExplanation(5)">Show Explanation</button>
+      <div class="explanation" id="explanation-5">
+        <strong>Correct answer: C.</strong><br />
+        A local minimum of \(f\) occurs where \(f'\) changes from negative to positive. From the graph, \(f'\) is negative between \(x=1\) and \(x=3\), and positive after \(x=3\). Thus \(f'\) changes from negative to positive at \(x=3\).
+      </div>
+    </section>
+
+    <!-- Q6 -->
+    <section class="question-card" id="q6" data-answer="A">
+      <div class="q-header"><span class="q-number">6.</span><span class="tier">Direct Application</span></div>
+      <div class="q-text">For \(x>0\), what is the minimum value of \(f(x)=x+\frac{4}{x}\)?</div>
+      <div class="options">
+        <button class="option-btn" data-letter="A" onclick="selectOption(6,'A')">A. \(4\)</button>
+        <button class="option-btn" data-letter="B" onclick="selectOption(6,'B')">B. \(2\)</button>
+        <button class="option-btn" data-letter="C" onclick="selectOption(6,'C')">C. \(5\)</button>
+        <button class="option-btn" data-letter="D" onclick="selectOption(6,'D')">D. \(8\)</button>
+      </div>
+      <div class="feedback" id="feedback-6"></div>
+      <button class="explain-toggle no-print" id="toggle-6" onclick="toggleExplanation(6)">Show Explanation</button>
+      <div class="explanation" id="explanation-6">
+        <strong>Correct answer: A.</strong><br />
+        \(f'(x)=1-\frac{4}{x^2}\). Setting \(f'(x)=0\) gives \(x^2=4\), so \(x=2\) since \(x>0\). Then
+        \[
+        f(2)=2+\frac{4}{2}=4.
+        \]
+        Also \(f''(x)=\frac{8}{x^3}>0\) for \(x>0\), so this is a minimum.
+      </div>
+    </section>
+
+    <!-- Q7 -->
+    <section class="question-card" id="q7" data-answer="D">
+      <div class="q-header"><span class="q-number">7.</span><span class="tier">Direct Application</span></div>
+      <div class="q-text">For \(f(x)=\ln x\) on \([1,e]\), the Mean Value Theorem guarantees a \(c\) in \((1,e)\) such that \(f'(c)=\frac{f(e)-f(1)}{e-1}\). What is \(c\)?</div>
+      <div class="options">
+        <button class="option-btn" data-letter="A" onclick="selectOption(7,'A')">A. \(1\)</button>
+        <button class="option-btn" data-letter="B" onclick="selectOption(7,'B')">B. \(\frac{e}{2}\)</button>
+        <button class="option-btn" data-letter="C" onclick="selectOption(7,'C')">C. \(e\)</button>
+        <button class="option-btn" data-letter="D" onclick="selectOption(7,'D')">D. \(e-1\)</button>
+      </div>
+      <div class="feedback" id="feedback-7"></div>
+      <button class="explain-toggle no-print" id="toggle-7" onclick="toggleExplanation(7)">Show Explanation</button>
+      <div class="explanation" id="explanation-7">
+        <strong>Correct answer: D.</strong><br />
+        \(f(e)=\ln e=1\) and \(f(1)=\ln 1=0\), so the average rate of change is \(\frac{1}{e-1}\). Since \(f'(x)=\frac{1}{x}\),
+        \[
+        \frac{1}{c}=\frac{1}{e-1}\implies c=e-1.
+        \]
+      </div>
+    </section>
+
+    <!-- Q8 -->
+    <section class="question-card" id="q8" data-answer="B">
+      <div class="q-header"><span class="q-number">8.</span><span class="tier">Analytical &amp; Contextual</span></div>
+      <div class="q-text">The table gives selected values of a differentiable function \(f\). Which statement is guaranteed by the Mean Value Theorem on \([0,5]\)?</div>
+
+      <table class="data-table" aria-label="Table of values for f">
+        <tr><th>\(x\)</th><td>0</td><td>2</td><td>5</td></tr>
+        <tr><th>\(f(x)\)</th><td>1</td><td>5</td><td>11</td></tr>
+      </table>
+
+      <div class="options">
+        <button class="option-btn" data-letter="A" onclick="selectOption(8,'A')">A. \(f'(c)=0\) for some \(c\in(0,5)\)</button>
+        <button class="option-btn" data-letter="B" onclick="selectOption(8,'B')">B. \(f'(c)=2\) for some \(c\in(0,5)\)</button>
+        <button class="option-btn" data-letter="C" onclick="selectOption(8,'C')">C. \(f'(c)=\frac{11}{5}\) for some \(c\in(0,5)\)</button>
+        <button class="option-btn" data-letter="D" onclick="selectOption(8,'D')">D. \(f\) is increasing on \([0,5]\)</button>
+      </div>
+      <div class="feedback" id="feedback-8"></div>
+      <button class="explain-toggle no-print" id="toggle-8" onclick="toggleExplanation(8)">Show Explanation</button>
+      <div class="explanation" id="explanation-8">
+        <strong>Correct answer: B.</strong><br />
+        The average rate of change on \([0,5]\) is
+        \[
+        \frac{f(5)-f(0)}{5-0}=\frac{11-1}{5}=2.
+        \]
+        By the Mean Value Theorem, there is some \(c\in(0,5)\) such that \(f'(c)=2\).
+      </div>
+    </section>
+
+    <!-- Q9 -->
+    <section class="question-card" id="q9" data-answer="A">
+      <div class="q-header"><span class="q-number">9.</span><span class="tier">Analytical &amp; Contextual</span></div>
+      <div class="q-text">A particle moves along a line with velocity \(v(t)=t^2-4t+3\) for \(t\ge 0\). On what interval is the particle moving left?</div>
+      <div class="options">
+        <button class="option-btn" data-letter="A" onclick="selectOption(9,'A')">A. \((1,3)\)</button>
+        <button class="option-btn" data-letter="B" onclick="selectOption(9,'B')">B. \((0,1)\)</button>
+        <button class="option-btn" data-letter="C" onclick="selectOption(9,'C')">C. \((3,\infty)\)</button>
+        <button class="option-btn" data-letter="D" onclick="selectOption(9,'D')">D. \((0,1)\cup(3,\infty)\)</button>
+      </div>
+      <div class="feedback" id="feedback-9"></div>
+      <button class="explain-toggle no-print" id="toggle-9" onclick="toggleExplanation(9)">Show Explanation</button>
+      <div class="explanation" id="explanation-9">
+        <strong>Correct answer: A.</strong><br />
+        The particle moves left when \(v(t)<0\).
+        \[
+        v(t)=t^2-4t+3=(t-1)(t-3).
+        \]
+        This product is negative between the roots \(t=1\) and \(t=3\), so the particle moves left on \((1,3)\).
+      </div>
+    </section>
+
+    <!-- Q10 -->
+    <section class="question-card" id="q10" data-answer="C">
+      <div class="q-header"><span class="q-number">10.</span><span class="tier">Analytical &amp; Contextual</span></div>
+      <div class="q-text">The sign of \(f'\) is positive on \((-\infty,2)\), negative on \((2,5)\), and positive on \((5,\infty)\), with \(f'(2)=f'(5)=0\). Which statement is true?</div>
+      <div class="options">
+        <button class="option-btn" data-letter="A" onclick="selectOption(10,'A')">A. \(f\) has a local minimum at \(x=2\) and a local maximum at \(x=5\).</button>
+        <button class="option-btn" data-letter="B" onclick="selectOption(10,'B')">B. \(f\) has local maxima at both \(x=2\) and \(x=5\).</button>
+        <button class="option-btn" data-letter="C" onclick="selectOption(10,'C')">C. \(f\) has a local maximum at \(x=2\) and a local minimum at \(x=5\).</button>
+        <button class="option-btn" data-letter="D" onclick="selectOption(10,'D')">D. \(f\) has local minima at both \(x=2\) and \(x=5\).</button>
+      </div>
+      <div class="feedback" id="feedback-10"></div>
+      <button class="explain-toggle no-print" id="toggle-10" onclick="toggleExplanation(10)">Show Explanation</button>
+      <div class="explanation" id="explanation-10">
+        <strong>Correct answer: C.</strong><br />
+        At \(x=2\), \(f'\) changes from positive to negative, so \(f\) has a local maximum. At \(x=5\), \(f'\) changes from negative to positive, so \(f\) has a local minimum.
+      </div>
+    </section>
+
+    <!-- Q11 -->
+    <section class="question-card" id="q11" data-answer="D">
+      <div class="q-header"><span class="q-number">11.</span><span class="tier">Analytical &amp; Contextual</span></div>
+      <div class="q-text">A rectangle has perimeter \(20\). What is the maximum possible area?</div>
+      <div class="options">
+        <button class="option-btn" data-letter="A" onclick="selectOption(11,'A')">A. \(20\)</button>
+        <button class="option-btn" data-letter="B" onclick="selectOption(11,'B')">B. \(24\)</button>
+        <button class="option-btn" data-letter="C" onclick="selectOption(11,'C')">C. \(100\)</button>
+        <button class="option-btn" data-letter="D" onclick="selectOption(11,'D')">D. \(25\)</button>
+      </div>
+      <div class="feedback" id="feedback-11"></div>
+      <button class="explain-toggle no-print" id="toggle-11" onclick="toggleExplanation(11)">Show Explanation</button>
+      <div class="explanation" id="explanation-11">
+        <strong>Correct answer: D.</strong><br />
+        Let the side lengths be \(x\) and \(10-x\), since the perimeter is \(20\). The area is
+        \[
+        A(x)=x(10-x)=10x-x^2.
+        \]
+        \(A'(x)=10-2x\), so \(x=5\). The rectangle is a \(5\times 5\) square, and the maximum area is \(25\).
+      </div>
+    </section>
+
+    <!-- Q12 -->
+    <section class="question-card" id="q12" data-answer="B">
+      <div class="q-header"><span class="q-number">12.</span><span class="tier">Analytical &amp; Contextual</span></div>
+      <div class="q-text">The graph of \(f''\) is shown. On which interval is \(f\) concave down?</div>
+
+      <svg class="diagram" viewBox="0 0 260 160" role="img" aria-label="Graph of f double prime that is negative between negative 1 and 1">
+        <line x1="20" y1="80" x2="250" y2="80" stroke="#2C2A29" stroke-width="1.5" />
+        <line x1="130" y1="15" x2="130" y2="145" stroke="#2C2A29" stroke-width="1.5" />
+        <path d="M 30 30 Q 55 55 80 80 Q 105 125 130 125 Q 155 125 180 80 Q 205 55 230 30" fill="none" stroke="#C8102E" stroke-width="2.5" />
+        <line x1="80" y1="80" x2="80" y2="86" stroke="#2C2A29" stroke-width="1" />
+        <line x1="180" y1="80" x2="180" y2="86" stroke="#2C2A29" stroke-width="1" />
+        <text x="72" y="100" font-size="12" fill="#2C2A29">−1</text>
+        <text x="176" y="100" font-size="12" fill="#2C2A29">1</text>
+        <text x="210" y="35" font-size="12" fill="#C8102E">f″</text>
+      </svg>
+
+      <div class="options">
+        <button class="option-btn" data-letter="A" onclick="selectOption(12,'A')">A. \((-\infty,-1)\)</button>
+        <button class="option-btn" data-letter="B" onclick="selectOption(12,'B')">B. \((-1,1)\)</button>
+        <button class="option-btn" data-letter="C" onclick="selectOption(12,'C')">C. \((1,\infty)\)</button>
+        <button class="option-btn" data-letter="D" onclick="selectOption(12,'D')">D. \((-\infty,-1)\cup(1,\infty)\)</button>
+      </div>
+      <div class="feedback" id="feedback-12"></div>
+      <button class="explain-toggle no-print" id="toggle-12" onclick="toggleExplanation(12)">Show Explanation</button>
+      <div class="explanation" id="explanation-12">
+        <strong>Correct answer: B.</strong><br />
+        A function is concave down where \(f''(x)<0\). The graph of \(f''\) is below the \(x\)-axis between \(x=-1\) and \(x=1\), so \(f\) is concave down on \((-1,1)\).
+      </div>
+    </section>
+
+    <!-- Q13 -->
+    <section class="question-card" id="q13" data-answer="A">
+      <div class="q-header"><span class="q-number">13.</span><span class="tier">Analytical &amp; Contextual</span></div>
+      <div class="q-text">For \(f(x)=x\ln x\) on \(x>0\), the function has a:</div>
+      <div class="options">
+        <button class="option-btn" data-letter="A" onclick="selectOption(13,'A')">A. local minimum at \(x=e^{-1}\)</button>
+        <button class="option-btn" data-letter="B" onclick="selectOption(13,'B')">B. local maximum at \(x=e^{-1}\)</button>
+        <button class="option-btn" data-letter="C" onclick="selectOption(13,'C')">C. local maximum at \(x=e\)</button>
+        <button class="option-btn" data-letter="D" onclick="selectOption(13,'D')">D. local minimum at \(x=e\)</button>
+      </div>
+      <div class="feedback" id="feedback-13"></div>
+      <button class="explain-toggle no-print" id="toggle-13" onclick="toggleExplanation(13)">Show Explanation</button>
+      <div class="explanation" id="explanation-13">
+        <strong>Correct answer: A.</strong><br />
+        \(f'(x)=\ln x+1\). Setting \(f'(x)=0\) gives \(\ln x=-1\), so \(x=e^{-1}\). Also,
+        \[
+        f''(x)=\frac{1}{x}>0
+        \]
+        for \(x>0\), so the critical point is a local minimum.
+      </div>
+    </section>
+
+    <!-- Q14 -->
+    <section class="question-card" id="q14" data-answer="C">
+      <div class="q-header"><span class="q-number">14.</span><span class="tier">Analytical &amp; Contextual</span></div>
+      <div class="q-text">For \(f(x)=\frac{x}{x+1}\), on which interval is \(f\) concave down?</div>
+      <div class="options">
+        <button class="option-btn" data-letter="A" onclick="selectOption(14,'A')">A. \((-\infty,-1)\)</button>
+        <button class="option-btn" data-letter="B" onclick="selectOption(14,'B')">B. \((-\infty,\infty)\)</button>
+        <button class="option-btn" data-letter="C" onclick="selectOption(14,'C')">C. \((-1,\infty)\)</button>
+        <button class="option-btn" data-letter="D" onclick="selectOption(14,'D')">D. \((0,\infty)\)</button>
+      </div>
+      <div class="feedback" id="feedback-14"></div>
+      <button class="explain-toggle no-print" id="toggle-14" onclick="toggleExplanation(14)">Show Explanation</button>
+      <div class="explanation" id="explanation-14">
+        <strong>Correct answer: C.</strong><br />
+        First,
+        \[
+        f'(x)=\frac{(x+1)-x}{(x+1)^2}=\frac{1}{(x+1)^2}.
+        \]
+        Then
+        \[
+        f''(x)=-\frac{2}{(x+1)^3}.
+        \]
+        For \(x>-1\), the denominator is positive, so \(f''(x)<0\). Thus \(f\) is concave down on \((-1,\infty)\).
+      </div>
+    </section>
+
+    <!-- Q15 -->
+    <section class="question-card" id="q15" data-answer="D">
+      <div class="q-header"><span class="q-number">15.</span><span class="tier">Abstract, Reverse, &amp; Conceptual</span></div>
+      <div class="q-text">Which of the following functions satisfy the hypotheses of the Mean Value Theorem on \([-1,1]\)?<br />
+        I. \(f(x)=|x|\)<br />
+        II. \(f(x)=x^{2/3}\)<br />
+        III. \(f(x)=x^3\)
+      </div>
+      <div class="options">
+        <button class="option-btn" data-letter="A" onclick="selectOption(15,'A')">A. I only</button>
+        <button class="option-btn" data-letter="B" onclick="selectOption(15,'B')">B. I and III only</button>
+        <button class="option-btn" data-letter="C" onclick="selectOption(15,'C')">C. II and III only</button>
+        <button class="option-btn" data-letter="D" onclick="selectOption(15,'D')">D. III only</button>
+      </div>
+      <div class="feedback" id="feedback-15"></div>
+      <button class="explain-toggle no-print" id="toggle-15" onclick="toggleExplanation(15)">Show Explanation</button>
+      <div class="explanation" id="explanation-15">
+        <strong>Correct answer: D.</strong><br />
+        MVT requires continuity on \([-1,1]\) and differentiability on \((-1,1)\).
+        I is not differentiable at \(x=0\). II is not differentiable at \(x=0\). III is a polynomial, so it is differentiable everywhere. Therefore only III satisfies the hypotheses.
+      </div>
+    </section>
+
+    <!-- Q16 -->
+    <section class="question-card" id="q16" data-answer="B">
+      <div class="q-header"><span class="q-number">16.</span><span class="tier">Abstract, Reverse, &amp; Conceptual</span></div>
+      <div class="q-text">The graph of \(f'\) is shown. Let \(h(x)=f(2-x^2)\). What is the sign of \(h'(-1)\)?</div>
+
+      <svg class="diagram" viewBox="0 0 260 160" role="img" aria-label="Graph of f prime with f prime of 1 negative">
+        <line x1="20" y1="80" x2="250" y2="80" stroke="#2C2A29" stroke-width="1.5" />
+        <line x1="60" y1="15" x2="60" y2="145" stroke="#2C2A29" stroke-width="1.5" />
+        <line x1="40" y1="38" x2="150" y2="128" stroke="#C8102E" stroke-width="2.5" />
+        <circle cx="110" cy="110" r="3.5" fill="#C8102E" />
+        <line x1="110" y1="80" x2="110" y2="86" stroke="#2C2A29" stroke-width="1" />
+        <text x="106" y="100" font-size="12" fill="#2C2A29">1</text>
+        <text x="155" y="35" font-size="12" fill="#C8102E">f′</text>
+      </svg>
+
+      <div class="options">
+        <button class="option-btn" data-letter="A" onclick="selectOption(16,'A')">A. Positive</button>
+        <button class="option-btn" data-letter="B" onclick="selectOption(16,'B')">B. Negative</button>
+        <button class="option-btn" data-letter="C" onclick="selectOption(16,'C')">C. Zero</button>
+        <button class="option-btn" data-letter="D" onclick="selectOption(16,'D')">D. Cannot be determined from the graph</button>
+      </div>
+      <div class="feedback" id="feedback-16"></div>
+      <button class="explain-toggle no-print" id="toggle-16" onclick="toggleExplanation(16)">Show Explanation</button>
+      <div class="explanation" id="explanation-16">
+        <strong>Correct answer: B.</strong><br />
+        By the chain rule,
+        \[
+        h'(x)=f'(2-x^2)\cdot(-2x).
+        \]
+        At \(x=-1\),
+        \[
+        h'(-1)=f'(2-1)\cdot 2=2f'(1).
+        \]
+        From the graph, \(f'(1)<0\), so \(h'(-1)<0\).
+      </div>
+    </section>
+
+    <!-- Q17 -->
+    <section class="question-card" id="q17" data-answer="C">
+      <div class="q-header"><span class="q-number">17.</span><span class="tier">Abstract, Reverse, &amp; Conceptual</span></div>
+      <div class="q-text">If \(f(x)=x^3+kx^2+5x\) has a local maximum at \(x=1\), what is \(k\)?</div>
+      <div class="options">
+        <button class="option-btn" data-letter="A" onclick="selectOption(17,'A')">A. \(-5\)</button>
+        <button class="option-btn" data-letter="B" onclick="selectOption(17,'B')">B. \(-3\)</button>
+        <button class="option-btn" data-letter="C" onclick="selectOption(17,'C')">C. \(-4\)</button>
+        <button class="option-btn" data-letter="D" onclick="selectOption(17,'D')">D. \(4\)</button>
+      </div>
+      <div class="feedback" id="feedback-17"></div>
+      <button class="explain-toggle no-print" id="toggle-17" onclick="toggleExplanation(17)">Show Explanation</button>
+      <div class="explanation" id="explanation-17">
+        <strong>Correct answer: C.</strong><br />
+        \(f'(x)=3x^2+2kx+5\). Since there is a local maximum at \(x=1\), we need \(f'(1)=0\):
+        \[
+        3+2k+5=0\implies 2k=-8\implies k=-4.
+        \]
+        Check: \(f''(x)=6x+2k\), so \(f''(1)=6-8=-2<0\), confirming a local maximum.
+      </div>
+    </section>
+
+    <!-- Q18 -->
+    <section class="question-card" id="q18" data-answer="A">
+      <div class="q-header"><span class="q-number">18.</span><span class="tier">Abstract, Reverse, &amp; Conceptual</span></div>
+      <div class="q-text">If \(f''(x)=(x-2)^3\) for all real \(x\), which statement must be true?</div>
+      <div class="options">
+        <button class="option-btn" data-letter="A" onclick="selectOption(18,'A')">A. \(f\) has an inflection point at \(x=2\).</button>
+        <button class="option-btn" data-letter="B" onclick="selectOption(18,'B')">B. \(f\) has a local maximum at \(x=2\).</button>
+        <button class="option-btn" data-letter="C" onclick="selectOption(18,'C')">C. \(f\) has a local minimum at \(x=2\).</button>
+        <button class="option-btn" data-letter="D" onclick="selectOption(18,'D')">D. \(f\) is concave up on \((-\infty,2)\).</button>
+      </div>
+      <div class="feedback" id="feedback-18"></div>
+      <button class="explain-toggle no-print" id="toggle-18" onclick="toggleExplanation(18)">Show Explanation</button>
+      <div class="explanation" id="explanation-18">
+        <strong>Correct answer: A.</strong><br />
+        Since \(f''(x)=(x-2)^3\), \(f''(x)<0\) for \(x<2\) and \(f''(x)>0\) for \(x>2\). Thus the concavity changes at \(x=2\), so \(f\) has an inflection point there. Local extrema require information about \(f'\), not just \(f''\).
+      </div>
+    </section>
+
+    <!-- Q19 -->
+    <section class="question-card" id="q19" data-answer="D">
+      <div class="q-header"><span class="q-number">19.</span><span class="tier">Abstract, Reverse, &amp; Conceptual</span></div>
+      <div class="q-text">If \(f\) is continuous on \([a,b]\), which statement must be true?</div>
+      <div class="options">
+        <button class="option-btn" data-letter="A" onclick="selectOption(19,'A')">A. \(f\) is differentiable on \((a,b)\).</button>
+        <button class="option-btn" data-letter="B" onclick="selectOption(19,'B')">B. \(f'(c)=0\) for some \(c\in(a,b)\).</button>
+        <button class="option-btn" data-letter="C" onclick="selectOption(19,'C')">C. \(f\) is increasing on \([a,b]\).</button>
+        <button class="option-btn" data-letter="D" onclick="selectOption(19,'D')">D. \(f\) attains an absolute maximum and an absolute minimum on \([a,b]\).</button>
+      </div>
+      <div class="feedback" id="feedback-19"></div>
+      <button class="explain-toggle no-print" id="toggle-19" onclick="toggleExplanation(19)">Show Explanation</button>
+      <div class="explanation" id="explanation-19">
+        <strong>Correct answer: D.</strong><br />
+        The Extreme Value Theorem states that a continuous function on a closed interval attains both an absolute maximum and an absolute minimum on that interval. Continuity does not guarantee differentiability, a zero derivative, or monotonicity.
+      </div>
+    </section>
+
+    <!-- Q20 -->
+    <section class="question-card" id="q20" data-answer="B">
+      <div class="q-header"><span class="q-number">20.</span><span class="tier">Abstract, Reverse, &amp; Conceptual</span></div>
+      <div class="q-text">If \(f(x)=x^2+\frac{a}{x}\) has a local minimum at \(x=2\), what is \(a\)?</div>
+      <div class="options">
+        <button class="option-btn" data-letter="A" onclick="selectOption(20,'A')">A. \(4\)</button>
+        <button class="option-btn" data-letter="B" onclick="selectOption(20,'B')">B. \(16\)</button>
+        <button class="option-btn" data-letter="C" onclick="selectOption(20,'C')">C. \(8\)</button>
+        <button class="option-btn" data-letter="D" onclick="selectOption(20,'D')">D. \(32\)</button>
+      </div>
+      <div class="feedback" id="feedback-20"></div>
+      <button class="explain-toggle no-print" id="toggle-20" onclick="toggleExplanation(20)">Show Explanation</button>
+      <div class="explanation" id="explanation-20">
+        <strong>Correct answer: B.</strong><br />
+        \(f'(x)=2x-\frac{a}{x^2}\). Since there is a local minimum at \(x=2\), \(f'(2)=0\):
+        \[
+        4-\frac{a}{4}=0\implies a=16.
+        \]
+        Also \(f''(x)=2+\frac{2a}{x^3}\), and at \(x=2\), \(f''(2)=2+\frac{32}{8}=6>0\), confirming a local minimum.
+      </div>
+    </section>
+
+  </main>
+
+  <p class="note">These practice questions are AI-generated. Students and teachers should verify all steps and flag any errors.</p>
+
+  <div class="print-answer-key">
+    <h2>Answer Key</h2>
+    <ol>
+      <li><strong>B</strong> — MVT gives \(2c-4=-1\), so \(c=3/2\).</li>
+      <li><strong>C</strong> — Absolute maximum is \(1\) at \(x=0\).</li>
+      <li><strong>A</strong> — \(f'\) is positive on \((-\infty,-1)\cup(1,\infty)\).</li>
+      <li><strong>D</strong> — \(f'(1)=0\) and \(f''(1)<0\), so local maximum.</li>
+      <li><strong>C</strong> — \(f'\) changes from negative to positive at \(x=3\).</li>
+      <li><strong>A</strong> — Minimum value is \(4\) at \(x=2\).</li>
+      <li><strong>D</strong> — MVT gives \(c=e-1\).</li>
+      <li><strong>B</strong> — Average rate of change is \(2\).</li>
+      <li><strong>A</strong> — \(v(t)<0\) on \((1,3)\).</li>
+      <li><strong>C</strong> — \(f'\) changes \(+\) to \(-\) at \(2\) and \(-\) to \(+\) at \(5\).</li>
+      <li><strong>D</strong> — Maximum area is \(25\).</li>
+      <li><strong>B</strong> — \(f''<0\) on \((-1,1)\).</li>
+      <li><strong>A</strong> — \(f'\) has a critical point at \(x=e^{-1}\), and \(f''>0\).</li>
+      <li><strong>C</strong> — \(f''<0\) for \(x>-1\).</li>
+      <li><strong>D</strong> — Only \(x^3\) is differentiable everywhere on \((-1,1)\).</li>
+      <li><strong>B</strong> — \(h'(-1)=2f'(1)\), and \(f'(1)<0\).</li>
+      <li><strong>C</strong> — \(f'(1)=0\) gives \(k=-4\).</li>
+      <li><strong>A</strong> — \(f''\) changes sign at \(x=2\).</li>
+      <li><strong>D</strong> — Extreme Value Theorem.</li>
+      <li><strong>B</strong> — \(f'(2)=0\) gives \(a=16\).</li>
+    </ol>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+  const totalQuestions = 20;
+  let score = 0;
+  const answered = {};
+
+  function selectOption(questionNumber, letter) {
+    if (answered[questionNumber]) return;
+    answered[questionNumber] = true;
+
+    const card = document.getElementById('q' + questionNumber);
+    const correctLetter = card.dataset.answer;
+    const buttons = card.querySelectorAll('.option-btn');
+
+    buttons.forEach(function(btn) {
+      btn.disabled = true;
+      if (btn.dataset.letter === correctLetter) {
+        btn.classList.add('correct');
+      }
+      if (btn.dataset.letter === letter && letter !== correctLetter) {
+        btn.classList.add('incorrect');
+      }
+    });
+
+    const feedback = document.getElementById('feedback-' + questionNumber);
+    if (letter === correctLetter) {
+      score++;
+      feedback.textContent = 'Correct!';
+      feedback.className = 'feedback correct-feedback';
+    } else {
+      feedback.textContent = 'Incorrect. The correct answer is ' + correctLetter + '.';
+      feedback.className = 'feedback incorrect-feedback';
+    }
+
+    document.getElementById('score').textContent = 'Score: ' + score + ' / ' + totalQuestions;
+  }
+
+  function toggleExplanation(questionNumber) {
+    const explanation = document.getElementById('explanation-' + questionNumber);
+    const button = document.getElementById('toggle-' + questionNumber);
+    explanation.classList.toggle('show');
+    button.textContent = explanation.classList.contains('show') ? 'Hide Explanation' : 'Show Explanation';
+  }
+
+  function toggleAllExplanations() {
+    const explanations = Array.from(document.querySelectorAll('.explanation'));
+    const anyHidden = explanations.some(function(exp) {
+      return !exp.classList.contains('show');
+    });
+
+    explanations.forEach(function(exp) {
+      exp.classList.toggle('show', anyHidden);
+    });
+
+    document.querySelectorAll('.explain-toggle').forEach(function(btn) {
+      btn.textContent = anyHidden ? 'Hide Explanation' : 'Show Explanation';
+    });
+
+    const globalButton = document.getElementById('toggleAllBtn');
+    globalButton.textContent = anyHidden ? 'Hide All Explanations' : 'Show All Explanations';
+  }
+
+  function resetQuiz() {
+    score = 0;
+    Object.keys(answered).forEach(function(key) {
+      delete answered[key];
+    });
+
+    document.getElementById('score').textContent = 'Score: 0 / ' + totalQuestions;
+
+    document.querySelectorAll('.option-btn').forEach(function(btn) {
+      btn.disabled = false;
+      btn.classList.remove('correct', 'incorrect');
+    });
+
+    document.querySelectorAll('.feedback').forEach(function(feedback) {
+      feedback.textContent = '';
+      feedback.className = 'feedback';
+    });
+
+    document.querySelectorAll('.explanation').forEach(function(exp) {
+      exp.classList.remove('show');
+    });
+
+    document.querySelectorAll('.explain-toggle').forEach(function(btn) {
+      btn.textContent = 'Show Explanation';
+    });
+
+    document.getElementById('toggleAllBtn').textContent = 'Toggle All Explanations';
+  }
+
+  window.addEventListener('load', function() {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '\\(', right: '\\)', display: false },
+        { left: '\\[', right: '\\]', display: true }
+      ],
+      throwOnError: false
+    });
+  });
+</script>
+</body>
+</html>
