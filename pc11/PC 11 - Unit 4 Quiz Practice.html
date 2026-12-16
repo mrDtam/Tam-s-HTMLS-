@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pre-Calculus 11 — Quadratic Functions and Equations Part 2</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- KaTeX (Synchronous, NO defer/async, NO SRI hashes) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --sgsred: #C8102E;
+      --sgsred-dark: #A50D26;
+      --sgsred-tint: #FDF2F4;
+      --sgsblack: #2C2A29;
+      --sgsbg: #F8F7F6;
+      --sgscard: #FFFFFF;
+      --sgscorrect: #1B7A43;
+      --sgscorrect-tint: #EEF8F2;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--sgsbg);
+      color: var(--sgsblack);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Prevent horizontal overflow for display math */
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.25rem 0;
+    }
+
+    /* Responsive SVG containers */
+    .svg-wrap svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Question nav button states */
+    .nav-pill {
+      transition: all 0.15s ease;
+    }
+    .nav-pill.state-unanswered {
+      background-color: #FFFFFF;
+      color: #2C2A29;
+      border-color: #D6D3D1;
+    }
+    .nav-pill.state-correct {
+      background-color: #EEF8F2;
+      color: #1B7A43;
+      border-color: #1B7A43;
+    }
+    .nav-pill.state-incorrect {
+      background-color: #FDF2F4;
+      color: #C8102E;
+      border-color: #C8102E;
+    }
+    .nav-pill.is-current {
+      background-color: #C8102E !important;
+      color: #FFFFFF !important;
+      border-color: #C8102E !important;
+      box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.22);
+      font-weight: 700;
+    }
+
+    /* MC option button styling */
+    .mc-option {
+      transition: all 0.15s ease;
+    }
+    .mc-option:hover:not(:disabled) {
+      border-color: #C8102E;
+      background-color: #FDF2F4;
+    }
+    .mc-option.opt-correct {
+      border-color: #1B7A43 !important;
+      background-color: #EEF8F2 !important;
+      box-shadow: 0 0 0 2px rgba(27, 122, 67, 0.18);
+    }
+    .mc-option.opt-incorrect {
+      border-color: #C8102E !important;
+      background-color: #FDF2F4 !important;
+      box-shadow: 0 0 0 2px rgba(200, 16, 46, 0.18);
+    }
+
+    /* Print view hidden on screen */
+    #print-view {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background-color: #FFFFFF !important;
+        color: #000000 !important;
+        font-size: 10.5pt;
+      }
+      #app-shell {
+        display: none !important;
+      }
+      #print-view {
+        display: block !important;
+      }
+      .print-q-block {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .answer-key-page {
+        page-break-before: always;
+        break-before: page;
+      }
+      .print-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .print-table th,
+      .print-table td {
+        border: 1px solid #A8A29E;
+        padding: 6px 8px;
+        text-align: left;
+        vertical-align: top;
+        font-size: 9.5pt;
+      }
+      .print-table th {
+        background-color: #2C2A29 !important;
+        color: #FFFFFF !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- ==================== INTERACTIVE APP SHELL ==================== -->
+  <div id="app-shell" class="min-h-screen flex flex-col">
+
+    <!-- Top Header Bar -->
+    <header class="bg-[#2C2A29] text-white border-b-4 border-[#C8102E] sticky top-0 z-40 shadow-md">
+      <div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-lg bg-[#C8102E] flex items-center justify-center font-extrabold text-sm tracking-tight shrink-0 shadow">
+            PC11
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-bold leading-tight truncate">
+              Pre-Calculus 11 — Quadratic Functions and Equations Part 2
+            </h1>
+            <p class="text-[11px] sm:text-xs text-stone-300 mt-0.5">
+              Interactive Practice Quiz · 20 Questions · Levels 1–4
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div id="score-badge" class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-xs sm:text-sm font-semibold flex items-center gap-2">
+            <span>Score: <span id="score-num" class="text-[#FF8A9B] font-bold">0</span> / 20</span>
+            <span class="text-stone-400">|</span>
+            <span class="text-stone-200"><span id="answered-num">0</span>/20 done</span>
+          </div>
+          <button id="print-quiz-btn" type="button"
+            class="px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg bg-[#C8102E] hover:bg-[#A50D26] text-white text-xs sm:text-sm font-semibold transition cursor-pointer shadow-sm">
+            Print Quiz
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-4xl w-full mx-auto px-4 py-5 flex-1">
+
+      <!-- Top Question Navigation Bar -->
+      <section id="nav-section" class="bg-white border border-stone-200 rounded-xl p-3 sm:p-4 mb-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Question Navigator</span>
+          <div class="flex items-center gap-3 text-[11px] text-stone-500">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#C8102E] inline-block"></span> Current</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#1B7A43] inline-block"></span> Correct</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#FDF2F4] border border-[#C8102E] inline-block"></span> Incorrect</span>
+          </div>
+        </div>
+        <div id="question-nav-bar" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5 sm:gap-2">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- Active Question Card -->
+      <section id="quiz-view">
+        <div id="question-card" class="bg-white border border-stone-200 rounded-xl shadow-sm p-5 sm:p-7">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Bottom Navigation Controls -->
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <button id="prev-btn" type="button"
+            class="px-4 py-2.5 rounded-lg border border-stone-300 bg-white hover:bg-stone-100 text-[#2C2A29] text-sm font-semibold transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+            ← Previous
+          </button>
+
+          <div class="flex items-center gap-2.5">
+            <button id="next-btn" type="button"
+              class="px-5 py-2.5 rounded-lg bg-[#2C2A29] hover:bg-black text-white text-sm font-semibold transition cursor-pointer">
+              Next Question →
+            </button>
+            <button id="finish-btn" type="button"
+              class="hidden px-5 py-2.5 rounded-lg bg-[#C8102E] hover:bg-[#A50D26] text-white text-sm font-semibold transition cursor-pointer shadow-sm">
+              Finish &amp; View Summary
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final Summary View -->
+      <section id="summary-view" class="hidden space-y-5">
+        <!-- Populated dynamically -->
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-stone-500 py-5 border-t border-stone-200 bg-white/60 mt-8">
+      Pre-Calculus 11 · Quadratic Functions and Equations Part 2 · All progress is stored locally in this page.
+    </footer>
+  </div>
+
+  <!-- ==================== PRINT VIEW (Hidden on screen) ==================== -->
+  <div id="print-view" class="max-w-4xl mx-auto p-4">
+    <!-- Populated dynamically before window.print() -->
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SVG PARABOLA GRAPH HELPER
+    // =========================================================================
+    let svgClipCounter = 0;
+
+    function makeParabolaSVG({
+      a,
+      p,
+      q,
+      xMin = -5,
+      xMax = 5,
+      yMin = -5,
+      yMax = 5,
+      width = 340,
+      height = 280,
+      highlightPoints = []
+    }) {
+      svgClipCounter += 1;
+      const clipId = `parabola-clip-${svgClipCounter}`;
+      const padLeft = 32;
+      const padRight = 22;
+      const padTop = 22;
+      const padBottom = 28;
+      const plotW = width - padLeft - padRight;
+      const plotH = height - padTop - padBottom;
+
+      const toX = (x) => padLeft + ((x - xMin) / (xMax - xMin)) * plotW;
+      const toY = (y) => padTop + ((yMax - y) / (yMax - yMin)) * plotH;
+
+      let gridLines = '';
+      // Vertical 1-unit gridlines
+      for (let x = Math.ceil(xMin); x <= Math.floor(xMax); x++) {
+        const sx = toX(x).toFixed(2);
+        gridLines += `<line x1="${sx}" y1="${padTop}" x2="${sx}" y2="${padTop + plotH}" stroke="#E7E5E4" stroke-width="1"/>`;
+      }
+      // Horizontal 1-unit gridlines
+      for (let y = Math.ceil(yMin); y <= Math.floor(yMax); y++) {
+        const sy = toY(y).toFixed(2);
+        gridLines += `<line x1="${padLeft}" y1="${sy}" x2="${padLeft + plotW}" y2="${sy}" stroke="#E7E5E4" stroke-width="1"/>`;
+      }
+
+      // Axes (clamped if 0 is outside range, though all our graphs include 0)
+      const xAxisY = Math.min(Math.max(toY(0), padTop), padTop + plotH);
+      const yAxisX = Math.min(Math.max(toX(0), padLeft), padLeft + plotW);
+
+      let axes = '';
+      // x-axis
+      axes += `<line x1="${padLeft}" y1="${xAxisY.toFixed(2)}" x2="${(padLeft + plotW + 6).toFixed(2)}" y2="${xAxisY.toFixed(2)}" stroke="#2C2A29" stroke-width="1.6"/>`;
+      axes += `<polygon points="${(padLeft + plotW + 9).toFixed(2)},${xAxisY.toFixed(2)} ${(padLeft + plotW + 2).toFixed(2)},${(xAxisY - 3.5).toFixed(2)} ${(padLeft + plotW + 2).toFixed(2)},${(xAxisY + 3.5).toFixed(2)}" fill="#2C2A29"/>`;
+      axes += `<text x="${(padLeft + plotW + 12).toFixed(2)}" y="${(xAxisY + 4).toFixed(2)}" font-size="11" font-style="italic" font-weight="700" fill="#2C2A29">x</text>`;
+
+      // y-axis
+      axes += `<line x1="${yAxisX.toFixed(2)}" y1="${(padTop + plotH).toFixed(2)}" x2="${yAxisX.toFixed(2)}" y2="${(padTop - 6).toFixed(2)}" stroke="#2C2A29" stroke-width="1.6"/>`;
+      axes += `<polygon points="${yAxisX.toFixed(2)},${(padTop - 9).toFixed(2)} ${(yAxisX - 3.5).toFixed(2)},${(padTop - 2).toFixed(2)} ${(yAxisX + 3.5).toFixed(2)},${(padTop - 2).toFixed(2)}" fill="#2C2A29"/>`;
+      axes += `<text x="${(yAxisX + 6).toFixed(2)}" y="${(padTop - 5).toFixed(2)}" font-size="11" font-style="italic" font-weight="700" fill="#2C2A29">y</text>`;
+
+      // Tick labels
+      const xSpan = xMax - xMin;
+      const ySpan = yMax - yMin;
+      const xStep = xSpan > 10 ? 2 : 1;
+      const yStep = ySpan > 10 ? 2 : 1;
+      const fontSize = width < 230 ? 8.5 : 10;
+
+      let ticks = '';
+      for (let x = Math.ceil(xMin); x <= Math.floor(xMax); x++) {
+        if (x === 0 || x % xStep !== 0) continue;
+        const sx = toX(x).toFixed(2);
+        ticks += `<line x1="${sx}" y1="${(xAxisY - 3).toFixed(2)}" x2="${sx}" y2="${(xAxisY + 3).toFixed(2)}" stroke="#2C2A29" stroke-width="1.2"/>`;
+        ticks += `<text x="${sx}" y="${(xAxisY + 13).toFixed(2)}" font-size="${fontSize}" text-anchor="middle" fill="#44403C">${x}</text>`;
+      }
+      for (let y = Math.ceil(yMin); y <= Math.floor(yMax); y++) {
+        if (y === 0 || y % yStep !== 0) continue;
+        const sy = toY(y).toFixed(2);
+        ticks += `<line x1="${(yAxisX - 3).toFixed(2)}" y1="${sy}" x2="${(yAxisX + 3).toFixed(2)}" y2="${sy}" stroke="#2C2A29" stroke-width="1.2"/>`;
+        ticks += `<text x="${(yAxisX - 6).toFixed(2)}" y="${(parseFloat(sy) + 3.5).toFixed(2)}" font-size="${fontSize}" text-anchor="end" fill="#44403C">${y}</text>`;
+      }
+
+      // Smooth parabola path sampled at step = 0.05
+      const step = 0.05;
+      let pathD = '';
+      let started = false;
+      for (let x = xMin - 0.5; x <= xMax + 0.5001; x += step) {
+        const y = a * (x - p) * (x - p) + q;
+        const sx = toX(x);
+        const sy = toY(y);
+        // Keep coordinates reasonable for SVG rendering
+        if (sy > -400 && sy < height + 400) {
+          pathD += (started ? ' L ' : 'M ') + `${sx.toFixed(2)} ${sy.toFixed(2)}`;
+          started = true;
+        } else {
+          started = false;
+        }
+      }
+
+      // Optional highlight dots (no equation or coordinate labels)
+      let dots = '';
+      const dotR = width < 230 ? 3.5 : 4.5;
+      (highlightPoints || []).forEach(([hx, hy]) => {
+        const sx = toX(hx).toFixed(2);
+        const sy = toY(hy).toFixed(2);
+        dots += `<circle cx="${sx}" cy="${sy}" r="${dotR}" fill="#2C2A29" stroke="#FFFFFF" stroke-width="1.6"/>`;
+      });
+
+      return `
+        <svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Coordinate plane showing a parabola">
+          <defs>
+            <clipPath id="${clipId}">
+              <rect x="${padLeft}" y="${padTop}" width="${plotW}" height="${plotH}"/>
+            </clipPath>
+          </defs>
+          <rect x="${padLeft}" y="${padTop}" width="${plotW}" height="${plotH}" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="1"/>
+          ${gridLines}
+          ${axes}
+          ${ticks}
+          <g clip-path="url(#${clipId})">
+            <path d="${pathD}" fill="none" stroke="#C8102E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          ${dots}
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 2. QUIZ DATA (EXACT 20 QUESTIONS)
+    // =========================================================================
+    const QUESTIONS = [
+      {
+        id: 1,
+        level: 'Level 1–2',
+        skill: 'Identify properties of quadratics given graph',
+        type: 'mc',
+        svg: { a: 1, p: 2, q: -3, xMin: -2, xMax: 6, yMin: -5, yMax: 5, highlightPoints: [[2, -3]] },
+        prompt: 'The graph of a quadratic function is shown below. What is the range of this function?',
+        options: [
+          { key: 'a', text: '$y \\ge -3$' },
+          { key: 'b', text: '$y \\le -3$' },
+          { key: 'c', text: '$y \\ge 2$' },
+          { key: 'd', text: '$y \\in \\mathbb{R}$' }
+        ],
+        correct: 'a',
+        answerText: '(a) $y \\ge -3$',
+        explanation: 'The parabola opens upward and has its lowest point (vertex) at $(2, -3)$. Therefore, all $y$-values are greater than or equal to $-3$, giving the range $y \\ge -3$.'
+      },
+      {
+        id: 2,
+        level: 'Level 1–2',
+        skill: 'Identify properties of quadratics given graph',
+        type: 'numeric',
+        svg: { a: -1, p: -1, q: 4, xMin: -5, xMax: 3, yMin: -3, yMax: 6, highlightPoints: [[-1, 4]] },
+        prompt: 'From the graph of the quadratic function shown below, state the maximum value of the function.',
+        fields: [{ label: 'Maximum value =', answer: 4, display: '4' }],
+        answerText: '$4$',
+        explanation: 'The parabola opens downward with its vertex at $(-1, 4)$. The maximum value is the $y$-coordinate of the vertex, which is $4$.'
+      },
+      {
+        id: 3,
+        level: 'Level 1–2',
+        skill: 'Identify properties of quadratics given graph',
+        type: 'mc',
+        svg: { a: 0.5, p: -3, q: -2, xMin: -7, xMax: 1, yMin: -4, yMax: 4, highlightPoints: [[-3, -2]] },
+        prompt: 'Use the graph below to identify the equation of the axis of symmetry and the coordinates of the vertex.',
+        options: [
+          { key: 'a', text: 'Axis of symmetry: $x = -3$; Vertex: $(-3, -2)$' },
+          { key: 'b', text: 'Axis of symmetry: $x = 3$; Vertex: $(3, -2)$' },
+          { key: 'c', text: 'Axis of symmetry: $y = -2$; Vertex: $(-3, -2)$' },
+          { key: 'd', text: 'Axis of symmetry: $x = -2$; Vertex: $(-2, -3)$' }
+        ],
+        correct: 'a',
+        answerText: '(a) $x = -3$; $(-3, -2)$',
+        explanation: 'The lowest point of the parabola is the vertex $(-3, -2)$. The vertical line passing through the vertex is the axis of symmetry, $x = -3$.'
+      },
+      {
+        id: 4,
+        level: 'Level 1–2',
+        skill: 'State properties of quadratics given function in vertex form',
+        type: 'numeric',
+        svg: null,
+        prompt: 'Consider the quadratic function $f(x) = -3(x - 4)^2 + 7$. Enter the coordinates of the vertex $(p, q)$.',
+        fields: [
+          { label: '$p =$', answer: 4, display: '4' },
+          { label: '$q =$', answer: 7, display: '7' }
+        ],
+        answerText: '$p = 4,\\; q = 7$',
+        explanation: 'Comparing $f(x) = -3(x - 4)^2 + 7$ to vertex form $f(x) = a(x - p)^2 + q$, we read $p = 4$ and $q = 7$, so the vertex is $(4, 7)$.'
+      },
+      {
+        id: 5,
+        level: 'Level 1–2',
+        skill: 'State properties of quadratics given function in vertex form',
+        type: 'mc',
+        svg: null,
+        prompt: 'For the quadratic function $y = \\frac{2}{3}(x + 5)^2 - 8$, which statement is correct?',
+        options: [
+          { key: 'a', text: 'Opens upward, minimum value of $-8$, axis of symmetry $x = -5$' },
+          { key: 'b', text: 'Opens upward, minimum value of $-8$, axis of symmetry $x = 5$' },
+          { key: 'c', text: 'Opens downward, maximum value of $-8$, axis of symmetry $x = -5$' },
+          { key: 'd', text: 'Opens upward, minimum value of $8$, axis of symmetry $x = -5$' }
+        ],
+        correct: 'a',
+        answerText: '(a) Opens upward, min $-8$, $x = -5$',
+        explanation: 'Since $a = \\frac{2}{3} > 0$, the parabola opens upward and has a minimum value. Writing $(x + 5)^2$ as $(x - (-5))^2$ gives vertex $(-5, -8)$, so the minimum value is $-8$ and the axis of symmetry is $x = -5$.'
+      },
+      {
+        id: 6,
+        level: 'Level 1–2',
+        skill: 'State properties of quadratics given function in vertex form',
+        type: 'numeric',
+        svg: null,
+        prompt: 'Find the $y$-intercept of the quadratic function $g(x) = 2(x + 3)^2 - 5$. Enter the $y$-coordinate as a number.',
+        fields: [{ label: '$y$-intercept =', answer: 13, display: '13' }],
+        answerText: '$13$',
+        explanation: 'Set $x = 0$: $g(0) = 2(0 + 3)^2 - 5 = 2(9) - 5 = 18 - 5 = 13$.'
+      },
+      {
+        id: 7,
+        level: 'Level 1–2',
+        skill: 'State properties of quadratics given function in vertex form',
+        type: 'mc',
+        svg: null,
+        prompt: 'How many $x$-intercepts does the graph of $y = -4(x - 1)^2 - 6$ have?',
+        options: [
+          { key: 'a', text: '$0$' },
+          { key: 'b', text: '$1$' },
+          { key: 'c', text: '$2$' },
+          { key: 'd', text: 'Infinitely many' }
+        ],
+        correct: 'a',
+        answerText: '(a) $0$',
+        explanation: 'The vertex is $(1, -6)$, which lies below the $x$-axis. Since $a = -4 < 0$, the parabola opens downward away from the $x$-axis, so it has $0$ $x$-intercepts.'
+      },
+      {
+        id: 8,
+        level: 'Level 1–2',
+        skill: 'Sketch a quadratic function in vertex form',
+        type: 'mc-svg',
+        svg: null,
+        prompt: 'Which graph correctly sketches the quadratic function $y = -2(x - 1)^2 + 3$?',
+        options: [
+          { key: 'a', svg: { a: -2, p: 1, q: 3, xMin: -4, xMax: 4, yMin: -5, yMax: 5, width: 220, height: 185, highlightPoints: [[1, 3]] } },
+          { key: 'b', svg: { a: -2, p: -1, q: 3, xMin: -4, xMax: 4, yMin: -5, yMax: 5, width: 220, height: 185, highlightPoints: [[-1, 3]] } },
+          { key: 'c', svg: { a: 2, p: 1, q: 3, xMin: -4, xMax: 4, yMin: -5, yMax: 5, width: 220, height: 185, highlightPoints: [[1, 3]] } },
+          { key: 'd', svg: { a: -2, p: 1, q: -3, xMin: -4, xMax: 4, yMin: -5, yMax: 5, width: 220, height: 185, highlightPoints: [[1, -3]] } }
+        ],
+        correct: 'a',
+        answerText: '(a)',
+        explanation: 'The vertex is $(1, 3)$ and $a = -2 < 0$, so the parabola opens downward and passes through $(0, 1)$ and $(2, 1)$. Only graph (a) matches these features.'
+      },
+      {
+        id: 9,
+        level: 'Level 1–2',
+        skill: 'Sketch a quadratic function in vertex form',
+        type: 'mc-svg',
+        svg: null,
+        prompt: 'Which graph correctly represents the sketch of $y = \\frac{1}{2}(x + 2)^2 - 1$?',
+        options: [
+          { key: 'a', svg: { a: 0.5, p: 2, q: -1, xMin: -5, xMax: 5, yMin: -3, yMax: 5, width: 220, height: 185, highlightPoints: [[2, -1]] } },
+          { key: 'b', svg: { a: 0.5, p: -2, q: -1, xMin: -5, xMax: 5, yMin: -3, yMax: 5, width: 220, height: 185, highlightPoints: [[-2, -1]] } },
+          { key: 'c', svg: { a: 2, p: -2, q: -1, xMin: -5, xMax: 5, yMin: -3, yMax: 5, width: 220, height: 185, highlightPoints: [[-2, -1]] } },
+          { key: 'd', svg: { a: -0.5, p: -2, q: 1, xMin: -5, xMax: 5, yMin: -3, yMax: 5, width: 220, height: 185, highlightPoints: [[-2, 1]] } }
+        ],
+        correct: 'b',
+        answerText: '(b)',
+        explanation: 'The vertex is $(-2, -1)$ and $a = \\frac{1}{2} > 0$, so the parabola opens upward and is wider than $y = x^2$, passing through $(0, 1)$ and $(-4, 1)$. Graph (b) is correct.'
+      },
+      {
+        id: 10,
+        level: 'Level 1–2',
+        skill: 'Sketch a quadratic function in vertex form',
+        type: 'numeric',
+        svg: null,
+        prompt: 'When sketching $y = 3(x - 2)^2 - 4$, a student plots the vertex at $(2, -4)$ and then moves $1$ unit to the right of the vertex. What is the $y$-coordinate of this point?',
+        fields: [{ label: '$y =$', answer: -1, display: '-1' }],
+        answerText: '$-1$',
+        explanation: 'Moving $1$ unit right from $x = 2$ gives $x = 3$. Substituting $x = 3$ gives $y = 3(3 - 2)^2 - 4 = 3(1) - 4 = -1$.'
+      },
+      {
+        id: 11,
+        level: 'Level 3–4',
+        skill: 'State transformations using correct language',
+        type: 'mc',
+        svg: null,
+        prompt: 'Which statement accurately describes the transformations applied to the graph of $y = x^2$ to obtain $y = -3(x + 2)^2 + 5$?',
+        options: [
+          { key: 'a', text: 'Vertical stretch by a factor of $3$, reflection in the $x$-axis, horizontal translation $2$ units left, vertical translation $5$ units up.' },
+          { key: 'b', text: 'Vertical stretch by a factor of $3$, reflection in the $y$-axis, horizontal translation $2$ units right, vertical translation $5$ units up.' },
+          { key: 'c', text: 'Vertical compression by a factor of $\\frac{1}{3}$, reflection in the $x$-axis, horizontal translation $2$ units left, vertical translation $5$ units up.' },
+          { key: 'd', text: 'Vertical stretch by a factor of $3$, reflection in the $x$-axis, horizontal translation $2$ units right, vertical translation $5$ units up.' }
+        ],
+        correct: 'a',
+        answerText: '(a)',
+        explanation: '$a = -3$ causes a vertical stretch by a factor of $3$ and a reflection in the $x$-axis. $(x + 2)$ translates the graph $2$ units left, and $+5$ translates it $5$ units up.'
+      },
+      {
+        id: 12,
+        level: 'Level 3–4',
+        skill: 'State transformations using correct language',
+        type: 'mc',
+        svg: null,
+        prompt: 'Describe the transformations that map the parent function $y = x^2$ onto $y = \\frac{1}{4}(x - 6)^2 - 3$.',
+        options: [
+          { key: 'a', text: 'Vertical stretch by a factor of $4$, horizontal translation $6$ units right, vertical translation $3$ units down.' },
+          { key: 'b', text: 'Vertical compression by a factor of $\\frac{1}{4}$, horizontal translation $6$ units left, vertical translation $3$ units down.' },
+          { key: 'c', text: 'Vertical compression by a factor of $\\frac{1}{4}$, horizontal translation $6$ units right, vertical translation $3$ units down.' },
+          { key: 'd', text: 'Vertical compression by a factor of $\\frac{1}{4}$, reflection in the $x$-axis, horizontal translation $6$ units right, vertical translation $3$ units down.' }
+        ],
+        correct: 'c',
+        answerText: '(c)',
+        explanation: '$a = \\frac{1}{4}$ gives a vertical compression by a factor of $\\frac{1}{4}$ (no reflection since $a > 0$), $p = 6$ translates $6$ units right, and $q = -3$ translates $3$ units down.'
+      },
+      {
+        id: 13,
+        level: 'Level 3–4',
+        skill: 'State transformations using correct language',
+        type: 'numeric',
+        svg: null,
+        prompt: 'The graph of $y = x^2$ is reflected in the $x$-axis, vertically stretched by a factor of $2$, translated $4$ units left, and translated $9$ units down. Write the resulting equation in vertex form $y = a(x - p)^2 + q$ by entering $a$, $p$, and $q$.',
+        fields: [
+          { label: '$a =$', answer: -2, display: '-2' },
+          { label: '$p =$', answer: -4, display: '-4' },
+          { label: '$q =$', answer: -9, display: '-9' }
+        ],
+        answerText: '$a = -2,\\; p = -4,\\; q = -9$',
+        explanation: 'Reflection in the $x$-axis and vertical stretch by $2$ give $a = -2$. Translating $4$ units left gives $p = -4$, and $9$ units down gives $q = -9$, yielding $y = -2(x + 4)^2 - 9$.'
+      },
+      {
+        id: 14,
+        level: 'Level 3–4',
+        skill: 'State transformations using correct language',
+        type: 'mc',
+        svg: null,
+        prompt: 'The graph of $f(x) = 2(x - 1)^2 + 3$ is translated $5$ units to the left and $7$ units down. What is the equation of the new quadratic function?',
+        options: [
+          { key: 'a', text: '$y = 2(x + 4)^2 - 4$' },
+          { key: 'b', text: '$y = 2(x - 6)^2 - 4$' },
+          { key: 'c', text: '$y = 2(x + 4)^2 + 10$' },
+          { key: 'd', text: '$y = 2(x - 4)^2 - 4$' }
+        ],
+        correct: 'a',
+        answerText: '(a) $y = 2(x + 4)^2 - 4$',
+        explanation: 'The original vertex is $(1, 3)$. Translating $5$ units left and $7$ units down moves the vertex to $(1 - 5, 3 - 7) = (-4, -4)$, while $a = 2$ stays unchanged: $y = 2(x + 4)^2 - 4$.'
+      },
+      {
+        id: 15,
+        level: 'Level 3–4',
+        skill: 'Finding equations of parabolas given the graph or points',
+        type: 'numeric',
+        svg: { a: 2, p: 1, q: -2, xMin: -3, xMax: 5, yMin: -3, yMax: 7, highlightPoints: [[1, -2], [3, 6]] },
+        prompt: 'The graph of $y = a(x - p)^2 + q$ shown below has its vertex at $(1, -2)$ and passes through the point $(3, 6)$. Determine the values of $a$, $p$, and $q$.',
+        fields: [
+          { label: '$a =$', answer: 2, display: '2' },
+          { label: '$p =$', answer: 1, display: '1' },
+          { label: '$q =$', answer: -2, display: '-2' }
+        ],
+        answerText: '$a = 2,\\; p = 1,\\; q = -2$',
+        explanation: 'Using vertex $(1, -2)$, $y = a(x - 1)^2 - 2$. Substitute $(3, 6)$: $6 = a(3 - 1)^2 - 2 \\Rightarrow 8 = 4a \\Rightarrow a = 2$. Thus $a = 2, p = 1, q = -2$.'
+      },
+      {
+        id: 16,
+        level: 'Level 3–4',
+        skill: 'Finding equations of parabolas given the graph or points',
+        type: 'mc',
+        svg: { a: -1, p: -2, q: 5, xMin: -6, xMax: 2, yMin: -2, yMax: 6, highlightPoints: [[-2, 5], [0, 1]] },
+        prompt: 'Determine the equation of the parabola shown in the graph below.',
+        options: [
+          { key: 'a', text: '$y = -(x + 2)^2 + 5$' },
+          { key: 'b', text: '$y = -(x - 2)^2 + 5$' },
+          { key: 'c', text: '$y = -2(x + 2)^2 + 5$' },
+          { key: 'd', text: '$y = (x + 2)^2 + 5$' }
+        ],
+        correct: 'a',
+        answerText: '(a) $y = -(x + 2)^2 + 5$',
+        explanation: 'The vertex is $(-2, 5)$ and the parabola passes through $(0, 1)$. Substituting into $y = a(x + 2)^2 + 5$: $1 = a(0 + 2)^2 + 5 \\Rightarrow -4 = 4a \\Rightarrow a = -1$. Hence $y = -(x + 2)^2 + 5$.'
+      },
+      {
+        id: 17,
+        level: 'Level 3–4',
+        skill: 'Finding equations of parabolas given the graph or points',
+        type: 'numeric',
+        svg: null,
+        prompt: 'A parabola has its vertex at $(3, -5)$ and passes through the point $(5, 7)$. When written in vertex form $y = a(x - p)^2 + q$, find the value of $a$.',
+        fields: [{ label: '$a =$', answer: 3, display: '3' }],
+        answerText: '$a = 3$',
+        explanation: 'Substitute vertex $(3, -5)$ into $y = a(x - p)^2 + q$: $y = a(x - 3)^2 - 5$. Plug in $(5, 7)$: $7 = a(5 - 3)^2 - 5 \\Rightarrow 12 = 4a \\Rightarrow a = 3$.'
+      },
+      {
+        id: 18,
+        level: 'Level 3–4',
+        skill: 'Finding equations of parabolas given the graph or points',
+        type: 'mc',
+        svg: null,
+        prompt: 'Find the equation of the quadratic function with vertex $(-4, 6)$ and $y$-intercept $-2$.',
+        options: [
+          { key: 'a', text: '$y = -\\frac{1}{2}(x + 4)^2 + 6$' },
+          { key: 'b', text: '$y = -2(x + 4)^2 + 6$' },
+          { key: 'c', text: '$y = -\\frac{1}{2}(x - 4)^2 + 6$' },
+          { key: 'd', text: '$y = \\frac{1}{2}(x + 4)^2 + 6$' }
+        ],
+        correct: 'a',
+        answerText: '(a) $y = -\\frac{1}{2}(x + 4)^2 + 6$',
+        explanation: 'A $y$-intercept of $-2$ is the point $(0, -2)$. Substitute into $y = a(x + 4)^2 + 6$: $-2 = a(4)^2 + 6 \\Rightarrow -8 = 16a \\Rightarrow a = -\\frac{1}{2}$. Thus $y = -\\frac{1}{2}(x + 4)^2 + 6$.'
+      },
+      {
+        id: 19,
+        level: 'Level 3–4',
+        skill: 'Finding equations of parabolas given the graph or points',
+        type: 'numeric',
+        svg: { a: -0.25, p: 2, q: 4, xMin: -4, xMax: 8, yMin: -2, yMax: 6, highlightPoints: [[2, 4], [-2, 0], [6, 0]] },
+        prompt: 'The parabola shown below has its vertex at $(2, 4)$ and $x$-intercepts at $(-2, 0)$ and $(6, 0)$. Write its equation in vertex form $y = a(x - p)^2 + q$ by entering $a$ (as a fraction or decimal), $p$, and $q$.',
+        fields: [
+          { label: '$a =$', answer: -0.25, display: '-1/4' },
+          { label: '$p =$', answer: 2, display: '2' },
+          { label: '$q =$', answer: 4, display: '4' }
+        ],
+        answerText: '$a = -\\frac{1}{4},\\; p = 2,\\; q = 4$',
+        explanation: 'Using vertex $(2, 4)$, $y = a(x - 2)^2 + 4$. Substitute $(6, 0)$: $0 = a(6 - 2)^2 + 4 \\Rightarrow -4 = 16a \\Rightarrow a = -\\frac{1}{4} = -0.25$. So $a = -\\frac{1}{4}, p = 2, q = 4$.'
+      },
+      {
+        id: 20,
+        level: 'Level 3–4',
+        skill: 'Finding equations of parabolas given the graph or points',
+        type: 'numeric',
+        svg: null,
+        prompt: 'A quadratic function has an axis of symmetry $x = -1$, a minimum value of $-8$, and passes through the point $(1, 4)$. Find the value of the function when $x = 2$.',
+        fields: [{ label: '$f(2) =$', answer: 19, display: '19' }],
+        answerText: '$19$',
+        explanation: 'The vertex is $(-1, -8)$, so $f(x) = a(x + 1)^2 - 8$. Using $(1, 4)$: $4 = a(2)^2 - 8 \\Rightarrow 12 = 4a \\Rightarrow a = 3$. Thus $f(x) = 3(x + 1)^2 - 8$, and $f(2) = 3(2 + 1)^2 - 8 = 3(9) - 8 = 19$.'
+      }
+    ];
+
+    const SKILLS_ORDER = [
+      'Identify properties of quadratics given graph',
+      'State properties of quadratics given function in vertex form',
+      'Sketch a quadratic function in vertex form',
+      'State transformations using correct language',
+      'Finding equations of parabolas given the graph or points'
+    ];
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT & HELPERS
+    // =========================================================================
+    let currentIndex = 0;
+    let showingSummary = false;
+    // responses[qId] = { isCorrect: bool, userDisplay: string, raw: string | string[] }
+    let responses = {};
+
+    function renderMath(el) {
+      if (typeof renderMathInElement === 'function' && el) {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    // Parse decimals or fractions (e.g. "-1/4", " 0.25 ", "-2")
+    function parseNumericInput(str) {
+      if (typeof str !== 'string') return NaN;
+      const cleaned = str.trim().replace(/\s+/g, '');
+      if (!cleaned) return NaN;
+      if (cleaned.includes('/')) {
+        const parts = cleaned.split('/');
+        if (parts.length !== 2) return NaN;
+        const num = Number(parts[0]);
+        const den = Number(parts[1]);
+        if (!Number.isFinite(num) || !Number.isFinite(den) || den === 0) return NaN;
+        return num / den;
+      }
+      const val = Number(cleaned);
+      return Number.isFinite(val) ? val : NaN;
+    }
+
+    function getScoreStats() {
+      let correct = 0;
+      let answered = 0;
+      QUESTIONS.forEach((q) => {
+        const r = responses[q.id];
+        if (r) {
+          answered += 1;
+          if (r.isCorrect) correct += 1;
+        }
+      });
+      return { correct, answered };
+    }
+
+    function updateHeaderScore() {
+      const { correct, answered } = getScoreStats();
+      document.getElementById('score-num').textContent = correct;
+      document.getElementById('answered-num').textContent = answered;
+    }
+
+    // =========================================================================
+    // 4. RENDER NAVIGATION BAR
+    // =========================================================================
+    function renderNavBar() {
+      const nav = document.getElementById('question-nav-bar');
+      nav.innerHTML = '';
+      QUESTIONS.forEach((q, idx) => {
+        const r = responses[q.id];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = q.id;
+        let stateClass = 'state-unanswered';
+        if (r) {
+          stateClass = r.isCorrect ? 'state-correct' : 'state-incorrect';
+        }
+        const currentClass = (!showingSummary && idx === currentIndex) ? 'is-current' : '';
+        btn.className = `nav-pill h-9 rounded-lg border text-xs sm:text-sm font-semibold cursor-pointer ${stateClass} ${currentClass}`;
+        btn.setAttribute('aria-label', `Jump to Question ${q.id}`);
+        btn.addEventListener('click', () => {
+          showingSummary = false;
+          currentIndex = idx;
+          renderApp();
+        });
+        nav.appendChild(btn);
+      });
+    }
+
+    // =========================================================================
+    // 5. RENDER ACTIVE QUESTION
+    // =========================================================================
+    function renderQuestion() {
+      const q = QUESTIONS[currentIndex];
+      const r = responses[q.id];
+      const card = document.getElementById('question-card');
+
+      const levelBadgeClass = q.level === 'Level 1–2'
+        ? 'bg-stone-100 text-[#2C2A29] border-stone-300'
+        : 'bg-[#FDF2F4] text-[#C8102E] border-[#C8102E]/30';
+
+      let html = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b border-stone-200">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-base sm:text-lg font-extrabold text-[#2C2A29]">Question ${q.id} of ${QUESTIONS.length}</span>
+            <span class="px-2.5 py-0.5 text-xs font-bold rounded-full border ${levelBadgeClass}">${q.level}</span>
+          </div>
+          <span class="px-2.5 py-1 text-[11px] sm:text-xs font-medium rounded-lg bg-stone-100 text-stone-700 border border-stone-200">
+            ${q.skill}
+          </span>
+        </div>
+
+        <div class="text-sm sm:text-base text-[#2C2A29] leading-relaxed font-medium mb-4">
+          ${q.prompt}
+        </div>
+      `;
+
+      // Main SVG diagram if required
+      if (q.svg) {
+        html += `
+          <div class="svg-wrap my-4 p-3 bg-[#F8F7F6] border border-stone-200 rounded-xl flex justify-center">
+            ${makeParabolaSVG(q.svg)}
+          </div>
+        `;
+      }
+
+      // Options or Numeric Inputs
+      if (q.type === 'mc') {
+        html += `<div class="space-y-2.5 mt-4">`;
+        q.options.forEach((opt) => {
+          let optClass = 'border-stone-200 bg-white';
+          if (r) {
+            if (opt.key === q.correct) optClass = 'opt-correct';
+            else if (opt.key === r.raw && !r.isCorrect) optClass = 'opt-incorrect';
+          }
+          html += `
+            <button type="button" data-opt="${opt.key}" ${r ? 'disabled' : ''}
+              class="mc-option w-full text-left p-3.5 rounded-xl border-2 flex items-start gap-3 cursor-pointer disabled:cursor-default ${optClass}">
+              <span class="w-7 h-7 rounded-lg bg-stone-100 border border-stone-300 text-[#2C2A29] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 uppercase">
+                ${opt.key}
+              </span>
+              <span class="text-sm sm:text-base text-[#2C2A29] leading-snug">${opt.text}</span>
+            </button>
+          `;
+        });
+        html += `</div>`;
+      } else if (q.type === 'mc-svg') {
+        html += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">`;
+        q.options.forEach((opt) => {
+          let optClass = 'border-stone-200 bg-white';
+          if (r) {
+            if (opt.key === q.correct) optClass = 'opt-correct';
+            else if (opt.key === r.raw && !r.isCorrect) optClass = 'opt-incorrect';
+          }
+          html += `
+            <button type="button" data-opt="${opt.key}" ${r ? 'disabled' : ''}
+              class="mc-option p-3 rounded-xl border-2 flex flex-col items-center gap-2 cursor-pointer disabled:cursor-default ${optClass}">
+              <div class="w-full flex items-center justify-between">
+                <span class="w-7 h-7 rounded-lg bg-stone-100 border border-stone-300 text-[#2C2A29] font-bold text-xs flex items-center justify-center uppercase">
+                  ${opt.key}
+                </span>
+                <span class="text-xs text-stone-400 font-medium">Option (${opt.key})</span>
+              </div>
+              <div class="svg-wrap w-full">
+                ${makeParabolaSVG(opt.svg)}
+              </div>
+            </button>
+          `;
+        });
+        html += `</div>`;
+      } else if (q.type === 'numeric') {
+        html += `
+          <form id="numeric-form" class="mt-4 space-y-4">
+            <div class="flex flex-wrap items-center gap-3">
+        `;
+        q.fields.forEach((f, idx) => {
+          const val = r ? (r.raw[idx] || '') : '';
+          html += `
+            <label class="flex items-center gap-2 bg-[#F8F7F6] border border-stone-300 rounded-xl px-3.5 py-2.5">
+              <span class="text-sm sm:text-base font-semibold text-[#2C2A29] whitespace-nowrap">${f.label}</span>
+              <input type="text" inputmode="text" autocomplete="off" data-field-idx="${idx}" value="${val}" ${r ? 'disabled' : ''}
+                placeholder="Enter value"
+                class="numeric-input w-28 sm:w-32 px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white text-sm sm:text-base font-semibold text-[#2C2A29] focus:outline-none focus:border-[#C8102E] focus:ring-2 focus:ring-[#C8102E]/20 disabled:bg-stone-100" />
+            </label>
+          `;
+        });
+        html += `
+            </div>
+            <div id="input-error-msg" class="hidden text-xs font-semibold text-[#C8102E]"></div>
+            ${!r ? `
+              <div>
+                <button type="submit"
+                  class="px-5 py-2.5 rounded-lg bg-[#C8102E] hover:bg-[#A50D26] text-white text-sm font-semibold transition cursor-pointer shadow-sm">
+                  Check Answer
+                </button>
+              </div>
+            ` : ''}
+          </form>
+        `;
+      }
+
+      // Immediate Feedback Panel
+      if (r) {
+        const fbBg = r.isCorrect ? 'bg-[#EEF8F2] border-[#1B7A43]' : 'bg-[#FDF2F4] border-[#C8102E]';
+        const fbTitleColor = r.isCorrect ? 'text-[#1B7A43]' : 'text-[#C8102E]';
+        const fbIcon = r.isCorrect ? '✓ Correct!' : '✕ Incorrect';
+        html += `
+          <div class="mt-5 p-4 rounded-xl border-l-4 border ${fbBg}">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <span class="font-bold text-sm sm:text-base ${fbTitleColor}">${fbIcon}</span>
+              ${!r.isCorrect ? `<span class="text-xs sm:text-sm font-semibold text-[#2C2A29]">Correct Answer: ${q.answerText}</span>` : ''}
+            </div>
+            <p class="text-sm text-[#2C2A29] leading-relaxed">
+              <strong class="font-semibold">Worked Explanation:</strong> ${q.explanation}
+            </p>
+          </div>
+        `;
+      }
+
+      card.innerHTML = html;
+      renderMath(card);
+
+      // Bind MC listeners
+      if ((q.type === 'mc' || q.type === 'mc-svg') && !r) {
+        card.querySelectorAll('.mc-option').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const chosen = btn.getAttribute('data-opt');
+            const isCorrect = chosen === q.correct;
+            responses[q.id] = {
+              isCorrect,
+              raw: chosen,
+              userDisplay: `(${chosen})`
+            };
+            renderApp();
+          });
+        });
+      }
+
+      // Bind Numeric form listener
+      if (q.type === 'numeric' && !r) {
+        const form = document.getElementById('numeric-form');
+        const inputs = Array.from(form.querySelectorAll('.numeric-input'));
+        if (inputs[0]) inputs[0].focus();
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const errEl = document.getElementById('input-error-msg');
+          const rawVals = inputs.map((inp) => inp.value.trim());
+          const parsedVals = rawVals.map(parseNumericInput);
+
+          if (parsedVals.some((v) => Number.isNaN(v))) {
+            errEl.textContent = 'Please enter a valid number or fraction (e.g., -1/4 or -0.25) in every box.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          errEl.classList.add('hidden');
+
+          const isCorrect = q.fields.every((f, idx) => Math.abs(parsedVals[idx] - f.answer) < 1e-6);
+          const userDisplay = q.fields.length === 1
+            ? rawVals[0]
+            : q.fields.map((f, idx) => `${f.label.replace(/\$/g, '')} ${rawVals[idx]}`).join(', ');
+
+          responses[q.id] = {
+            isCorrect,
+            raw: rawVals,
+            userDisplay
+          };
+          renderApp();
+        });
+      }
+
+      // Update Prev / Next / Finish buttons
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const finishBtn = document.getElementById('finish-btn');
+      const { answered } = getScoreStats();
+
+      prevBtn.disabled = currentIndex === 0;
+      if (currentIndex === QUESTIONS.length - 1) {
+        nextBtn.classList.add('hidden');
+        finishBtn.classList.remove('hidden');
+      } else {
+        nextBtn.classList.remove('hidden');
+        if (answered === QUESTIONS.length) {
+          finishBtn.classList.remove('hidden');
+        } else {
+          finishBtn.classList.add('hidden');
+        }
+      }
+    }
+
+    // =========================================================================
+    // 6. RENDER FINAL SUMMARY SCREEN
+    // =========================================================================
+    function renderSummary() {
+      const container = document.getElementById('summary-view');
+      const { correct, answered } = getScoreStats();
+      const pct = Math.round((correct / QUESTIONS.length) * 100);
+
+      // Breakdown by Level
+      const lvl12 = { correct: 0, total: 0 };
+      const lvl34 = { correct: 0, total: 0 };
+      const skillStats = {};
+      SKILLS_ORDER.forEach((s) => { skillStats[s] = { correct: 0, total: 0 }; });
+
+      QUESTIONS.forEach((q) => {
+        const isRight = responses[q.id] && responses[q.id].isCorrect;
+        if (q.level === 'Level 1–2') {
+          lvl12.total += 1;
+          if (isRight) lvl12.correct += 1;
+        } else {
+          lvl34.total += 1;
+          if (isRight) lvl34.correct += 1;
+        }
+        skillStats[q.skill].total += 1;
+        if (isRight) skillStats[q.skill].correct += 1;
+      });
+
+      let html = `
+        <div class="bg-white border border-stone-200 rounded-xl shadow-sm p-6 text-center">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#C8102E] mb-1">Quiz Summary</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#2C2A29]">
+            ${correct} / ${QUESTIONS.length} (${pct}%)
+          </h2>
+          <p class="text-sm text-stone-600 mt-1">
+            You answered ${answered} of ${QUESTIONS.length} questions.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5 max-w-lg mx-auto">
+            <div class="p-3.5 rounded-xl bg-[#F8F7F6] border border-stone-200">
+              <div class="text-xs font-bold uppercase text-stone-500">Level 1–2</div>
+              <div class="text-xl font-extrabold text-[#2C2A29] mt-0.5">${lvl12.correct} / ${lvl12.total}</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#FDF2F4] border border-[#C8102E]/25">
+              <div class="text-xs font-bold uppercase text-[#C8102E]">Level 3–4</div>
+              <div class="text-xl font-extrabold text-[#2C2A29] mt-0.5">${lvl34.correct} / ${lvl34.total}</div>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <button id="retry-quiz-btn" type="button"
+              class="px-5 py-2.5 rounded-lg bg-[#C8102E] hover:bg-[#A50D26] text-white text-sm font-semibold transition cursor-pointer shadow-sm">
+              Retry Quiz
+            </button>
+            <button id="summary-print-btn" type="button"
+              class="px-5 py-2.5 rounded-lg bg-[#2C2A29] hover:bg-black text-white text-sm font-semibold transition cursor-pointer">
+              Print Quiz &amp; Answer Key
+            </button>
+          </div>
+        </div>
+
+        <!-- Skill Breakdown -->
+        <div class="bg-white border border-stone-200 rounded-xl shadow-sm p-5 sm:p-6">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-[#2C2A29] mb-3">Performance by Skill</h3>
+          <div class="space-y-3">
+      `;
+
+      SKILLS_ORDER.forEach((skill) => {
+        const st = skillStats[skill];
+        const spct = Math.round((st.correct / st.total) * 100);
+        html += `
+          <div>
+            <div class="flex justify-between text-xs sm:text-sm font-medium text-[#2C2A29] mb-1">
+              <span>${skill}</span>
+              <span class="font-bold shrink-0 ml-2">${st.correct} / ${st.total} (${spct}%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-stone-200 rounded-full overflow-hidden">
+              <div class="h-full rounded-full transition-all" style="width:${spct}%; background-color:${spct >= 70 ? '#1B7A43' : '#C8102E'};"></div>
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+          </div>
+        </div>
+
+        <!-- Question-by-Question Review -->
+        <div class="bg-white border border-stone-200 rounded-xl shadow-sm p-5 sm:p-6">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-[#2C2A29] mb-3">Question Review</h3>
+          <div class="divide-y divide-stone-200">
+      `;
+
+      QUESTIONS.forEach((q, idx) => {
+        const r = responses[q.id];
+        const statusBadge = !r
+          ? '<span class="px-2 py-0.5 text-xs font-semibold rounded bg-stone-100 text-stone-600">Unanswered</span>'
+          : r.isCorrect
+            ? '<span class="px-2 py-0.5 text-xs font-semibold rounded bg-[#EEF8F2] text-[#1B7A43]">Correct</span>'
+            : '<span class="px-2 py-0.5 text-xs font-semibold rounded bg-[#FDF2F4] text-[#C8102E]">Incorrect</span>';
+
+        html += `
+          <div class="py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="font-bold text-[#2C2A29] w-8">Q${q.id}</span>
+              ${statusBadge}
+              <span class="text-stone-600 truncate">Your answer: <strong class="text-[#2C2A29]">${r ? r.userDisplay : '—'}</strong></span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-stone-600">Correct: <strong class="text-[#2C2A29]">${q.answerText}</strong></span>
+              <button type="button" data-jump="${idx}" class="jump-q-btn text-xs font-semibold text-[#C8102E] hover:underline cursor-pointer">
+                View →
+              </button>
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+          </div>
+        </div>
+      `;
+
+      container.innerHTML = html;
+      renderMath(container);
+
+      document.getElementById('retry-quiz-btn').addEventListener('click', () => {
+        responses = {};
+        currentIndex = 0;
+        showingSummary = false;
+        renderApp();
+      });
+
+      document.getElementById('summary-print-btn').addEventListener('click', triggerPrintQuiz);
+
+      container.querySelectorAll('.jump-q-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentIndex = Number(btn.getAttribute('data-jump'));
+          showingSummary = false;
+          renderApp();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 7. PRINT QUIZ + ANSWER KEY TABLE
+    // =========================================================================
+    function triggerPrintQuiz() {
+      const printView = document.getElementById('print-view');
+      let html = `
+        <div style="border-bottom: 3px solid #C8102E; padding-bottom: 10px; margin-bottom: 18px;">
+          <h1 style="font-size: 16pt; font-weight: 800; color: #2C2A29; margin: 0;">
+            Pre-Calculus 11 — Quadratic Functions and Equations Part 2
+          </h1>
+          <div style="display:flex; justify-content:space-between; margin-top:8px; font-size:10pt; color:#44403C;">
+            <span>Name: ____________________________________</span>
+            <span>Date: ______________________</span>
+            <span>Score: _____ / 20</span>
+          </div>
+        </div>
+      `;
+
+      QUESTIONS.forEach((q) => {
+        html += `
+          <div class="print-q-block" style="margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #E7E5E4;">
+            <div style="font-weight: 700; margin-bottom: 4px; color: #2C2A29;">
+              Question ${q.id} <span style="font-weight: 500; font-size: 9pt; color: #57534E;">[${q.level} · ${q.skill}]</span>
+            </div>
+            <div style="margin-bottom: 8px;">${q.prompt}</div>
+        `;
+
+        if (q.svg) {
+          html += `<div class="svg-wrap" style="margin: 8px 0;">${makeParabolaSVG({ ...q.svg, width: 280, height: 220 })}</div>`;
+        }
+
+        if (q.type === 'mc') {
+          html += `<div style="margin-left: 14px; line-height: 1.65;">`;
+          q.options.forEach((opt) => {
+            html += `<div><strong>(${opt.key})</strong> ${opt.text}</div>`;
+          });
+          html += `</div>`;
+        } else if (q.type === 'mc-svg') {
+          html += `<div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px;">`;
+          q.options.forEach((opt) => {
+            html += `
+              <div style="border:1px solid #D6D3D1; border-radius:6px; padding:6px; text-align:center;">
+                <div style="font-weight:700; text-align:left; font-size:9.5pt;">(${opt.key})</div>
+                <div class="svg-wrap">${makeParabolaSVG({ ...opt.svg, width: 185, height: 150 })}</div>
+              </div>
+            `;
+          });
+          html += `</div>`;
+        } else if (q.type === 'numeric') {
+          html += `<div style="margin-top: 10px; display:flex; flex-wrap:wrap; gap: 20px;">`;
+          q.fields.forEach((f) => {
+            html += `<span><strong>${f.label}</strong> ______________________</span>`;
+          });
+          html += `</div>`;
+        }
+
+        html += `</div>`;
+      });
+
+      // Answer Key Table on the last page
+      html += `
+        <div class="answer-key-page">
+          <div style="border-bottom: 3px solid #C8102E; padding-bottom: 8px; margin-bottom: 14px;">
+            <h2 style="font-size: 14pt; font-weight: 800; color: #2C2A29; margin: 0;">
+              Answer Key — Pre-Calculus 11: Quadratic Functions &amp; Equations Part 2
+            </h2>
+          </div>
+          <table class="print-table">
+            <thead>
+              <tr>
+                <th style="width: 6%;">Q#</th>
+                <th style="width: 24%;">Level &amp; Skill</th>
+                <th style="width: 20%;">Answer</th>
+                <th style="width: 50%;">Key Working</th>
+              </tr>
+            </thead>
+            <tbody>
+      `;
+
+      QUESTIONS.forEach((q) => {
+        html += `
+          <tr>
+            <td><strong>${q.id}</strong></td>
+            <td><strong>${q.level}</strong><br/>${q.skill}</td>
+            <td><strong>${q.answerText}</strong></td>
+            <td>${q.explanation}</td>
+          </tr>
+        `;
+      });
+
+      html += `
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      printView.innerHTML = html;
+      renderMath(printView);
+      window.print();
+    }
+
+    // =========================================================================
+    // 8. MAIN RENDER & INITIALIZATION
+    // =========================================================================
+    function renderApp() {
+      updateHeaderScore();
+      renderNavBar();
+      const quizView = document.getElementById('quiz-view');
+      const summaryView = document.getElementById('summary-view');
+
+      if (showingSummary) {
+        quizView.classList.add('hidden');
+        summaryView.classList.remove('hidden');
+        renderSummary();
+      } else {
+        summaryView.classList.add('hidden');
+        quizView.classList.remove('hidden');
+        renderQuestion();
+      }
+    }
+
+    window.addEventListener('load', function () {
+      document.getElementById('prev-btn').addEventListener('click', () => {
+        if (currentIndex > 0) {
+          currentIndex -= 1;
+          renderApp();
+        }
+      });
+
+      document.getElementById('next-btn').addEventListener('click', () => {
+        if (currentIndex < QUESTIONS.length - 1) {
+          currentIndex += 1;
+          renderApp();
+        }
+      });
+
+      document.getElementById('finish-btn').addEventListener('click', () => {
+        showingSummary = true;
+        renderApp();
+      });
+
+      document.getElementById('print-quiz-btn').addEventListener('click', triggerPrintQuiz);
+
+      renderApp();
+    });
+  </script>
+</body>
+</html>
