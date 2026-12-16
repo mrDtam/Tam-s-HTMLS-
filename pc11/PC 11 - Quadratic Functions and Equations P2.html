@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC 11: Quadratic Functions &amp; Equations Part 2</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+
+    <style>
+        :root {
+            --level1: #e67e22;
+            --level2: #f39c12;
+            --level3: #27ae60;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+            --secondary: #3498db;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f6f7;
+            color: var(--dark);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 90vh;
+            user-select: none;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            max-width: 880px;
+            width: 100%;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            color: var(--dark);
+            font-size: 25px;
+            margin-top: 0;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 15px;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+        /* --- Menu Layout --- */
+        #menuScreen { display: block; }
+        
+        .level-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: left;
+            background: white;
+            border: 2px solid var(--level1);
+        }
+        
+        .level-section.lvl-3 { border-color: var(--level3); }
+
+        .level-title { 
+            background: var(--level1); 
+            color: white; 
+            display: inline-block; 
+            padding: 5px 15px; 
+            border-radius: 5px; 
+            margin-top: -35px; 
+            margin-bottom: 15px; 
+            font-weight: bold; 
+        }
+        
+        .lvl-3 .level-title { background: var(--level3); }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .menu-btn {
+            background-color: var(--light);
+            color: var(--dark);
+            border: 2px solid #bdc3c7;
+            padding: 12px 15px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            display: flex;
+            align-items: center;
+        }
+
+        .menu-btn span {
+            background-color: var(--level1);
+            color: white;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 12px;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+        
+        .lvl-3 .menu-btn span { background-color: var(--level3); }
+
+        .menu-btn:hover {
+            background-color: var(--level1);
+            color: white;
+            border-color: var(--level1);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(230, 126, 34, 0.25);
+        }
+        
+        .lvl-3 .menu-btn:hover {
+            background-color: var(--level3);
+            border-color: var(--level3);
+            box-shadow: 0 4px 10px rgba(39, 174, 96, 0.25);
+        }
+
+        .menu-btn:hover span { background-color: white; color: var(--level1); }
+        .lvl-3 .menu-btn:hover span { color: var(--level3); }
+
+        /* --- Game Screen --- */
+        #gameScreen { display: none; animation: fadeIn 0.3s ease; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .icon-btn {
+            background-color: #ecf0f1;
+            color: #7f8c8d;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+        .icon-btn:hover { background-color: #e0e6ed; }
+
+        .streak-counter {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--secondary);
+            background: #ebf5fb;
+            padding: 10px 15px;
+            border-radius: 10px;
+            border: 2px solid var(--secondary);
+        }
+
+        .prompt-text {
+            font-size: 20px;
+            color: var(--dark);
+            font-weight: bold;
+            margin-bottom: 14px;
+            line-height: 1.4;
+        }
+
+        .problem-display {
+            font-size: 28px;
+            margin: 0 0 22px 0;
+            padding: 20px 24px;
+            background-color: #fdfbf7;
+            border-radius: 12px;
+            border: 2px solid var(--level1);
+            color: var(--dark);
+            min-height: 90px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s;
+            overflow-x: auto;
+            line-height: 1.5;
+        }
+
+        .problem-display svg {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .problem-display.error {
+            background-color: #fadbd8;
+            border-color: #e74c3c;
+            animation: shake 0.4s;
+        }
+
+        .info-pill {
+            font-size: 16px;
+            color: #34495e;
+            background: white;
+            border: 1.5px solid #d5dbdb;
+            border-radius: 8px;
+            padding: 8px 16px;
+            margin-top: 8px;
+            font-weight: 600;
+        }
+
+        #errorAlert {
+            display: none;
+            color: #c0392b;
+            font-weight: bold;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #fadbd8;
+            border-radius: 8px;
+        }
+
+        /* --- Options Grid --- */
+        .options-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .option-btn {
+            flex: 1 1 calc(50% - 14px); 
+            background-color: white;
+            color: var(--dark);
+            border: 2px solid #bdc3c7;
+            padding: 15px 12px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 0 #bdc3c7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 60px;
+            box-sizing: border-box;
+            text-align: center;
+            line-height: 1.35;
+        }
+        
+        .option-btn.full-width { flex: 1 1 100%; }
+        .option-btn.text-opt { font-size: 16px; font-weight: 600; }
+
+        .option-btn:hover {
+            background-color: #f0f8ff;
+            border-color: var(--secondary);
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 var(--secondary);
+        }
+
+        .option-btn:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        .option-btn.correct {
+            background-color: #e8f8f5 !important;
+            border-color: #27ae60 !important;
+            color: #27ae60 !important;
+            box-shadow: 0 4px 0 #2ecc71 !important;
+        }
+
+        .option-btn.wrong {
+            background-color: #fadbd8 !important;
+            border-color: #c0392b !important;
+            color: #c0392b !important;
+            box-shadow: 0 2px 0 #e74c3c !important;
+            transform: translateY(2px);
+        }
+
+        /* --- Interactive Parabola Graph --- */
+        .interactive-graph-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        .coord-readout {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .coord-badge {
+            background: #f8f9fa;
+            border: 1.5px solid #d5dbdb;
+            border-radius: 8px;
+            padding: 5px 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dot-swatch {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .svg-grid {
+            background: white;
+            border: 2px solid var(--dark);
+            border-radius: 10px;
+            touch-action: none;
+            cursor: crosshair;
+            margin-bottom: 16px;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .submit-btn {
+            background-color: var(--level3);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 19px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 0 #1e8449;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .submit-btn:hover { transform: translateY(2px); box-shadow: 0 2px 0 #1e8449; }
+        .submit-btn:active { transform: translateY(4px); box-shadow: none; }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+        }
+
+        .confetti {
+            position: absolute;
+            font-size: 30px;
+            pointer-events: none;
+            animation: floatUp 1s ease-out forwards;
+            z-index: 100;
+        }
+
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-80px) scale(1.5); }
+        }
+
+        @media (max-width: 600px) {
+            .menu-grid { grid-template-columns: 1fr; }
+            .option-btn { flex: 1 1 100%; font-size: 18px; }
+            .option-btn.text-opt { font-size: 15px; }
+            .problem-display { font-size: 22px; padding: 14px; }
+            .prompt-text { font-size: 18px; }
+            .container { padding: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <!-- Menu Screen -->
+    <div id="menuScreen">
+        <h1>Quadratic Functions &amp; Equations Pt. 2</h1>
+        <p class="subtitle">Pre-Calculus 11 &bull; Vertex Form, Transformations &amp; Discriminant</p>
+        
+        <div class="level-section">
+            <div class="level-title">Level 1 to Level 2</div>
+            <div class="menu-grid">
+                <button class="menu-btn" onclick="startGame(1)"><span>1</span> Properties from Graph</button>
+                <button class="menu-btn" onclick="startGame(2)"><span>2</span> Sketch in Vertex Form (Drag)</button>
+                <button class="menu-btn" onclick="startGame(3)"><span>3</span> Properties from Vertex Form</button>
+                <button class="menu-btn" onclick="startGame(4)"><span>4</span> Solve with Square Root Method</button>
+            </div>
+        </div>
+
+        <div class="level-section lvl-3">
+            <div class="level-title">Level 3 to Level 4</div>
+            <div class="menu-grid">
+                <button class="menu-btn" onclick="startGame(5)"><span>5</span> State Transformations</button>
+                <button class="menu-btn" onclick="startGame(6)"><span>6</span> Find Equation (Graph / Points)</button>
+                <button class="menu-btn" onclick="startGame(7)"><span>7</span> Complete the Square / Vertex Form</button>
+                <button class="menu-btn" onclick="startGame(8)"><span>8</span> Discriminant Questions</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen">
+        <div class="game-header">
+            <div>
+                <button class="icon-btn" onclick="showMenu()">&#128281; Menu</button>
+            </div>
+            <div class="streak-counter">&#128293; Streak: <span id="streakDisplay">0</span> | &#127942; Best: <span id="highStreakDisplay">0</span></div>
+        </div>
+
+        <div id="errorAlert"></div>
+
+        <div class="prompt-text" id="promptTitle">Question:</div>
+        <div class="problem-display" id="problemDisplay"></div>
+
+        <!-- Multiple Choice Container -->
+        <div class="options-grid" id="optionsGrid"></div>
+
+        <!-- Interactive Parabola Graph Container (Mode 2) -->
+        <div class="interactive-graph-container" id="graphContainer">
+            <div class="coord-readout">
+                <span class="coord-badge"><span class="dot-swatch" style="background:#e74c3c;"></span>Vertex V: <span id="vCoord">(0, 0)</span></span>
+                <span class="coord-badge"><span class="dot-swatch" style="background:#8e44ad;"></span>Point P: <span id="pCoord">(2, 4)</span></span>
+            </div>
+            <svg class="svg-grid" id="interactiveGrid" width="320" height="320" viewBox="0 0 320 320">
+                <defs>
+                    <clipPath id="interClip"><rect x="0" y="0" width="320" height="320"/></clipPath>
+                </defs>
+                <g id="gridLines"></g>
+                <line x1="160" y1="0" x2="160" y2="320" stroke="#2c3e50" stroke-width="2"/>
+                <line x1="0" y1="160" x2="320" y2="160" stroke="#2c3e50" stroke-width="2"/>
+                <g id="axisMarkers"></g>
+
+                <!-- Dynamic Parabola Curve -->
+                <path id="parabolaPath" d="" fill="none" stroke="var(--secondary)" stroke-width="3" clip-path="url(#interClip)" style="pointer-events: none;"/>
+
+                <!-- Draggable Vertex (V) -->
+                <g id="vGroup" style="cursor: pointer;">
+                    <circle id="vHit" cx="160" cy="160" r="24" fill="transparent"/>
+                    <circle id="vVis" cx="160" cy="160" r="7.5" fill="#e74c3c" stroke="white" stroke-width="2"/>
+                    <text id="vLbl" x="160" y="147" font-family="sans-serif" font-size="12" font-weight="bold" fill="#c0392b" text-anchor="middle" style="pointer-events: none;">V</text>
+                </g>
+
+                <!-- Draggable Point (P) -->
+                <g id="pGroup" style="cursor: pointer;">
+                    <circle id="pHit" cx="200" cy="80" r="24" fill="transparent"/>
+                    <circle id="pVis" cx="200" cy="80" r="7.5" fill="#8e44ad" stroke="white" stroke-width="2"/>
+                    <text id="pLbl" x="200" y="67" font-family="sans-serif" font-size="12" font-weight="bold" fill="#8e44ad" text-anchor="middle" style="pointer-events: none;">P</text>
+                </g>
+            </svg>
+            <button class="submit-btn" onclick="submitGraph()">Submit Parabola</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    let currentMode = 1;
+    let currentStreak = 0;
+    let highestStreak = 0;
+    let isTransitioning = false;
+    let lastPrompt = "";
+    let graphInitialized = false;
+
+    // Interactive Parabola State (Grid: [-8, 8], 320px -> 20px per unit)
+    let isGraphMode = false;
+    let targetParabola = null; // { aNum, aDen, p, q }
+    let vPt = { x: 0, y: 0 };
+    let pPt = { x: 2, y: 4 };
+    let draggedPoint = null;
+
+    // --- Audio System ---
+    let audioCtx;
+    function lazyInitAudio() {
+        if (audioCtx) return;
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) {
+            try { audioCtx = new AudioContext(); if (audioCtx.state === 'suspended') audioCtx.resume(); }
+            catch (e) {}
+        }
+    }
+    function playTone(freq, type, duration, vol) {
+        lazyInitAudio();
+        if (!audioCtx) return;
+        try {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+            osc.start(); osc.stop(audioCtx.currentTime + duration);
+        } catch (e) {}
+    }
+    function playSuccess() {
+        playTone(523.25, 'triangle', 0.15, 0.3);
+        setTimeout(() => playTone(659.25, 'triangle', 0.2, 0.3), 100);
+        setTimeout(() => playTone(783.99, 'triangle', 0.4, 0.3), 200);
+    }
+    function playWrong() { playTone(200, 'sine', 0.3, 0.3); }
+
+    // --- Math Utilities ---
+    function getRandomInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+    function getRandomEl(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+    function getRandomNonZero(min, max) {
+        let v; do { v = getRandomInt(min, max); } while (v === 0); return v;
+    }
+    function shuffle(arr) {
+        let copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+    function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { let t = b; b = a % b; a = t; } return a || 1; }
+
+    function reduceFrac(n, d) {
+        if (n === 0) return [0, 1];
+        let g = gcd(n, d);
+        n /= g; d /= g;
+        if (d < 0) { n = -n; d = -d; }
+        return [n, d];
+    }
+
+    function formatFrac(n, d) {
+        let [rn, rd] = reduceFrac(n, d);
+        if (rd === 1) return rn.toString();
+        return rn < 0 ? `-\\frac{${Math.abs(rn)}}{${rd}}` : `\\frac{${rn}}{${rd}}`;
+    }
+
+    function simplifySqrt(n) {
+        let out = 1, ins = n;
+        for (let i = Math.floor(Math.sqrt(n)); i >= 2; i--) {
+            if (ins % (i * i) === 0) {
+                out *= i;
+                ins /= (i * i);
+                break;
+            }
+        }
+        return [out, ins];
+    }
+
+    function formatRadical(n) {
+        let [out, ins] = simplifySqrt(n);
+        if (ins === 1) return out.toString();
+        return out === 1 ? `\\sqrt{${ins}}` : `${out}\\sqrt{${ins}}`;
+    }
+
+    function formatVertexForm(aNum, aDen, p, q, includeY = true) {
+        let [an, ad] = reduceFrac(aNum, aDen);
+        let aStr = "";
+        if (ad === 1) {
+            if (an === 1) aStr = "";
+            else if (an === -1) aStr = "-";
+            else aStr = an.toString();
+        } else {
+            aStr = formatFrac(an, ad);
+        }
+
+        let xPart = p === 0 ? "x^2" : (p > 0 ? `(x - ${p})^2` : `(x + ${Math.abs(p)})^2`);
+        let qPart = q === 0 ? "" : (q > 0 ? ` + ${q}` : ` - ${Math.abs(q)}`);
+        return `${includeY ? "y = " : ""}${aStr}${xPart}${qPart}`;
+    }
+
+    function formatVertexFormFracPQ(a, pNum, pDen, qNum, qDen) {
+        let aStr = a === 1 ? "" : (a === -1 ? "-" : a.toString());
+        let [pn, pd] = reduceFrac(pNum, pDen);
+        let [qn, qd] = reduceFrac(qNum, qDen);
+        let xPart;
+        if (pn === 0) xPart = "x^2";
+        else if (pn > 0) xPart = `\\left(x - ${formatFrac(pn, pd)}\\right)^2`;
+        else xPart = `\\left(x + ${formatFrac(-pn, pd)}\\right)^2`;
+
+        let qPart = "";
+        if (qn > 0) qPart = ` + ${formatFrac(qn, qd)}`;
+        else if (qn < 0) qPart = ` - ${formatFrac(-qn, qd)}`;
+        return `y = ${aStr}${xPart}${qPart}`;
+    }
+
+    function formatStandardQuad(a, b, c) {
+        let s = "";
+        let aStr = a === 1 ? "" : (a === -1 ? "-" : a.toString());
+        s += `${aStr}x^2`;
+        if (b !== 0) {
+            let bSign = b > 0 ? " + " : " - ";
+            let bAbs = Math.abs(b) === 1 ? "" : Math.abs(b).toString();
+            s += `${bSign}${bAbs}x`;
+        }
+        if (c !== 0) {
+            s += c > 0 ? ` + ${c}` : ` - ${Math.abs(c)}`;
+        }
+        return s;
+    }
+
+    // =========================================================
+    // INTERACTIVE PARABOLA GRAPHING ENGINE (Mode 2)
+    // =========================================================
+    function buildAxisMarkersSVG(size = 320, minV = -8, maxV = 8) {
+        const step = size / (maxV - minV);
+        const mid = size / 2;
+        let html = '';
+        const ticks = [-6, -4, -2, 2, 4, 6];
+        ticks.forEach(val => {
+            let px = (val - minV) * step;
+            let py = (maxV - val) * step;
+            html += `<line x1="${px}" y1="${mid - 4}" x2="${px}" y2="${mid + 4}" stroke="#2c3e50" stroke-width="1.4"/>`;
+            html += `<text x="${px}" y="${mid + 16}" font-family="sans-serif" font-size="11" font-weight="bold" fill="#5d6d7e" text-anchor="middle">${val}</text>`;
+            html += `<line x1="${mid - 4}" y1="${py}" x2="${mid + 4}" y2="${py}" stroke="#2c3e50" stroke-width="1.4"/>`;
+            html += `<text x="${mid - 8}" y="${py + 4}" font-family="sans-serif" font-size="11" font-weight="bold" fill="#5d6d7e" text-anchor="end">${val}</text>`;
+        });
+        html += `<text x="${size - 10}" y="${mid - 7}" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">x</text>`;
+        html += `<text x="${mid + 8}" y="14" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">y</text>`;
+        return html;
+    }
+
+    function logicalToScreen(pt) {
+        return { x: (pt.x + 8) * 20, y: (8 - pt.y) * 20 };
+    }
+
+    function screenToLogical(clientX, clientY, rect) {
+        let sx = ((clientX - rect.left) / rect.width) * 320;
+        let sy = ((clientY - rect.top) / rect.height) * 320;
+        return {
+            x: Math.max(-8, Math.min(8, Math.round(sx / 20 - 8))),
+            y: Math.max(-8, Math.min(8, Math.round(8 - sy / 20)))
+        };
+    }
+
+    function initGraph() {
+        if (graphInitialized) return;
+        graphInitialized = true;
+
+        const svg = document.getElementById('interactiveGrid');
+        const gridLines = document.getElementById('gridLines');
+        gridLines.innerHTML = '';
+
+        for (let i = 0; i <= 16; i++) {
+            let pos = i * 20;
+            let col = (i % 2 === 0) ? "#d5dbdb" : "#edf0f2";
+            let vl = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            vl.setAttribute('x1', pos); vl.setAttribute('y1', 0);
+            vl.setAttribute('x2', pos); vl.setAttribute('y2', 320);
+            vl.setAttribute('stroke', col); vl.setAttribute('stroke-width', '1');
+            gridLines.appendChild(vl);
+
+            let hl = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            hl.setAttribute('x1', 0); hl.setAttribute('y1', pos);
+            hl.setAttribute('x2', 320); hl.setAttribute('y2', pos);
+            hl.setAttribute('stroke', col); hl.setAttribute('stroke-width', '1');
+            gridLines.appendChild(hl);
+        }
+
+        document.getElementById('axisMarkers').innerHTML = buildAxisMarkersSVG(320, -8, 8);
+
+        let vg = document.getElementById('vGroup');
+        let pg = document.getElementById('pGroup');
+
+        vg.onmousedown = (e) => startDrag(e, 'v');
+        pg.onmousedown = (e) => startDrag(e, 'p');
+        svg.onmousemove = drag;
+        window.onmouseup = endDrag;
+
+        vg.addEventListener('touchstart', (e) => startDrag(e, 'v'), { passive: false });
+        pg.addEventListener('touchstart', (e) => startDrag(e, 'p'), { passive: false });
+        svg.addEventListener('touchmove', drag, { passive: false });
+        window.addEventListener('touchend', endDrag);
+
+        resetGraphPoints();
+    }
+
+    function startDrag(e, which) {
+        if (isTransitioning) return;
+        draggedPoint = which;
+        e.preventDefault();
+    }
+
+    function drag(e) {
+        if (!draggedPoint || isTransitioning) return;
+        e.preventDefault();
+        let svg = document.getElementById('interactiveGrid');
+        let rect = svg.getBoundingClientRect();
+        let cx = e.touches ? e.touches[0].clientX : e.clientX;
+        let cy = e.touches ? e.touches[0].clientY : e.clientY;
+        let log = screenToLogical(cx, cy, rect);
+
+        if (draggedPoint === 'v') {
+            if (log.x !== pPt.x || log.y !== pPt.y) {
+                vPt.x = log.x; vPt.y = log.y;
+            }
+        } else {
+            if (log.x !== vPt.x || log.y !== vPt.y) {
+                pPt.x = log.x; pPt.y = log.y;
+            }
+        }
+        updateGraphVisuals();
+    }
+
+    function endDrag() { draggedPoint = null; }
+
+    function resetGraphPoints() {
+        vPt = { x: 0, y: 0 };
+        pPt = { x: 2, y: 4 };
+        updateGraphVisuals();
+    }
+
+    function updateGraphVisuals() {
+        let sv = logicalToScreen(vPt);
+        let sp = logicalToScreen(pPt);
+
+        document.getElementById('vHit').setAttribute('cx', sv.x);
+        document.getElementById('vHit').setAttribute('cy', sv.y);
+        document.getElementById('vVis').setAttribute('cx', sv.x);
+        document.getElementById('vVis').setAttribute('cy', sv.y);
+        document.getElementById('vLbl').setAttribute('x', sv.x);
+        document.getElementById('vLbl').setAttribute('y', sv.y < 24 ? sv.y + 20 : sv.y - 12);
+
+        document.getElementById('pHit').setAttribute('cx', sp.x);
+        document.getElementById('pHit').setAttribute('cy', sp.y);
+        document.getElementById('pVis').setAttribute('cx', sp.x);
+        document.getElementById('pVis').setAttribute('cy', sp.y);
+        document.getElementById('pLbl').setAttribute('x', sp.x);
+        document.getElementById('pLbl').setAttribute('y', sp.y < 24 ? sp.y + 20 : sp.y - 12);
+
+        document.getElementById('vCoord').innerText = `(${vPt.x}, ${vPt.y})`;
+        document.getElementById('pCoord').innerText = `(${pPt.x}, ${pPt.y})`;
+
+        const pathEl = document.getElementById('parabolaPath');
+        if (pPt.x === vPt.x || pPt.y === vPt.y) {
+            pathEl.setAttribute('d', '');
+            return;
+        }
+
+        let a = (pPt.y - vPt.y) / Math.pow(pPt.x - vPt.x, 2);
+        let dStr = '';
+        let started = false;
+        for (let i = 0; i <= 160; i++) {
+            let x = -8 + i * 0.1;
+            let y = a * Math.pow(x - vPt.x, 2) + vPt.y;
+            if (y < -14 || y > 14) { started = false; continue; }
+            let sx = (x + 8) * 20;
+            let sy = (8 - y) * 20;
+            dStr += (started ? `L${sx.toFixed(1)},${sy.toFixed(1)} ` : `M${sx.toFixed(1)},${sy.toFixed(1)} `);
+            started = true;
+        }
+        pathEl.setAttribute('d', dStr);
+    }
+
+    // --- Static SVG Parabola Plotter (Modes 1 & 6) ---
+    function renderStaticParabolaSVG(aVal, p, q, extraPt = null) {
+        const size = 280;
+        const minV = -8, maxV = 8;
+        const step = size / (maxV - minV);
+        const clipId = "pclip_" + Math.floor(Math.random() * 1e9);
+        const toX = x => (x - minV) * step;
+        const toY = y => (maxV - y) * step;
+
+        let svg = `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="background:white; border:2px solid #bdc3c7; border-radius:10px;">`;
+        svg += `<defs><clipPath id="${clipId}"><rect x="0" y="0" width="${size}" height="${size}"/></clipPath></defs>`;
+
+        for (let i = 0; i <= 16; i++) {
+            let pos = i * step;
+            let col = i === 8 ? "#2c3e50" : (i % 2 === 0 ? "#d5dbdb" : "#edf0f2");
+            let sw = i === 8 ? 2 : 1;
+            svg += `<line x1="${pos.toFixed(1)}" y1="0" x2="${pos.toFixed(1)}" y2="${size}" stroke="${col}" stroke-width="${sw}"/>`;
+            svg += `<line x1="0" y1="${pos.toFixed(1)}" x2="${size}" y2="${pos.toFixed(1)}" stroke="${col}" stroke-width="${sw}"/>`;
+        }
+
+        svg += buildAxisMarkersSVG(size, minV, maxV);
+
+        // Curve
+        let dStr = '';
+        let started = false;
+        for (let i = 0; i <= 200; i++) {
+            let x = minV + (i / 200) * (maxV - minV);
+            let y = aVal * Math.pow(x - p, 2) + q;
+            if (y < minV - 6 || y > maxV + 6) { started = false; continue; }
+            dStr += (started ? `L${toX(x).toFixed(1)},${toY(y).toFixed(1)} ` : `M${toX(x).toFixed(1)},${toY(y).toFixed(1)} `);
+            started = true;
+        }
+        svg += `<path d="${dStr}" fill="none" stroke="#2980b9" stroke-width="3" clip-path="url(#${clipId})"/>`;
+
+        // Vertex dot
+        let vx = toX(p), vy = toY(q);
+        svg += `<circle cx="${vx.toFixed(1)}" cy="${vy.toFixed(1)}" r="5" fill="#e74c3c" stroke="white" stroke-width="1.8"/>`;
+
+        // Extra labeled point (for Mode 6)
+        if (extraPt) {
+            let ex = toX(extraPt.x), ey = toY(extraPt.y);
+            let lx = ex + (extraPt.x >= p ? 24 : -24);
+            let ly = ey + (aVal > 0 ? -8 : 14);
+            lx = Math.max(28, Math.min(size - 28, lx));
+            ly = Math.max(16, Math.min(size - 8, ly));
+            svg += `<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="5" fill="#8e44ad" stroke="white" stroke-width="1.8"/>`;
+            svg += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" font-family="sans-serif" font-size="11" font-weight="bold" fill="#8e44ad" text-anchor="middle">(${extraPt.x}, ${extraPt.y})</text>`;
+        }
+
+        svg += `</svg>`;
+        return svg;
+    }
+
+    // --- Navigation ---
+    function startGame(mode) {
+        try {
+            document.getElementById('errorAlert').style.display = 'none';
+            currentMode = mode;
+            currentStreak = 0;
+            document.getElementById('streakDisplay').innerText = currentStreak;
+            
+            document.getElementById('menuScreen').style.display = 'none';
+            document.getElementById('gameScreen').style.display = 'block';
+            
+            let colorVar = mode <= 4 ? "var(--level1)" : "var(--level3)";
+            document.getElementById('gameScreen').style.borderColor = colorVar;
+            document.getElementById('problemDisplay').style.borderColor = colorVar;
+
+            if (mode === 2) initGraph();
+            generateProblem();
+        } catch (e) {
+            console.error(e);
+            alert("App initialization failed: " + e.message);
+        }
+    }
+
+    function showMenu() {
+        document.getElementById('gameScreen').style.display = 'none';
+        document.getElementById('menuScreen').style.display = 'block';
+        highestStreak = 0;
+        document.getElementById('highStreakDisplay').innerText = highestStreak;
+    }
+
+    // --- Problem Generation Engine ---
+    function generateProblem() {
+        try {
+            isTransitioning = false;
+            let correctAns = "";
+            let distractors = new Set();
+            let promptHTML = "";
+            let promptText = "";
+            let problemSignature = "";
+            let loopCount = 0;
+            let valid = false;
+
+            isGraphMode = false;
+            let isRawHTML = false;
+            let isTextOptions = false;
+            let forceFullWidth = false;
+            let fixedOptionsOrder = null;
+
+            let displayBox = document.getElementById('problemDisplay');
+            displayBox.classList.remove('error');
+
+            do {
+                loopCount++;
+                valid = false;
+                distractors.clear();
+                isGraphMode = false;
+                isRawHTML = false;
+                isTextOptions = false;
+                forceFullWidth = false;
+                fixedOptionsOrder = null;
+
+                // =========================================================
+                // MODE 1: Identify Properties of Quadratics Given Graph
+                // =========================================================
+                if (currentMode === 1) {
+                    isRawHTML = true;
+                    let aChoices = [
+                        { n: 1, d: 1 }, { n: -1, d: 1 },
+                        { n: 2, d: 1 }, { n: -2, d: 1 },
+                        { n: 1, d: 2 }, { n: -1, d: 2 }
+                    ];
+                    let aObj = getRandomEl(aChoices);
+                    let aVal = aObj.n / aObj.d;
+                    let p = getRandomInt(-4, 4);
+                    let q = getRandomInt(-5, 5);
+
+                    promptHTML = renderStaticParabolaSVG(aVal, p, q);
+                    let qType = getRandomInt(1, 5);
+
+                    if (qType === 1) { // Vertex
+                        promptText = "State the coordinates of the VERTEX:";
+                        correctAns = `(${p}, ${q})`;
+                        if (p !== q) distractors.add(`(${q}, ${p})`);
+                        distractors.add(`(${-p}, ${q})`);
+                        distractors.add(`(${p}, ${-q})`);
+                        distractors.add(`(${-p}, ${-q})`);
+                    } else if (qType === 2) { // Axis of Symmetry
+                        promptText = "State the equation of the AXIS OF SYMMETRY:";
+                        correctAns = `x = ${p}`;
+                        distractors.add(`x = ${q === p ? p + 2 : q}`);
+                        distractors.add(`y = ${q}`);
+                        distractors.add(`x = ${-p === p ? p - 2 : -p}`);
+                    } else if (qType === 3) { // Range
+                        promptText = "State the RANGE of the quadratic function:";
+                        let sym = aVal > 0 ? "\\ge" : "\\le";
+                        let oppSym = aVal > 0 ? "\\le" : "\\ge";
+                        correctAns = `y ${sym} ${q}`;
+                        distractors.add(`y ${oppSym} ${q}`);
+                        distractors.add(`y ${sym} ${p === q ? q + 2 : p}`);
+                        distractors.add(`x ${sym} ${p}`);
+                    } else if (qType === 4) { // Max or Min Value
+                        isTextOptions = true;
+                        promptText = "State the MAXIMUM or MINIMUM value of the function:";
+                        let typeWord = aVal > 0 ? "Minimum" : "Maximum";
+                        let wrongWord = aVal > 0 ? "Maximum" : "Minimum";
+                        correctAns = `${typeWord} value of ${q}`;
+                        distractors.add(`${wrongWord} value of ${q}`);
+                        distractors.add(`${typeWord} value of ${p === q ? q + 2 : p}`);
+                        distractors.add(`${wrongWord} value of ${p === q ? q - 2 : p}`);
+                    } else { // y-intercept (only if integer in [-7, 7])
+                        let yInt = aVal * p * p + q;
+                        if (!Number.isInteger(yInt) || Math.abs(yInt) > 7) continue;
+                        promptText = "State the y-intercept of the parabola:";
+                        correctAns = `(0, ${yInt})`;
+                        distractors.add(`(${yInt}, 0)`);
+                        distractors.add(`(0, ${q === yInt ? yInt + 2 : q})`);
+                        distractors.add(`(${p}, ${q})`);
+                    }
+                }
+
+                // =========================================================
+                // MODE 2: Sketch a Quadratic Function in Vertex Form (Drag)
+                // =========================================================
+                else if (currentMode === 2) {
+                    isGraphMode = true;
+                    promptText = "Drag the Vertex (V) and Point (P) to sketch the parabola:";
+
+                    let aChoices = [
+                        { n: 1, d: 1 }, { n: -1, d: 1 },
+                        { n: 2, d: 1 }, { n: -2, d: 1 },
+                        { n: 1, d: 2 }, { n: -1, d: 2 }
+                    ];
+                    let aObj = getRandomEl(aChoices);
+                    let p = getRandomInt(-4, 4);
+                    let q = getRandomInt(-5, 5);
+
+                    // Ensure at least one clean lattice point fits comfortably inside [-7, 7]
+                    let dx = aObj.d === 2 ? 2 : 1;
+                    let testY = q + (aObj.n / aObj.d) * dx * dx;
+                    if (Math.abs(testY) > 7 || (p + dx > 7 && p - dx < -7)) continue;
+
+                    targetParabola = { aNum: aObj.n, aDen: aObj.d, p, q };
+                    promptHTML = formatVertexForm(aObj.n, aObj.d, p, q);
+                    correctAns = `${aObj.n}/${aObj.d},${p},${q}`;
+                }
+
+                // =========================================================
+                // MODE 3: State Properties Given Vertex Form
+                // =========================================================
+                else if (currentMode === 3) {
+                    let aChoices = [
+                        { n: 1, d: 1 }, { n: -1, d: 1 }, { n: 2, d: 1 }, { n: -2, d: 1 },
+                        { n: 3, d: 1 }, { n: -3, d: 1 }, { n: 1, d: 2 }, { n: -1, d: 2 },
+                        { n: 1, d: 3 }, { n: -1, d: 3 }
+                    ];
+                    let aObj = getRandomEl(aChoices);
+                    let aVal = aObj.n / aObj.d;
+                    let p = getRandomNonZero(-7, 7);
+                    let q = getRandomInt(-8, 8);
+                    promptHTML = formatVertexForm(aObj.n, aObj.d, p, q);
+
+                    let qType = getRandomInt(1, 5);
+                    if (qType === 1) { // Vertex
+                        promptText = "State the VERTEX of the quadratic function:";
+                        correctAns = `(${p}, ${q})`;
+                        distractors.add(`(${-p}, ${q})`); // Classic sign error on p!
+                        distractors.add(`(${p}, ${-q})`);
+                        distractors.add(`(${-p}, ${-q})`);
+                    } else if (qType === 2) { // Axis of Symmetry
+                        promptText = "State the AXIS OF SYMMETRY:";
+                        correctAns = `x = ${p}`;
+                        distractors.add(`x = ${-p}`);
+                        distractors.add(`x = ${q === p ? p + 2 : q}`);
+                        distractors.add(`y = ${q}`);
+                    } else if (qType === 3) { // Range
+                        promptText = "State the RANGE of the quadratic function:";
+                        let sym = aVal > 0 ? "\\ge" : "\\le";
+                        let opp = aVal > 0 ? "\\le" : "\\ge";
+                        correctAns = `y ${sym} ${q}`;
+                        distractors.add(`y ${opp} ${q}`);
+                        distractors.add(`y ${sym} ${-q === q ? q + 2 : -q}`);
+                        distractors.add(`y ${sym} ${p === q ? q - 2 : p}`);
+                    } else if (qType === 4) { // Max/Min value
+                        isTextOptions = true;
+                        promptText = "State the MAXIMUM or MINIMUM value of the function:";
+                        let word = aVal > 0 ? "Minimum" : "Maximum";
+                        let opp = aVal > 0 ? "Maximum" : "Minimum";
+                        correctAns = `${word} of ${q}`;
+                        distractors.add(`${opp} of ${q}`);
+                        distractors.add(`${word} of ${-q === q ? q + 2 : -q}`);
+                        distractors.add(`${word} of ${p === q ? q - 2 : p}`);
+                    } else { // Number of x-intercepts
+                        isTextOptions = true;
+                        fixedOptionsOrder = ["0 x-intercepts", "1 x-intercept", "2 x-intercepts"];
+                        promptText = "How many x-intercepts does this parabola have?";
+                        if (q === 0) correctAns = "1 x-intercept";
+                        else if ((aVal > 0 && q > 0) || (aVal < 0 && q < 0)) correctAns = "0 x-intercepts";
+                        else correctAns = "2 x-intercepts";
+                    }
+                }
+
+                // =========================================================
+                // MODE 4: Solve Equations with Square Root Method
+                // =========================================================
+                else if (currentMode === 4) {
+                    promptText = "Solve for x using the square root method (exact values):";
+                    let sub = getRandomInt(1, 5);
+
+                    if (sub <= 2) { // Clean integer roots: a(x - p)^2 + q = c
+                        let a = getRandomEl([-3, -2, -1, 1, 2, 3]);
+                        let p = getRandomNonZero(-6, 6);
+                        let k = getRandomInt(1, 7);
+                        let q = getRandomNonZero(-15, 15);
+                        let c = a * k * k + q;
+
+                        promptHTML = `${formatVertexForm(a, 1, p, q, false)} = ${c}`;
+                        let r1 = p - k, r2 = p + k;
+                        correctAns = `x = ${r1}, \\; ${r2}`;
+                        distractors.add(`x = ${r2}`); // Forgot +-
+                        distractors.add(`x = ${-p - k}, \\; ${-p + k}`); // Sign error on p
+                        distractors.add(`x = ${p - k * k}, \\; ${p + k * k}`); // Forgot sqrt
+                    } else if (sub <= 4) { // Exact radical roots: a(x - p)^2 + q = c
+                        let a = getRandomEl([-3, -2, 1, 2, 3]);
+                        let p = getRandomNonZero(-6, 6);
+                        let rad = getRandomEl([2, 3, 5, 6, 7, 8, 12, 18, 20]);
+                        let q = getRandomInt(-10, 10);
+                        let c = a * rad + q;
+
+                        promptHTML = `${formatVertexForm(a, 1, p, q, false)} = ${c}`;
+                        let radStr = formatRadical(rad);
+                        correctAns = `x = ${p} \\pm ${radStr}`;
+                        distractors.add(`x = ${-p} \\pm ${radStr}`); // Sign error on p
+                        distractors.add(`x = ${p} + ${radStr}`); // Dropped minus
+                        if (Math.abs(a) > 1) {
+                            distractors.add(`x = ${p} \\pm ${formatRadical(Math.abs(a) * rad)}`); // Forgot to divide by a
+                        } else {
+                            distractors.add(`x = ${p} \\pm ${rad}`); // Forgot square root
+                        }
+                    } else { // No real solutions trap!
+                        let a = getRandomEl([-3, -2, -1, 1, 2, 3]);
+                        let p = getRandomNonZero(-6, 6);
+                        let negVal = getRandomEl([-9, -4, -5, -7, -16]);
+                        let q = getRandomNonZero(-12, 12);
+                        let c = a * negVal + q;
+
+                        promptHTML = `${formatVertexForm(a, 1, p, q, false)} = ${c}`;
+                        let fakeRad = formatRadical(Math.abs(negVal));
+                        correctAns = `\\text{No Real Solutions}`;
+                        distractors.add(`x = ${p} \\pm ${fakeRad}`);
+                        distractors.add(`x = ${-p} \\pm ${fakeRad}`);
+                        distractors.add(`x = ${p}`);
+                    }
+                }
+
+                // =========================================================
+                // MODE 5: State Transformations Using Correct Language
+                // =========================================================
+                else if (currentMode === 5) {
+                    isTextOptions = true;
+                    forceFullWidth = true;
+                    promptText = "Describe the transformations applied to y = x² to obtain:";
+
+                    let aChoices = [
+                        { n: 2, d: 1 }, { n: 3, d: 1 }, { n: 4, d: 1 },
+                        { n: -1, d: 1 }, { n: -2, d: 1 }, { n: -3, d: 1 },
+                        { n: 1, d: 2 }, { n: -1, d: 2 }, { n: 1, d: 3 }, { n: -1, d: 3 }
+                    ];
+                    let aObj = getRandomEl(aChoices);
+                    let p = getRandomNonZero(-6, 6);
+                    let q = getRandomNonZero(-6, 6);
+
+                    promptHTML = formatVertexForm(aObj.n, aObj.d, p, q);
+
+                    function describeTrans(aN, aD, pp, qq) {
+                        let parts = [];
+                        if (aN < 0) parts.push("Reflected in the x-axis");
+                        let absN = Math.abs(aN);
+                        if (aD === 1 && absN > 1) {
+                            parts.push(`Vertical stretch by a factor of ${absN}`);
+                        } else if (aD > 1 && absN < aD) {
+                            parts.push(`Vertical compression by a factor of ${absN}/${aD}`);
+                        }
+                        parts.push(`Translated ${Math.abs(pp)} unit${Math.abs(pp) === 1 ? "" : "s"} ${pp > 0 ? "right" : "left"}`);
+                        parts.push(`${Math.abs(qq)} unit${Math.abs(qq) === 1 ? "" : "s"} ${qq > 0 ? "up" : "down"}`);
+                        return parts.join(", ");
+                    }
+
+                    correctAns = describeTrans(aObj.n, aObj.d, p, q);
+                    // Trap 1: Flipped left/right (most common vertex-form error)
+                    distractors.add(describeTrans(aObj.n, aObj.d, -p, q));
+                    // Trap 2: Flipped stretch/compression or reflection
+                    if (Math.abs(aObj.n) === 1 && aObj.d === 1) {
+                        distractors.add(describeTrans(-aObj.n, aObj.d, p, q));
+                    } else {
+                        distractors.add(describeTrans(aObj.n < 0 ? -aObj.d : aObj.d, Math.abs(aObj.n), p, q));
+                    }
+                    // Trap 3: Flipped up/down
+                    distractors.add(describeTrans(aObj.n, aObj.d, p, -q));
+                    // Trap 4: Dropped reflection (if reflected)
+                    if (aObj.n < 0) distractors.add(describeTrans(-aObj.n, aObj.d, p, q));
+                }
+
+                // =========================================================
+                // MODE 6: Find Equation of Parabola (Given Graph or Points)
+                // =========================================================
+                else if (currentMode === 6) {
+                    let useGraph = Math.random() > 0.5;
+                    let aChoices = [
+                        { n: 1, d: 1 }, { n: -1, d: 1 }, { n: 2, d: 1 }, { n: -2, d: 1 },
+                        { n: 3, d: 1 }, { n: -3, d: 1 }, { n: 1, d: 2 }, { n: -1, d: 2 }
+                    ];
+                    let aObj = getRandomEl(aChoices);
+                    let aVal = aObj.n / aObj.d;
+                    let p = getRandomInt(-4, 4);
+                    let q = getRandomInt(-4, 4);
+
+                    let dx = (aObj.d === 2) ? getRandomEl([-2, 2]) : getRandomEl([-2, -1, 1, 2]);
+                    let x1 = p + dx;
+                    let y1 = q + aVal * dx * dx;
+                    if (!Number.isInteger(y1) || Math.abs(x1) > 7 || Math.abs(y1) > 7) continue;
+
+                    if (useGraph) {
+                        isRawHTML = true;
+                        promptText = "Find the equation of the parabola shown in vertex form:";
+                        promptHTML = renderStaticParabolaSVG(aVal, p, q, { x: x1, y: y1 })
+                            + `<div class="info-pill">Vertex: (${p}, ${q}) &nbsp;|&nbsp; Passes through: (${x1}, ${y1})</div>`;
+                    } else {
+                        isRawHTML = true;
+                        promptText = "Find the vertex-form equation of the parabola:";
+                        promptHTML = `<div style="font-size:21px; font-weight:bold; line-height:1.6;">
+                            Vertex at \\( (${p}, ${q}) \\)<br>
+                            Passes through \\( (${x1}, ${y1}) \\)
+                        </div>`;
+                    }
+
+                    correctAns = formatVertexForm(aObj.n, aObj.d, p, q);
+                    distractors.add(formatVertexForm(-aObj.n, aObj.d, p, q)); // Wrong sign on a
+                    distractors.add(formatVertexForm(aObj.n, aObj.d, -p === p ? p + 2 : -p, q)); // Sign error on p
+                    // Inverted a trap
+                    if (Math.abs(aObj.n) !== aObj.d) {
+                        distractors.add(formatVertexForm(aObj.n < 0 ? -aObj.d : aObj.d, Math.abs(aObj.n), p, q));
+                    } else {
+                        distractors.add(formatVertexForm(2 * aObj.n, aObj.d, p, q));
+                    }
+                    distractors.add(formatVertexForm(aObj.n, aObj.d, p, -q === q ? q + 2 : -q));
+                }
+
+                // =========================================================
+                // MODE 7: Convert to Vertex Form / Complete the Square
+                // =========================================================
+                else if (currentMode === 7) {
+                    promptText = "Complete the square to write the function in vertex form:";
+                    let sub = getRandomInt(1, 3);
+
+                    if (sub === 1) { // a = 1, even b (clean integer p, q)
+                        let p = getRandomNonZero(-6, 6);
+                        let q = getRandomNonZero(-12, 12);
+                        let b = -2 * p;
+                        let c = p * p + q;
+
+                        promptHTML = `y = ${formatStandardQuad(1, b, c)}`;
+                        correctAns = formatVertexForm(1, 1, p, q);
+                        distractors.add(formatVertexForm(1, 1, -p, q)); // Sign error on p
+                        distractors.add(formatVertexForm(1, 1, p, c + p * p)); // Added p^2 instead of subtracting
+                        distractors.add(formatVertexForm(1, 1, p, c)); // Forgot to subtract p^2
+                    } else if (sub === 2) { // a != 1 (classic PC11 trap: pulling -p^2 out without multiplying by a!)
+                        let a = getRandomEl([-3, -2, 2, 3]);
+                        let p = getRandomNonZero(-4, 4);
+                        let q = getRandomNonZero(-12, 12);
+                        let b = -2 * a * p;
+                        let c = a * p * p + q;
+
+                        promptHTML = `y = ${formatStandardQuad(a, b, c)}`;
+                        correctAns = formatVertexForm(a, 1, p, q);
+                        // Trap 1: forgot to multiply p^2 by a when balancing!
+                        distractors.add(formatVertexForm(a, 1, p, c - p * p));
+                        // Trap 2: added ap^2 instead of subtracting
+                        distractors.add(formatVertexForm(a, 1, p, c + a * p * p));
+                        // Trap 3: sign error on p
+                        distractors.add(formatVertexForm(a, 1, -p, q));
+                    } else { // a = 1, odd b (fractional vertex form!)
+                        let b = getRandomEl([-7, -5, -3, -1, 1, 3, 5, 7]);
+                        let c = getRandomNonZero(-6, 6);
+                        // y = (x + b/2)^2 + (4c - b^2)/4  =>  p = -b/2, q = (4c - b^2)/4
+                        let pNum = -b, pDen = 2;
+                        let qNum = 4 * c - b * b, qDen = 4;
+
+                        promptHTML = `y = ${formatStandardQuad(1, b, c)}`;
+                        correctAns = formatVertexFormFracPQ(1, pNum, pDen, qNum, qDen);
+                        distractors.add(formatVertexFormFracPQ(1, -pNum, pDen, qNum, qDen)); // Sign error on p
+                        distractors.add(formatVertexFormFracPQ(1, pNum, pDen, 4 * c + b * b, 4)); // Added (b/2)^2
+                        distractors.add(formatVertexFormFracPQ(1, pNum, pDen, 2 * c - b, 2)); // Forgot to square b/2
+                    }
+                }
+
+                // =========================================================
+                // MODE 8: Discriminant Questions (Nature, Value & Parameter k)
+                // =========================================================
+                else if (currentMode === 8) {
+                    let sub = getRandomInt(1, 3);
+
+                    if (sub === 1) { // Nature of roots (Fixed 3-button order)
+                        isTextOptions = true;
+                        fixedOptionsOrder = ["2 distinct real roots", "1 equal real root", "No real roots"];
+                        promptText = "Use the discriminant to determine the nature of the roots:";
+
+                        let targetCase = getRandomInt(0, 2); // 0=two, 1=one, 2=none
+                        let a, b, c;
+                        if (targetCase === 1) { // D = 0
+                            let m = getRandomEl([1, 2, 3, 4]);
+                            let n = getRandomNonZero(-5, 5);
+                            a = m * m;
+                            b = 2 * m * n;
+                            c = n * n;
+                        } else if (targetCase === 0) { // D > 0
+                            a = getRandomEl([1, 2, 3, 4]);
+                            b = getRandomNonZero(-9, 9);
+                            c = getRandomNonZero(-8, 8);
+                            if (b * b - 4 * a * c <= 0) continue;
+                        } else { // D < 0
+                            a = getRandomEl([1, 2, 3, 4]);
+                            c = getRandomInt(2, 8);
+                            b = getRandomInt(-6, 6);
+                            if (b * b - 4 * a * c >= 0) continue;
+                        }
+
+                        promptHTML = `${formatStandardQuad(a, b, c)} = 0`;
+                        correctAns = fixedOptionsOrder[targetCase];
+                    } else if (sub === 2) { // Parameter k for 1 real root: ax^2 + kx + c = 0
+                        promptText = "For what value(s) of k does the equation have ONE real root?";
+                        let pairs = [
+                            [1, 4], [1, 9], [1, 16], [1, 25],
+                            [2, 2], [2, 8], [3, 3], [4, 1], [4, 9], [9, 1]
+                        ];
+                        let [a, c] = getRandomEl(pairs);
+                        let m = Math.round(Math.sqrt(4 * a * c));
+
+                        let aStr = a === 1 ? "" : a.toString();
+                        promptHTML = `${aStr}x^2 + kx + ${c} = 0`;
+                        correctAns = `k = \\pm ${m}`;
+                        distractors.add(`k = ${m}`); // Forgot negative!
+                        distractors.add(`k = \\pm ${a * c}`); // Forgot factor of 4 / sqrt
+                        distractors.add(`k = \\pm ${m / 2}`);
+                    } else { // Parameter k inequality: x^2 + bx + k = 0 -> 2 real roots or no real roots
+                        let askTwo = Math.random() > 0.5;
+                        promptText = `For what values of k does the equation have ${askTwo ? "TWO distinct real roots" : "NO real roots"}?`;
+
+                        let halfB = getRandomNonZero(-6, 6);
+                        let b = 2 * halfB;
+                        let crit = halfB * halfB; // D = 4*halfB^2 - 4k = 4(crit - k)
+
+                        let bSign = b > 0 ? "+" : "-";
+                        promptHTML = `x^2 ${bSign} ${Math.abs(b)}x + k = 0`;
+
+                        if (askTwo) {
+                            correctAns = `k < ${crit}`;
+                            distractors.add(`k > ${crit}`);
+                            distractors.add(`k \\le ${crit}`);
+                            distractors.add(`k < ${b * b}`); // Forgot /4
+                        } else {
+                            correctAns = `k > ${crit}`;
+                            distractors.add(`k < ${crit}`);
+                            distractors.add(`k \\ge ${crit}`);
+                            distractors.add(`k > ${b * b}`);
+                        }
+                    }
+                }
+
+                valid = true;
+                problemSignature = promptText + promptHTML + correctAns;
+            } while ((!valid || problemSignature === lastPrompt) && loopCount < 100);
+
+            lastPrompt = problemSignature;
+            document.getElementById('promptTitle').innerText = promptText;
+
+            if (isRawHTML) {
+                displayBox.innerHTML = promptHTML;
+            } else {
+                displayBox.innerHTML = `\\( ${promptHTML} \\)`;
+            }
+
+            if (isGraphMode) {
+                document.getElementById('optionsGrid').style.display = 'none';
+                document.getElementById('graphContainer').style.display = 'flex';
+                resetGraphPoints();
+            } else {
+                document.getElementById('optionsGrid').style.display = 'flex';
+                document.getElementById('graphContainer').style.display = 'none';
+
+                let options;
+                if (fixedOptionsOrder) {
+                    options = fixedOptionsOrder;
+                } else {
+                    let finalOptions = new Set();
+                    finalOptions.add(correctAns);
+                    let distArray = shuffle(Array.from(distractors));
+                    let i = 0;
+                    while (finalOptions.size < 4 && i < distArray.length) {
+                        finalOptions.add(distArray[i]);
+                        i++;
+                    }
+                    let pad = 1;
+                    while (finalOptions.size < 4) {
+                        if (correctAns.startsWith("(")) finalOptions.add(`(${pad + 1}, ${-pad})`);
+                        else if (correctAns.startsWith("x =")) finalOptions.add(`x = ${pad + 5}`);
+                        else finalOptions.add(`${pad + 4}`);
+                        pad++;
+                    }
+                    options = shuffle(Array.from(finalOptions));
+                }
+
+                const grid = document.getElementById('optionsGrid');
+                grid.innerHTML = '';
+
+                options.forEach(opt => {
+                    let btn = document.createElement('button');
+                    btn.className = 'option-btn';
+                    if (forceFullWidth || opt.length > 28) btn.classList.add('full-width');
+                    if (isTextOptions) {
+                        btn.classList.add('text-opt');
+                        btn.innerHTML = opt;
+                    } else {
+                        btn.innerHTML = `\\(${opt}\\)`;
+                    }
+                    btn.onclick = (e) => handleGuess(btn, opt === correctAns, e);
+                    grid.appendChild(btn);
+                });
+            }
+
+            if (window.renderMathInElement) {
+                renderMathInElement(document.getElementById('gameScreen'), {
+                    delimiters: [
+                        { left: "$$", right: "$$", display: true },
+                        { left: "\\(", right: "\\)", display: false }
+                    ]
+                });
+            }
+        } catch (err) {
+            console.error(err);
+            document.getElementById('errorAlert').innerText = "Engine Error: " + err.message;
+            document.getElementById('errorAlert').style.display = 'block';
+        }
+    }
+
+    // --- Answer Validation ---
+    function handleGuess(btn, isCorrect, event) {
+        if (isTransitioning || btn.classList.contains('wrong')) return;
+
+        if (isCorrect) {
+            isTransitioning = true;
+            btn.classList.add('correct');
+            playSuccess();
+            currentStreak++;
+            document.getElementById('streakDisplay').innerText = currentStreak;
+            if (currentStreak > highestStreak) {
+                highestStreak = currentStreak;
+                document.getElementById('highStreakDisplay').innerText = highestStreak;
+            }
+            createSparkle(event.clientX, event.clientY);
+            setTimeout(generateProblem, 1000);
+        } else {
+            btn.classList.add('wrong');
+            playWrong();
+            currentStreak = 0;
+            document.getElementById('streakDisplay').innerText = currentStreak;
+            let display = document.getElementById('problemDisplay');
+            display.classList.add('error');
+            setTimeout(() => display.classList.remove('error'), 400);
+        }
+    }
+
+    function submitGraph() {
+        if (isTransitioning || !targetParabola) return;
+
+        let aTarget = targetParabola.aNum / targetParabola.aDen;
+        let vertexMatch = (vPt.x === targetParabola.p && vPt.y === targetParabola.q);
+        let distinctX = (pPt.x !== vPt.x);
+        let expectedY = aTarget * Math.pow(pPt.x - targetParabola.p, 2) + targetParabola.q;
+        let pointOnCurve = Math.abs(pPt.y - expectedY) < 0.001;
+
+        let btn = document.querySelector('.submit-btn');
+
+        if (vertexMatch && distinctX && pointOnCurve) {
+            isTransitioning = true;
+            playSuccess();
+            btn.style.backgroundColor = 'var(--level3)';
+            btn.innerText = 'Correct!';
+
+            currentStreak++;
+            document.getElementById('streakDisplay').innerText = currentStreak;
+            if (currentStreak > highestStreak) {
+                highestStreak = currentStreak;
+                document.getElementById('highStreakDisplay').innerText = highestStreak;
+            }
+
+            let rect = btn.getBoundingClientRect();
+            createSparkle(rect.left + rect.width / 2, rect.top + rect.height / 2);
+            setTimeout(() => {
+                btn.style.backgroundColor = '';
+                btn.innerText = 'Submit Parabola';
+                generateProblem();
+            }, 1000);
+        } else {
+            playWrong();
+            currentStreak = 0;
+            document.getElementById('streakDisplay').innerText = currentStreak;
+            let display = document.getElementById('interactiveGrid');
+            display.style.animation = 'shake 0.4s';
+            setTimeout(() => display.style.animation = '', 400);
+        }
+    }
+
+    function createSparkle(x, y) {
+        const emojis = ['⭐', '🎯', '🚀', '✨', '🏆'];
+        const sparkle = document.createElement('div');
+        sparkle.innerText = emojis[getRandomInt(0, emojis.length - 1)];
+        sparkle.className = 'confetti';
+        sparkle.style.left = (x - 15) + 'px';
+        sparkle.style.top = (y - 15) + 'px';
+        document.body.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 1000);
+    }
+</script>
+</body>
+</html>
