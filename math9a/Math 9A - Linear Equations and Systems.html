@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math 9 Accel: Linear Equations &amp; Systems</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+
+    <style>
+        :root {
+            --level1: #e67e22;
+            --level2: #f39c12;
+            --level3: #27ae60;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+            --secondary: #3498db;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f6f7;
+            color: var(--dark);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 90vh;
+            user-select: none;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            max-width: 880px;
+            width: 100%;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            color: var(--dark);
+            font-size: 26px;
+            margin-top: 0;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 15px;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+        /* --- Menu Layout --- */
+        #menuScreen { display: block; }
+        
+        .level-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: left;
+            background: white;
+            border: 2px solid var(--level1);
+        }
+        
+        .level-section.lvl-3 { border-color: var(--level3); }
+
+        .level-title { 
+            background: var(--level1); 
+            color: white; 
+            display: inline-block; 
+            padding: 5px 15px; 
+            border-radius: 5px; 
+            margin-top: -35px; 
+            margin-bottom: 15px; 
+            font-weight: bold; 
+        }
+        
+        .lvl-3 .level-title { background: var(--level3); }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .menu-btn {
+            background-color: var(--light);
+            color: var(--dark);
+            border: 2px solid #bdc3c7;
+            padding: 12px 15px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            display: flex;
+            align-items: center;
+        }
+
+        .menu-btn span {
+            background-color: var(--level1);
+            color: white;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 12px;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+        
+        .lvl-3 .menu-btn span { background-color: var(--level3); }
+
+        .menu-btn:hover {
+            background-color: var(--level1);
+            color: white;
+            border-color: var(--level1);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(230, 126, 34, 0.25);
+        }
+        
+        .lvl-3 .menu-btn:hover {
+            background-color: var(--level3);
+            border-color: var(--level3);
+            box-shadow: 0 4px 10px rgba(39, 174, 96, 0.25);
+        }
+
+        .menu-btn:hover span { background-color: white; color: var(--level1); }
+        .lvl-3 .menu-btn:hover span { color: var(--level3); }
+
+        /* --- Game Screen --- */
+        #gameScreen { display: none; animation: fadeIn 0.3s ease; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .icon-btn {
+            background-color: #ecf0f1;
+            color: #7f8c8d;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+        .icon-btn:hover { background-color: #e0e6ed; }
+
+        .streak-counter {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--secondary);
+            background: #ebf5fb;
+            padding: 10px 15px;
+            border-radius: 10px;
+            border: 2px solid var(--secondary);
+        }
+
+        .prompt-text {
+            font-size: 20px;
+            color: var(--dark);
+            font-weight: bold;
+            margin-bottom: 14px;
+            line-height: 1.4;
+        }
+
+        .problem-display {
+            font-size: 30px;
+            margin: 0 0 22px 0;
+            padding: 20px 24px;
+            background-color: #fdfbf7;
+            border-radius: 12px;
+            border: 2px solid var(--level1);
+            color: var(--dark);
+            min-height: 90px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s;
+            overflow-x: auto;
+            line-height: 1.5;
+        }
+
+        .problem-display svg {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .problem-display.error {
+            background-color: #fadbd8;
+            border-color: #e74c3c;
+            animation: shake 0.4s;
+        }
+
+        .check-banner {
+            margin-top: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            background: #ebf5fb;
+            color: #2980b9;
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: 1px solid #aed6f1;
+        }
+
+        .legend-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 10px;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .legend-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: white;
+            border: 1.5px solid #d5dbdb;
+            border-radius: 8px;
+            padding: 4px 12px;
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        #errorAlert {
+            display: none;
+            color: #c0392b;
+            font-weight: bold;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #fadbd8;
+            border-radius: 8px;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .option-btn {
+            flex: 1 1 calc(50% - 14px); 
+            background-color: white;
+            color: var(--dark);
+            border: 2px solid #bdc3c7;
+            padding: 15px 12px;
+            font-size: 21px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 0 #bdc3c7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 60px;
+            box-sizing: border-box;
+        }
+        
+        .option-btn.full-width { flex: 1 1 100%; }
+        .option-btn.text-opt { font-size: 18px; }
+
+        .option-btn:hover {
+            background-color: #f0f8ff;
+            border-color: var(--secondary);
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 var(--secondary);
+        }
+
+        .option-btn:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        .option-btn.correct {
+            background-color: #e8f8f5 !important;
+            border-color: #27ae60 !important;
+            color: #27ae60 !important;
+            box-shadow: 0 4px 0 #2ecc71 !important;
+        }
+
+        .option-btn.wrong {
+            background-color: #fadbd8 !important;
+            border-color: #c0392b !important;
+            color: #c0392b !important;
+            box-shadow: 0 2px 0 #e74c3c !important;
+            transform: translateY(2px);
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+        }
+
+        .confetti {
+            position: absolute;
+            font-size: 30px;
+            pointer-events: none;
+            animation: floatUp 1s ease-out forwards;
+            z-index: 100;
+        }
+
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-80px) scale(1.5); }
+        }
+
+        @media (max-width: 600px) {
+            .menu-grid { grid-template-columns: 1fr; }
+            .option-btn { flex: 1 1 100%; font-size: 18px; } 
+            .problem-display { font-size: 23px; padding: 14px; }
+            .prompt-text { font-size: 18px; }
+            .container { padding: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <!-- Menu Screen -->
+    <div id="menuScreen">
+        <h1>Linear Equations &amp; Systems</h1>
+        <p class="subtitle">Math 9 Accelerated &bull; Core Skills</p>
+        
+        <div class="level-section">
+            <div class="level-title">Level 1 to Level 2</div>
+            <div class="menu-grid">
+                <button class="menu-btn" onclick="startGame(1)"><span>1</span> One-Step &amp; Two-Step Equations</button>
+                <button class="menu-btn" onclick="startGame(2)"><span>2</span> Validate Answers (LS / RS Check)</button>
+                <button class="menu-btn" onclick="startGame(3)"><span>3</span> Collect Like Terms</button>
+                <button class="menu-btn" onclick="startGame(4)"><span>4</span> Distributive Law Equations</button>
+            </div>
+        </div>
+
+        <div class="level-section lvl-3">
+            <div class="level-title">Level 3 to Level 4</div>
+            <div class="menu-grid">
+                <button class="menu-btn" onclick="startGame(5)"><span>5</span> Equations with Fractions</button>
+                <button class="menu-btn" onclick="startGame(6)"><span>6</span> Equations with Decimals</button>
+                <button class="menu-btn" onclick="startGame(7)"><span>7</span> Solve Systems Graphically</button>
+                <button class="menu-btn" onclick="startGame(8)"><span>8</span> Solve Systems: Substitution</button>
+                <button class="menu-btn" onclick="startGame(9)" style="grid-column: 1 / -1;"><span>9</span> Solve Systems: Elimination</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen">
+        <div class="game-header">
+            <div>
+                <button class="icon-btn" onclick="showMenu()">&#128281; Menu</button>
+            </div>
+            <div class="streak-counter">&#128293; Streak: <span id="streakDisplay">0</span> | &#127942; Best: <span id="highStreakDisplay">0</span></div>
+        </div>
+
+        <div id="errorAlert"></div>
+
+        <div class="prompt-text" id="promptTitle">Question:</div>
+        <div class="problem-display" id="problemDisplay"></div>
+        <div class="options-grid" id="optionsGrid"></div>
+    </div>
+
+</div>
+
+<script>
+    let currentMode = 1;
+    let currentStreak = 0;
+    let highestStreak = 0;
+    let isTransitioning = false;
+    let lastPrompt = "";
+
+    // --- Audio System ---
+    let audioCtx;
+    function lazyInitAudio() {
+        if (audioCtx) return;
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) {
+            try { audioCtx = new AudioContext(); if (audioCtx.state === 'suspended') audioCtx.resume(); }
+            catch (e) {}
+        }
+    }
+    function playTone(freq, type, duration, vol) {
+        lazyInitAudio();
+        if (!audioCtx) return;
+        try {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+            osc.start(); osc.stop(audioCtx.currentTime + duration);
+        } catch (e) {}
+    }
+    function playSuccess() {
+        playTone(523.25, 'triangle', 0.15, 0.3);
+        setTimeout(() => playTone(659.25, 'triangle', 0.2, 0.3), 100);
+        setTimeout(() => playTone(783.99, 'triangle', 0.4, 0.3), 200);
+    }
+    function playWrong() { playTone(200, 'sine', 0.3, 0.3); }
+
+    // --- Math Utilities ---
+    function getRandomInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+    function getRandomEl(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+    function getRandomNonZero(min, max) {
+        let v; do { v = getRandomInt(min, max); } while (v === 0); return v;
+    }
+    function shuffle(arr) {
+        let copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+    function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { let t = b; b = a % b; a = t; } return a || 1; }
+
+    function formatFrac(n, d) {
+        if (n === 0) return "0";
+        let g = gcd(n, d);
+        n /= g; d /= g;
+        if (d < 0) { n = -n; d = -d; }
+        if (d === 1) return n.toString();
+        return n < 0 ? `-\\frac{${Math.abs(n)}}{${d}}` : `\\frac{${n}}{${d}}`;
+    }
+
+    function fmtCoeff(c, v = "x", isFirst = true) {
+        if (c === 0) return "";
+        let sign = c < 0 ? (isFirst ? "-" : " - ") : (isFirst ? "" : " + ");
+        let absC = Math.abs(c);
+        let cStr = (absC === 1 && v !== "") ? "" : absC.toString();
+        return `${sign}${cStr}${v}`;
+    }
+
+    function fmtLinearExpr(a, b, v = "x") {
+        let s = fmtCoeff(a, v, true);
+        if (b !== 0) s += fmtCoeff(b, "", s === "");
+        return s || "0";
+    }
+
+    function fmtStandardEq(A, B, C) {
+        let s = fmtCoeff(A, "x", true);
+        s += fmtCoeff(B, "y", s === "");
+        return `${s} = ${C}`;
+    }
+
+    function fmtDec(val, fixed = null) {
+        if (fixed !== null) return val.toFixed(fixed);
+        return Number(val.toFixed(2)).toString();
+    }
+
+    function fmtDecTerm(val, v = "x", isFirst = true, fixed = null) {
+        if (Math.abs(val) < 1e-9) return "";
+        let sign = val < 0 ? (isFirst ? "-" : " - ") : (isFirst ? "" : " + ");
+        let absStr = fmtDec(Math.abs(val), fixed);
+        if (absStr === "1" && v !== "") absStr = "";
+        return `${sign}${absStr}${v}`;
+    }
+
+    function fmtSlopeIntEq(mNum, mDen, b) {
+        let mStr = formatFrac(mNum, mDen);
+        if (mStr === "1") mStr = "";
+        else if (mStr === "-1") mStr = "-";
+        let bStr = b === 0 ? "" : (b > 0 ? ` + ${b}` : ` - ${Math.abs(b)}`);
+        return `y = ${mStr}x${bStr}`;
+    }
+
+    // --- Clean SVG System Grapher (for Mode 7) ---
+    function renderSystemGraphSVG(m1, b1, m2, b2) {
+        const W = 310, H = 310, pad = 25;
+        const minV = -6, maxV = 6;
+        const plotSize = W - 2 * pad;
+        const step = plotSize / (maxV - minV);
+        const clipId = "sysclip_" + Math.floor(Math.random() * 1e9);
+
+        const toX = x => pad + (x - minV) * step;
+        const toY = y => pad + (maxV - y) * step;
+
+        let svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="background:white; border:2px solid #bdc3c7; border-radius:10px;">`;
+        svg += `<defs><clipPath id="${clipId}"><rect x="${pad}" y="${pad}" width="${plotSize}" height="${plotSize}"/></clipPath></defs>`;
+
+        for (let i = minV; i <= maxV; i++) {
+            let px = toX(i), py = toY(i);
+            let col = i === 0 ? "#2c3e50" : "#e5e8e8";
+            let sw = i === 0 ? 2 : 1;
+            svg += `<line x1="${px.toFixed(1)}" y1="${pad}" x2="${px.toFixed(1)}" y2="${H - pad}" stroke="${col}" stroke-width="${sw}"/>`;
+            svg += `<line x1="${pad}" y1="${py.toFixed(1)}" x2="${W - pad}" y2="${py.toFixed(1)}" stroke="${col}" stroke-width="${sw}"/>`;
+        }
+
+        let ax = toX(0), ay = toY(0);
+        svg += `<text x="${W - pad + 9}" y="${(ay + 4).toFixed(1)}" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">x</text>`;
+        svg += `<text x="${(ax + 6).toFixed(1)}" y="${pad - 7}" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">y</text>`;
+
+        [-5, -4, -3, -2, -1, 1, 2, 3, 4, 5].forEach(t => {
+            let px = toX(t), py = toY(t);
+            svg += `<line x1="${px.toFixed(1)}" y1="${(ay - 3).toFixed(1)}" x2="${px.toFixed(1)}" y2="${(ay + 3).toFixed(1)}" stroke="#2c3e50" stroke-width="1.3"/>`;
+            svg += `<text x="${px.toFixed(1)}" y="${(ay + 15).toFixed(1)}" font-family="sans-serif" font-size="10" font-weight="bold" fill="#5d6d7e" text-anchor="middle">${t}</text>`;
+            svg += `<line x1="${(ax - 3).toFixed(1)}" y1="${py.toFixed(1)}" x2="${(ax + 3).toFixed(1)}" y2="${py.toFixed(1)}" stroke="#2c3e50" stroke-width="1.3"/>`;
+            svg += `<text x="${(ax - 7).toFixed(1)}" y="${(py + 3.5).toFixed(1)}" font-family="sans-serif" font-size="10" font-weight="bold" fill="#5d6d7e" text-anchor="end">${t}</text>`;
+        });
+
+        svg += `<g clip-path="url(#${clipId})">`;
+        let y1L = m1 * (-8) + b1, y1R = m1 * 8 + b1;
+        let y2L = m2 * (-8) + b2, y2R = m2 * 8 + b2;
+        svg += `<line x1="${toX(-8).toFixed(1)}" y1="${toY(y1L).toFixed(1)}" x2="${toX(8).toFixed(1)}" y2="${toY(y1R).toFixed(1)}" stroke="#2980b9" stroke-width="3"/>`;
+        svg += `<line x1="${toX(-8).toFixed(1)}" y1="${toY(y2L).toFixed(1)}" x2="${toX(8).toFixed(1)}" y2="${toY(y2R).toFixed(1)}" stroke="#e67e22" stroke-width="3"/>`;
+        svg += `</g></svg>`;
+        return svg;
+    }
+
+    // --- Navigation ---
+    function startGame(mode) {
+        try {
+            document.getElementById('errorAlert').style.display = 'none';
+            currentMode = mode;
+            currentStreak = 0;
+            document.getElementById('streakDisplay').innerText = currentStreak;
+            
+            document.getElementById('menuScreen').style.display = 'none';
+            document.getElementById('gameScreen').style.display = 'block';
+            
+            let colorVar = mode <= 4 ? "var(--level1)" : "var(--level3)";
+            document.getElementById('gameScreen').style.borderColor = colorVar;
+            document.getElementById('problemDisplay').style.borderColor = colorVar;
+
+            generateProblem();
+        } catch (e) {
+            console.error(e);
+            alert("App initialization failed: " + e.message);
+        }
+    }
+
+    function showMenu() {
+        document.getElementById('gameScreen').style.display = 'none';
+        document.getElementById('menuScreen').style.display = 'block';
+        highestStreak = 0;
+        document.getElementById('highStreakDisplay').innerText = highestStreak;
+    }
+
+    // --- Problem Generation Engine ---
+    function generateProblem() {
+        try {
+            isTransitioning = false;
+            let correctAns = "";
+            let distractors = new Set();
+            let promptHTML = "";
+            let promptText = "";
+            let problemSignature = "";
+            let loopCount = 0;
+            let valid = false;
+            let isRawHTML = false;
+            let isTextOptions = false;
+            let forceFullWidth = false;
+            let fixedOptionsOrder = null;
+
+            let displayBox = document.getElementById('problemDisplay');
+            displayBox.classList.remove('error');
+
+            do {
+                loopCount++;
+                valid = false;
+                distractors.clear();
+                isRawHTML = false;
+                isTextOptions = false;
+                forceFullWidth = false;
+                fixedOptionsOrder = null;
+
+                // =========================================================
+                // MODE 1: One-Step & Two-Step Linear Equations
+                // =========================================================
+                if (currentMode === 1) {
+                    promptText = "Solve for x:";
+                    let sub = getRandomInt(1, 4);
+
+                    if (sub === 1) {
+                        let x = getRandomInt(-12, 12);
+                        let a = getRandomNonZero(-12, 12);
+                        let b = x + a;
+                        promptHTML = `${fmtLinearExpr(1, a)} = ${b}`;
+                        correctAns = `x = ${x}`;
+                        distractors.add(`x = ${b + a}`);
+                        distractors.add(`x = ${-x === x ? x + 2 : -x}`);
+                        distractors.add(`x = ${a - b}`);
+                    } else if (sub === 2) {
+                        let x = getRandomNonZero(-10, 10);
+                        let a = getRandomEl([-9, -8, -7, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7, 8, 9]);
+                        let b = a * x;
+                        promptHTML = `${a}x = ${b}`;
+                        correctAns = `x = ${x}`;
+                        distractors.add(`x = ${-x}`);
+                        distractors.add(`x = ${b - a}`);
+                        distractors.add(`x = ${b + a}`);
+                    } else if (sub === 3) {
+                        let a = getRandomEl([-6, -5, -4, -3, -2, 2, 3, 4, 5, 6]);
+                        let b = getRandomNonZero(-8, 8);
+                        let x = a * b;
+                        promptHTML = `\\frac{x}{${a}} = ${b}`;
+                        correctAns = `x = ${x}`;
+                        distractors.add(`x = ${-x}`);
+                        distractors.add(`x = ${formatFrac(b, a)}`);
+                        distractors.add(`x = ${b - a}`);
+                    } else {
+                        let x = getRandomInt(-9, 9);
+                        let a = getRandomEl([-7, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7]);
+                        let b = getRandomNonZero(-15, 15);
+                        let c = a * x + b;
+                        promptHTML = `${fmtLinearExpr(a, b)} = ${c}`;
+                        correctAns = `x = ${x}`;
+                        distractors.add(`x = ${formatFrac(c + b, a)}`);
+                        distractors.add(`x = ${-x === x ? x + 2 : -x}`);
+                        distractors.add(`x = ${x + getRandomEl([-2, -1, 1, 2])}`);
+                    }
+                }
+
+                // =========================================================
+                // MODE 2: Validate Solutions (Left Side / Right Side Check)
+                // =========================================================
+                else if (currentMode === 2) {
+                    isRawHTML = true;
+                    isTextOptions = true;
+                    fixedOptionsOrder = ["Valid Solution (LS = RS)", "Not a Solution (LS ≠ RS)"];
+                    promptText = "Use a Left Side / Right Side check to verify the proposed solution:";
+
+                    let isValid = Math.random() > 0.5;
+                    let sub = getRandomInt(1, 3);
+                    let trueX = getRandomInt(-6, 6);
+                    let eqStr = "";
+
+                    if (sub === 1) {
+                        let a = getRandomEl([-6, -5, -4, -3, -2, 2, 3, 4, 5, 6]);
+                        let b = getRandomNonZero(-12, 12);
+                        let c = a * trueX + b;
+                        eqStr = `${fmtLinearExpr(a, b)} = ${c}`;
+                    } else if (sub === 2) {
+                        let a = getRandomNonZero(-6, 6);
+                        let c; do { c = getRandomNonZero(-6, 6); } while (c === a);
+                        let b = getRandomNonZero(-10, 10);
+                        let d = (a - c) * trueX + b;
+                        eqStr = `${fmtLinearExpr(a, b)} = ${fmtLinearExpr(c, d)}`;
+                    } else {
+                        let a = getRandomEl([-4, -3, -2, 2, 3, 4]);
+                        let b = getRandomEl([-3, -2, -1, 1, 2, 3]);
+                        let c = getRandomNonZero(-5, 5);
+                        let rhs = a * (b * trueX + c);
+                        eqStr = `${a}(${fmtLinearExpr(b, c)}) = ${rhs}`;
+                    }
+
+                    let testX = trueX;
+                    if (!isValid) {
+                        let fakeChoices = [-trueX, trueX + 1, trueX - 1, trueX + 2].filter(v => v !== trueX);
+                        testX = getRandomEl(fakeChoices);
+                    }
+
+                    promptHTML = `<div>\\( ${eqStr} \\)</div><div class="check-banner">Check: \\( x = ${testX} \\)</div>`;
+                    correctAns = isValid ? fixedOptionsOrder[0] : fixedOptionsOrder[1];
+                }
+
+                // =========================================================
+                // MODE 3: Collect Like Terms (Same Side & Both Sides)
+                // =========================================================
+                else if (currentMode === 3) {
+                    promptText = "Collect like terms and solve for x:";
+                    let sub = getRandomInt(1, 3);
+                    let x = getRandomInt(-8, 8);
+
+                    if (sub === 1) {
+                        let a = getRandomNonZero(-7, 7);
+                        let c; do { c = getRandomNonZero(-7, 7); } while (a + c === 0 || Math.abs(a + c) === 1);
+                        let b = getRandomNonZero(-12, 12);
+                        let d = (a + c) * x + b;
+                        promptHTML = `${fmtCoeff(a, "x", true)}${fmtCoeff(b, "", false)}${fmtCoeff(c, "x", false)} = ${d}`;
+                        correctAns = `x = ${x}`;
+                        distractors.add(`x = ${formatFrac(d - b, a - c)}`);
+                        distractors.add(`x = ${formatFrac(d + b, a + c)}`);
+                        distractors.add(`x = ${-x === x ? x + 2 : -x}`);
+                    } else if (sub === 2) {
+                        let a = getRandomNonZero(-7, 7);
+                        let c; do { c = getRandomNonZero(-7, 7); } while (a === c);
+                        let b = getRandomNonZero(-12, 12);
+                        let d = (a - c) * x + b;
+                        promptHTML = `${fmtLinearExpr(a, b)} = ${fmtLinearExpr(c, d)}`;
+                        correctAns = `x = ${x}`;
+                        if (a + c !== 0) distractors.add(`x = ${formatFrac(d - b, a + c)}`);
+                        distractors.add(`x = ${formatFrac(d + b, a - c)}`);
+                        distractors.add(`x = ${-x === x ? x + 2 : -x}`);
+                    } else {
+                        let a = getRandomNonZero(-6, 6);
+                        let c = getRandomNonZero(-5, 5);
+                        let d; do { d = getRandomNonZero(-6, 6); } while (a + c === d);
+                        let b = getRandomNonZero(-10, 10);
+                        let e = (a + c - d) * x + b;
+                        promptHTML = `${fmtCoeff(a, "x", true)}${fmtCoeff(b, "", false)}${fmtCoeff(c, "x", false)} = ${fmtLinearExpr(d, e)}`;
+                        correctAns = `x = ${x}`;
+                        if (a + c + d !== 0) distractors.add(`x = ${formatFrac(e - b, a + c + d)}`);
+                        distractors.add(`x = ${formatFrac(e + b, a + c - d)}`);
+                        distractors.add(`x = ${-x === x ? x + 2 : -x}`);
+                    }
+                }
+
+                // =========================================================
+                // MODE 4: Distributive Law Equations (Integer Coefficients)
+                // =========================================================
+                else if (currentMode === 4) {
+                    promptText = "Expand and solve for x:";
+                    let sub = getRandomInt(1, 2);
+
+                    if (sub === 1) {
+                        let x = getRandomInt(-6, 6);
+                        let a = getRandomEl([-5, -4, -3, -2, 2, 3, 4, 5]);
+                        let b = getRandomEl([-3, -2, -1, 1, 2, 3]);
+                        let c = getRandomNonZero(-6, 6);
+                        let d = getRandomNonZero(-5, 5);
+                        if (a * b + d === 0) continue;
+                        let e = a * (b * x + c) + d * x;
+
+                        promptHTML = `${a}(${fmtLinearExpr(b, c)})${fmtCoeff(d, "x", false)} = ${e}`;
+                        correctAns = `x = ${x}`;
+                        distractors.add(`x = ${formatFrac(e - c, a * b + d)}`);
+                        distractors.add(`x = ${formatFrac(e + a * c, a * b + d)}`);
+                        distractors.add(`x = ${-x === x ? x + 2 : -x}`);
+                    } else {
+                        let x = getRandomInt(-6, 6);
+                        let a = getRandomEl([-5, -4, -3, -2, 2, 3, 4, 5]);
+                        let d = getRandomEl([-5, -4, -3, -2, 2, 3, 4, 5]);
+                        let b = getRandomEl([-2, -1, 1, 2]);
+                        let e = getRandomEl([-2, -1, 1, 2]);
+                        if (a * b === d * e) continue;
+
+                        let t = getRandomNonZero(-3, 3);
+                        let c = d * t - b * x;
+                        let f = a * t - e * x;
+                        if (c === 0 || f === 0 || Math.abs(c) > 10 || Math.abs(f) > 10) continue;
+
+                        promptHTML = `${a}(${fmtLinearExpr(b, c)}) = ${d}(${fmtLinearExpr(e, f)})`;
+                        correctAns = `x = ${x}`;
+                        distractors.add(`x = ${formatFrac(f - c, a * b - d * e)}`);
+                        if (a * b + d * e !== 0) distractors.add(`x = ${formatFrac(d * f - a * c, a * b + d * e)}`);
+                        distractors.add(`x = ${-x === x ? x + 2 : -x}`);
+                    }
+                }
+
+                // =========================================================
+                // MODE 5: Linear Equations with Fractions
+                // =========================================================
+                else if (currentMode === 5) {
+                    promptText = "Solve for x (simplify fractions if needed):";
+                    let sub = getRandomInt(1, 3);
+
+                    if (sub === 1) {
+                        let d = getRandomEl([2, 3, 4, 5, 6, 7]);
+                        let x = getRandomInt(-8, 8);
+                        let a = getRandomEl([-4, -3, -2, 2, 3, 4]);
+                        let b = getRandomNonZero(-9, 9);
+                        let c = a * x + b;
+                        if (c === 0 || c % d === 0) continue;
+
+                        promptHTML = `\\frac{${fmtLinearExpr(a, b)}}{${d}} = ${formatFrac(c, d)}`;
+                        correctAns = `x = ${x}`;
+                        distractors.add(`x = ${formatFrac(c + b, a)}`);
+                        distractors.add(`x = ${formatFrac(c * d - b, a)}`);
+                        distractors.add(`x = ${-x === x ? x + 2 : -x}`);
+                    } else if (sub === 2) {
+                        let d1 = getRandomEl([2, 3, 4, 5, 6]);
+                        let d2; do { d2 = getRandomEl([2, 3, 4, 5, 6]); } while (d2 === d1);
+                        let x = getRandomInt(-8, 8);
+                        let q = getRandomNonZero(-3, 3);
+                        let a = d1 * q - x;
+                        let b = d2 * q - x;
+                        if (a === 0 || b === 0 || Math.abs(a) > 14 || Math.abs(b) > 14) continue;
+
+                        promptHTML = `\\frac{${fmtLinearExpr(1, a)}}{${d1}} = \\frac{${fmtLinearExpr(1, b)}}{${d2}}`;
+                        correctAns = `x = ${x}`;
+                        distractors.add(`x = ${formatFrac(d2 * b - d1 * a, d1 - d2)}`);
+                        distractors.add(`x = ${formatFrac(b - a, d2 - d1)}`);
+                        distractors.add(`x = ${-x === x ? x + 2 : -x}`);
+                    } else {
+                        let pairs = [[2, 3], [2, 4], [2, 5], [3, 4], [3, 6], [2, 6]];
+                        let [d1, d2] = getRandomEl(pairs);
+                        let lcm = (d1 * d2) / gcd(d1, d2);
+                        let x = lcm * getRandomEl([-2, -1, 1, 2]);
+                        let isSub = Math.random() > 0.5;
+                        let c = isSub ? (x / d1 - x / d2) : (x / d1 + x / d2);
+                        if (c === 0) continue;
+
+                        let op = isSub ? "-" : "+";
+                        promptHTML = `\\frac{x}{${d1}} ${op} \\frac{x}{${d2}} = ${c}`;
+                        correctAns = `x = ${x}`;
+                        distractors.add(`x = ${c * (d1 + d2)}`);
+                        distractors.add(`x = ${-x}`);
+                        distractors.add(`x = ${Math.round(x / 2)}`);
+                    }
+                }
+
+                // =========================================================
+                // MODE 6: Linear Equations with Decimals (1 to 2 dec. places)
+                // =========================================================
+                else if (currentMode === 6) {
+                    promptText = "Solve for x:";
+                    let sub = getRandomInt(1, 3);
+
+                    if (sub === 1) {
+                        let aInt = getRandomEl([-8, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 8]);
+                        let x = getRandomInt(-8, 8);
+                        if (x === 0) continue;
+                        let bInt = getRandomNonZero(-25, 25);
+                        let cInt = aInt * x + bInt;
+
+                        let a = aInt / 10, b = bInt / 10, c = cInt / 10;
+                        promptHTML = `${fmtDecTerm(a, "x", true, 1)}${fmtDecTerm(b, "", false, 1)} = ${fmtDec(c, 1)}`;
+                        correctAns = `x = ${x}`;
+                        distractors.add(`x = ${fmtDec((cInt + bInt) / aInt)}`);
+                        distractors.add(`x = ${fmtDec(x / 10)}`);
+                        distractors.add(`x = ${-x}`);
+                    } else if (sub === 2) {
+                        let aInt = getRandomEl([25, 50, 75, 125, 150, -25, -50, -75]);
+                        let cInt;
+                        do { cInt = getRandomEl([25, 50, 75, 125, -25, -50, -75]); } while (aInt === cInt);
+                        let x = getRandomNonZero(-6, 6);
+                        let bInt = getRandomEl([-150, -125, -75, -50, -25, 25, 50, 75, 125, 150]);
+                        let dInt = (aInt - cInt) * x + bInt;
+
+                        let a = aInt / 100, b = bInt / 100, c = cInt / 100, d = dInt / 100;
+                        promptHTML = `${fmtDecTerm(a, "x", true, 2)}${fmtDecTerm(b, "", false, 2)} = ${fmtDecTerm(c, "x", true, 2)}${fmtDecTerm(d, "", false, 2)}`;
+                        correctAns = `x = ${x}`;
+                        if (aInt + cInt !== 0) distractors.add(`x = ${fmtDec((dInt - bInt) / (aInt + cInt))}`);
+                        distractors.add(`x = ${fmtDec((dInt + bInt) / (aInt - cInt))}`);
+                        distractors.add(`x = ${-x}`);
+                    } else {
+                        let aInt = getRandomEl([4, 5, 6, 8, 12, 15, 20]);
+                        let xTen = getRandomEl([-35, -25, -15, -5, 5, 15, 25, 35, 45]);
+                        if ((aInt * xTen) % 10 !== 0) continue;
+                        let bInt = getRandomNonZero(-40, 40);
+                        let cInt = (aInt * xTen) / 10 + bInt;
+
+                        let xVal = xTen / 10;
+                        promptHTML = `${fmtDecTerm(aInt / 100, "x", true, 2)}${fmtDecTerm(bInt / 100, "", false, 2)} = ${fmtDec(cInt / 100, 2)}`;
+                        correctAns = `x = ${fmtDec(xVal, 1)}`;
+                        distractors.add(`x = ${fmtDec(xVal * 10)}`);
+                        distractors.add(`x = ${fmtDec(-xVal, 1)}`);
+                        distractors.add(`x = ${fmtDec((cInt + bInt) / aInt)}`);
+                    }
+                }
+
+                // =========================================================
+                // MODE 7: Solve Systems Graphically (Fixed & Pre-Filtered)
+                // =========================================================
+                else if (currentMode === 7) {
+                    isRawHTML = true;
+                    promptText = "Solve the system of linear equations using the graph:";
+
+                    let isParallel = Math.random() < 0.2;
+                    let allSlopes = [
+                        { n: 1, d: 1 }, { n: -1, d: 1 }, { n: 2, d: 1 }, { n: -2, d: 1 },
+                        { n: 1, d: 2 }, { n: -1, d: 2 }, { n: 3, d: 2 }, { n: -3, d: 2 }
+                    ];
+
+                    if (isParallel) {
+                        let m = getRandomEl(allSlopes);
+                        let b1 = getRandomInt(-3, 2);
+                        let b2; do { b2 = getRandomInt(-3, 3); } while (Math.abs(b1 - b2) < 2);
+                        let eq1 = fmtSlopeIntEq(m.n, m.d, b1);
+                        let eq2 = fmtSlopeIntEq(m.n, m.d, b2);
+
+                        promptHTML = `<div class="legend-row">
+                            <span class="legend-pill"><span class="legend-dot" style="background:#2980b9;"></span>\\(${eq1}\\)</span>
+                            <span class="legend-pill"><span class="legend-dot" style="background:#e67e22;"></span>\\(${eq2}\\)</span>
+                        </div>${renderSystemGraphSVG(m.n / m.d, b1, m.n / m.d, b2)}`;
+                        correctAns = `\\text{No Solution}`;
+                        distractors.add(`(0, ${b1})`);
+                        distractors.add(`(0, ${b2})`);
+                        distractors.add(`\\text{Infinite Solutions}`);
+                    } else {
+                        let x0 = getRandomInt(-4, 4);
+                        let y0 = getRandomInt(-4, 4);
+
+                        // Pre-filter slopes that give integer y-intercepts inside [-5, 5]
+                        let validSlopes = allSlopes.filter(s => {
+                            let b = y0 - (s.n / s.d) * x0;
+                            return Number.isInteger(b) && Math.abs(b) <= 5;
+                        });
+                        if (validSlopes.length < 2) continue;
+
+                        let shuffled = shuffle(validSlopes);
+                        let s1 = shuffled[0];
+                        let s2 = shuffled[1];
+                        let b1 = y0 - (s1.n / s1.d) * x0;
+                        let b2 = y0 - (s2.n / s2.d) * x0;
+
+                        let eq1 = fmtSlopeIntEq(s1.n, s1.d, b1);
+                        let eq2 = fmtSlopeIntEq(s2.n, s2.d, b2);
+
+                        promptHTML = `<div class="legend-row">
+                            <span class="legend-pill"><span class="legend-dot" style="background:#2980b9;"></span>\\(${eq1}\\)</span>
+                            <span class="legend-pill"><span class="legend-dot" style="background:#e67e22;"></span>\\(${eq2}\\)</span>
+                        </div>${renderSystemGraphSVG(s1.n / s1.d, b1, s2.n / s2.d, b2)}`;
+
+                        correctAns = `(${x0}, ${y0})`;
+                        if (x0 !== y0) distractors.add(`(${y0}, ${x0})`);
+                        distractors.add(`(${-x0}, ${y0})`);
+                        distractors.add(`(${x0}, ${-y0})`);
+                        distractors.add(`(0, ${b1})`);
+                        distractors.add(`\\text{No Solution}`);
+                    }
+                }
+
+                // =========================================================
+                // MODE 8: Solve Systems by Substitution
+                // =========================================================
+                else if (currentMode === 8) {
+                    promptText = "Solve the system of equations by substitution:";
+                    let x0 = getRandomInt(-6, 6);
+                    let y0 = getRandomInt(-6, 6);
+                    let isolateY = Math.random() > 0.4;
+
+                    let m = getRandomEl([-3, -2, -1, 1, 2, 3]);
+                    let A = getRandomEl([-4, -3, -2, -1, 1, 2, 3, 4]);
+                    let B = getRandomEl([-4, -3, -2, -1, 1, 2, 3, 4]);
+
+                    let eq1, eq2;
+                    if (isolateY) {
+                        if (A + B * m === 0) continue;
+                        let b = y0 - m * x0;
+                        let C = A * x0 + B * y0;
+                        eq1 = `y = ${fmtLinearExpr(m, b, "x")}`;
+                        eq2 = fmtStandardEq(A, B, C);
+                    } else {
+                        if (A * m + B === 0) continue;
+                        let b = x0 - m * y0;
+                        let C = A * x0 + B * y0;
+                        eq1 = `x = ${fmtLinearExpr(m, b, "y")}`;
+                        eq2 = fmtStandardEq(A, B, C);
+                    }
+
+                    promptHTML = `\\begin{cases} ${eq1} \\\\[6pt] ${eq2} \\end{cases}`;
+                    correctAns = `(${x0}, ${y0})`;
+                    if (x0 !== y0) distractors.add(`(${y0}, ${x0})`);
+                    distractors.add(`(${-x0}, ${y0})`);
+                    distractors.add(`(${x0}, ${-y0})`);
+                    distractors.add(`(${x0 + 1}, ${y0 - 1})`);
+                }
+
+                // =========================================================
+                // MODE 9: Solve Systems by Elimination
+                // =========================================================
+                else if (currentMode === 9) {
+                    promptText = "Solve the system of equations by elimination:";
+                    let x0 = getRandomInt(-6, 6);
+                    let y0 = getRandomInt(-6, 6);
+                    let tier = getRandomInt(1, 3);
+                    let A1, B1, A2, B2;
+
+                    if (tier === 1) {
+                        let matchX = Math.random() > 0.5;
+                        let sameSign = Math.random() > 0.5;
+                        if (matchX) {
+                            A1 = getRandomInt(1, 5);
+                            A2 = sameSign ? A1 : -A1;
+                            B1 = getRandomNonZero(-5, 5);
+                            do { B2 = getRandomNonZero(-5, 5); } while (A1 * B2 === A2 * B1);
+                        } else {
+                            B1 = getRandomNonZero(-5, 5);
+                            B2 = sameSign ? B1 : -B1;
+                            A1 = getRandomInt(1, 5);
+                            do { A2 = getRandomInt(1, 5); } while (A1 * B2 === A2 * B1);
+                        }
+                    } else if (tier === 2) {
+                        let mult = getRandomEl([-3, -2, 2, 3]);
+                        let matchX = Math.random() > 0.5;
+                        if (matchX) {
+                            A1 = getRandomInt(1, 3);
+                            A2 = A1 * mult;
+                            B1 = getRandomNonZero(-4, 4);
+                            do { B2 = getRandomNonZero(-5, 5); } while (A1 * B2 === A2 * B1);
+                        } else {
+                            B1 = getRandomNonZero(-3, 3);
+                            B2 = B1 * mult;
+                            A1 = getRandomInt(1, 4);
+                            do { A2 = getRandomInt(1, 5); } while (A1 * B2 === A2 * B1);
+                        }
+                    } else {
+                        A1 = getRandomEl([2, 3, 4]);
+                        A2 = getRandomEl([3, 5]);
+                        if (A1 === A2) A2 = 5;
+                        B1 = getRandomEl([-3, -2, 2, 3]);
+                        B2 = getRandomEl([-5, -4, 4, 5]);
+                        if (A1 * B2 === A2 * B1) continue;
+                    }
+
+                    let C1 = A1 * x0 + B1 * y0;
+                    let C2 = A2 * x0 + B2 * y0;
+
+                    promptHTML = `\\begin{cases} ${fmtStandardEq(A1, B1, C1)} \\\\[6pt] ${fmtStandardEq(A2, B2, C2)} \\end{cases}`;
+                    correctAns = `(${x0}, ${y0})`;
+                    if (x0 !== y0) distractors.add(`(${y0}, ${x0})`);
+                    distractors.add(`(${-x0}, ${y0})`);
+                    distractors.add(`(${x0}, ${-y0})`);
+                    distractors.add(`(${-x0}, ${-y0})`);
+                    distractors.add(`(${x0 + 2}, ${y0})`);
+                }
+
+                valid = true;
+                problemSignature = promptText + promptHTML + correctAns;
+            } while ((!valid || problemSignature === lastPrompt) && loopCount < 100);
+
+            lastPrompt = problemSignature;
+            document.getElementById('promptTitle').innerText = promptText;
+
+            if (isRawHTML) {
+                displayBox.innerHTML = promptHTML;
+            } else {
+                displayBox.innerHTML = `\\( ${promptHTML} \\)`;
+            }
+
+            let options;
+            if (fixedOptionsOrder) {
+                options = fixedOptionsOrder;
+            } else {
+                let finalOptions = new Set();
+                finalOptions.add(correctAns);
+                let distArray = shuffle(Array.from(distractors));
+                let i = 0;
+                while (finalOptions.size < 4 && i < distArray.length) {
+                    finalOptions.add(distArray[i]);
+                    i++;
+                }
+                let pad = 1;
+                while (finalOptions.size < 4) {
+                    if (correctAns.startsWith("(")) {
+                        finalOptions.add(`(${pad + 1}, ${-pad})`);
+                    } else if (correctAns.startsWith("x =")) {
+                        finalOptions.add(`x = ${pad + 4}`);
+                    } else {
+                        finalOptions.add(`${pad + 3}`);
+                    }
+                    pad++;
+                }
+                options = shuffle(Array.from(finalOptions));
+            }
+
+            const grid = document.getElementById('optionsGrid');
+            grid.innerHTML = '';
+
+            options.forEach(opt => {
+                let btn = document.createElement('button');
+                btn.className = 'option-btn';
+                if (forceFullWidth || opt.length > 26) btn.classList.add('full-width');
+                if (isTextOptions) {
+                    btn.classList.add('text-opt');
+                    btn.innerHTML = opt;
+                } else {
+                    btn.innerHTML = `\\(${opt}\\)`;
+                }
+                btn.onclick = (e) => handleGuess(btn, opt === correctAns, e);
+                grid.appendChild(btn);
+            });
+
+            if (window.renderMathInElement) {
+                renderMathInElement(document.getElementById('gameScreen'), {
+                    delimiters: [
+                        { left: "$$", right: "$$", display: true },
+                        { left: "\\(", right: "\\)", display: false }
+                    ]
+                });
+            }
+        } catch (err) {
+            console.error(err);
+            document.getElementById('errorAlert').innerText = "Engine Error: " + err.message;
+            document.getElementById('errorAlert').style.display = 'block';
+        }
+    }
+
+    function handleGuess(btn, isCorrect, event) {
+        if (isTransitioning || btn.classList.contains('wrong')) return;
+
+        if (isCorrect) {
+            isTransitioning = true;
+            btn.classList.add('correct');
+            playSuccess();
+            currentStreak++;
+            document.getElementById('streakDisplay').innerText = currentStreak;
+            if (currentStreak > highestStreak) {
+                highestStreak = currentStreak;
+                document.getElementById('highStreakDisplay').innerText = highestStreak;
+            }
+            createSparkle(event.clientX, event.clientY);
+            setTimeout(generateProblem, 1000);
+        } else {
+            btn.classList.add('wrong');
+            playWrong();
+            currentStreak = 0;
+            document.getElementById('streakDisplay').innerText = currentStreak;
+            let display = document.getElementById('problemDisplay');
+            display.classList.add('error');
+            setTimeout(() => display.classList.remove('error'), 400);
+        }
+    }
+
+    function createSparkle(x, y) {
+        const emojis = ['⭐', '🎯', '🚀', '✨', '🏆'];
+        const sparkle = document.createElement('div');
+        sparkle.innerText = emojis[getRandomInt(0, emojis.length - 1)];
+        sparkle.className = 'confetti';
+        sparkle.style.left = (x - 15) + 'px';
+        sparkle.style.top = (y - 15) + 'px';
+        document.body.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 1000);
+    }
+</script>
+</body>
+</html>
